@@ -15,6 +15,7 @@
     "db:seed": "ts-node --compiler-options '{\"module\":\"CommonJS\"}' prisma/seed.ts",
     "db:studio": "prisma studio",
     "package:validate": "tsx scripts/validate-agent-package.ts",
+    "smoke:runtime": "tsx scripts/smoke-runtime-api.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

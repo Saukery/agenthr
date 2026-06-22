@@ -1,67 +1,38 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ok } from '@/lib/runtime-api';
 
-export async function GET(request: NextRequest) {
+export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const q = searchParams.get('q');
-  const role = searchParams.get('role');
-  const industry = searchParams.get('industry');
-  const riskLevel = searchParams.get('riskLevel');
-  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-  const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '20', 10)));
+  const q = searchParams.get('q') || '';
+  const role = searchParams.get('role') || '';
+  const industry = searchParams.get('industry') || '';
+  const riskLevel = searchParams.get('riskLevel') || '';
+  const page = Math.max(1, parseInt(searchParams.get('page') || '1'));
+  const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '20')));
 
-  // Only expose R0-R2 agents in V0.4
-  const where: Record<string, unknown> = {
-    riskLevel: { availableForMVP: true },
-  };
-
-  if (q) {
-    where.OR = [
-      { name: { contains: q } },
-      { tagline: { contains: q } },
-      { description: { contains: q } },
-    ];
-  }
-  if (role) {
-    where.role = { slug: role };
-  }
-  if (industry) {
-    where.industry = { slug: industry };
-  }
-  if (riskLevel) {
-    where.riskLevel = { ...((where.riskLevel as object) || {}), slug: riskLevel };
-  }
+  const where: Record<string, unknown> = { riskLevel: { availableForMVP: true } };
+  if (q) { where.OR = [{ name: { contains: q } }, { tagline: { contains: q } }, { description: { contains: q } }]; }
+  if (role) where.role = { slug: role };
+  if (industry) where.industry = { slug: industry };
+  if (riskLevel) where.riskLevel = { slug: riskLevel };
 
   const [agents, total] = await Promise.all([
     prisma.agent.findMany({
-      where,
-      include: {
-        role: { select: { slug: true, name: true, nameZh: true } },
-        industry: { select: { slug: true, name: true, nameZh: true } },
-        riskLevel: { select: { code: true, name: true, nameZh: true, color: true } },
-        tools: { include: { tool: { select: { slug: true, name: true, nameZh: true } } } },
-      },
-      skip: (page - 1) * limit,
-      take: limit,
+      where: where as any,
+      include: { role: true, industry: true, riskLevel: true, tools: { include: { tool: true } } },
+      skip: (page - 1) * limit, take: limit,
       orderBy: { createdAt: 'desc' },
     }),
-    prisma.agent.count({ where }),
+    prisma.agent.count({ where: where as any }),
   ]);
 
-  const agentsResponse = agents.map((agent) => ({
-    slug: agent.slug,
-    name: agent.name,
-    tagline: agent.tagline,
-    description: agent.description,
-    role: agent.role,
-    industry: agent.industry,
-    riskLevel: agent.riskLevel,
-    tools: agent.tools.map((at) => at.tool),
-    price: agent.price,
+  return NextResponse.json(ok({
+    agents: agents.map((a) => ({
+      slug: a.slug, name: a.name, tagline: a.tagline,
+      riskLevel: a.riskLevel.code, role: a.role.name, industry: a.industry.name,
+      tools: a.tools.map((t) => t.tool.name), price: a.price, callable: true,
+    })),
+    total, page, limit,
   }));
-
-  return NextResponse.json(
-    { agents: agentsResponse, total, page, limit },
-    { headers: { 'X-AgentHR-Mock': 'true' } },
-  );
 }

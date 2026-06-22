@@ -1,6 +1,6 @@
 # AgentHR MCP Connector — Design Plan
 
-> **Status:** V0.4 Mock — Design Phase
+> **Status:** V0.4.1 Mock — Design Phase
 > **Target:** V0.5 Real Server
 
 ## Overview
@@ -16,12 +16,32 @@ AI Host (Claude Code, Cursor)
        |
 AgentHR MCP Server (Node.js/Go)
        |
-       | REST API
+       | REST API (unified envelope)
        |
 AgentHR Runtime API (backend)
 ```
 
-## Tools (V0.4 Mock)
+## Response Envelope (V0.4.1)
+
+All REST API responses use the **AgentHR V0.4.1 unified envelope**:
+
+```json
+// Success:
+{ "ok": true, "data": {...}, "meta": { "mock": true, "version": "v0.4.1" } }
+
+// Error:
+{ "ok": false, "error": { "code": "...", "message": "..." }, "meta": { "mock": true, "version": "v0.4.1" } }
+```
+
+The MCP server must:
+1. Parse the envelope on every response
+2. Check `ok` before accessing `data`
+3. On `ok: false`, convert the error to an appropriate MCP error response
+4. Strip the envelope before returning the payload to the MCP client (the client sees only the inner `data` content)
+
+See `docs/RUNTIME_API_V0_4.md` for the full error codes table.
+
+## Tools (V0.4.1 Mock)
 
 See `integrations/mcp-server-mock/tools.json` for full schemas.
 
@@ -29,7 +49,7 @@ See `integrations/mcp-server-mock/tools.json` for full schemas.
 |------|-------------|---------------|
 | `search_agents` | Search directory by query, role, industry, risk | Yes |
 | `get_agent` | Get full agent details | Yes |
-| `call_agent` | Invoke an agent (R0-R2 only) | Yes |
+| `call_agent` | Invoke an agent (R0-R2 only; blocked agents return `AGENT_BLOCKED`) | Yes |
 | `get_run_status` | Poll async run status | Yes |
 | `get_usage` | Get account usage | Yes |
 
@@ -39,7 +59,7 @@ See `integrations/mcp-server-mock/tools.json` for full schemas.
 
 - All tools require a valid API key passed via the MCP server config
 - API keys are scoped to the requesting developer account
-- R3/R4 `call_agent` is blocked server-side regardless of key validity
+- R3/R4 `call_agent` is blocked server-side regardless of key validity; returns `AGENT_BLOCKED` error code
 
 ### Data Isolation
 
@@ -50,8 +70,8 @@ See `integrations/mcp-server-mock/tools.json` for full schemas.
 ### Never-Do
 
 - **Never pipe secrets through agents.** The MCP server must never forward the host API keys, tokens, or credentials to any agent input payload
-- **Never allow R3/R4 calls in V0.4.** Enforcement is both server-side (API gateway) and client-side (MCP tool validation)
-- **Never execute LLM inference in V0.4.** All responses are mock
+- **Never allow R3/R4 calls in V0.4.1.** Enforcement is both server-side (API gateway) and client-side (MCP tool validation)
+- **Never execute LLM inference in V0.4.1.** All responses are mock
 
 ## Claude Code Integration
 
@@ -64,7 +84,7 @@ Add to `~/.claude/settings.json`:
       "type": "url",
       "url": "http://127.0.0.1:3100/mcp",
       "env": {
-        "AGENTHR_API_KEY": "aghr_mock_xxx"
+        "AGENTHR_API_KEY": "aghr_mock_demo_key"
       }
     }
   }
@@ -81,7 +101,7 @@ Add MCP server in Cursor Settings, MCP Servers section:
   "type": "url",
   "url": "http://127.0.0.1:3100/mcp",
   "env": {
-    "AGENTHR_API_KEY": "aghr_mock_xxx"
+    "AGENTHR_API_KEY": "aghr_mock_demo_key"
   }
 }
 ```
@@ -111,8 +131,8 @@ In OpenClaw, the AgentHR MCP server can be added as a subagent type or dispatch 
 ```
 integrations/
   mcp-server-mock/
-    tools.json         # Tool definitions (this release)
-    README.md          # Setup guide (this release)
+    tools.json         # Tool definitions (V0.4.1)
+    README.md          # Setup guide
   mcp-server/          # V0.5 real server (future)
     src/
     package.json

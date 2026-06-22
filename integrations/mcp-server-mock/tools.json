@@ -1,7 +1,7 @@
 [
   {
     "name": "search_agents",
-    "description": "Search the AgentHR directory by query, role, industry, risk level, or tool. Returns matching agent summaries.",
+    "description": "Search the AgentHR directory by query, role, industry, risk level, or tool. Returns AgentHR V0.4.1 unified envelope — extract data from the 'data' field.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -34,7 +34,7 @@
   },
   {
     "name": "get_agent",
-    "description": "Get full details of a specific agent by slug. Returns description, highlights, use cases, tools, risk level, and pricing.",
+    "description": "Get full details of a specific agent by slug. Returns AgentHR V0.4.1 unified envelope — extract data from the 'data' field.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -48,7 +48,7 @@
   },
   {
     "name": "call_agent",
-    "description": "Invoke an agent with input data. In V0.4 this is a mock call — no real LLM execution occurs. R3/R4 agents are blocked.",
+    "description": "Invoke an agent with input data. In V0.4.1 this is a mock call — no real LLM execution occurs. R3/R4 agents are blocked and return AGENT_BLOCKED error code in the V0.4.1 unified envelope.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -72,7 +72,7 @@
   },
   {
     "name": "get_run_status",
-    "description": "Poll the status of an asynchronous agent run. Returns current status, output (if completed), duration, and cost.",
+    "description": "Poll the status of an asynchronous agent run. Returns AgentHR V0.4.1 unified envelope — extract data from the 'data' field.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -86,7 +86,7 @@
   },
   {
     "name": "get_usage",
-    "description": "Get current account usage statistics: total runs, credits consumed, and available credits for the current billing period.",
+    "description": "Get current account usage statistics: total runs, credits consumed, and available credits. Returns AgentHR V0.4.1 unified envelope — extract data from the 'data' field.",
     "inputSchema": {
       "type": "object",
       "properties": {}

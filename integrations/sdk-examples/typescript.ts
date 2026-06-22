@@ -1,19 +1,49 @@
 /**
- * AgentHR SDK — TypeScript Examples (V0.4 Mock Runtime)
+ * AgentHR SDK — TypeScript Examples (V0.4.1 Mock Runtime)
  *
  * Base URL: http://127.0.0.1:3100
- * Auth: Bearer aghr_mock_xxx
+ * Auth: Bearer aghr_mock_demo_key
+ *
+ * V0.4.1 all responses use the unified envelope:
+ *   Success: { ok: true, data: T, meta: { mock: true, version: "v0.4.1" } }
+ *   Error:   { ok: false, error: { code: string, message: string }, meta: { ... } }
  */
 
 const BASE_URL = 'http://127.0.0.1:3100';
-const API_KEY = 'aghr_mock_xxx';
+const API_KEY = 'aghr_mock_demo_key';
 
 const headers = {
   Authorization: `Bearer ${API_KEY}`,
   'Content-Type': 'application/json',
 };
 
-// ---- Typed Interfaces ----
+// ---- Unified Envelope Types (V0.4.1) ----
+
+interface RuntimeApiMeta {
+  mock: boolean;
+  version: string;
+}
+
+interface RuntimeApiError {
+  code: string;
+  message: string;
+}
+
+interface RuntimeApiSuccess<T> {
+  ok: true;
+  data: T;
+  meta: RuntimeApiMeta;
+}
+
+interface RuntimeApiFailure {
+  ok: false;
+  error: RuntimeApiError;
+  meta: RuntimeApiMeta;
+}
+
+type RuntimeApiResponse<T> = RuntimeApiSuccess<T> | RuntimeApiFailure;
+
+// ---- Domain Types ----
 
 interface AgentSummary {
   id: string;
@@ -51,7 +81,11 @@ interface AgentRunResult {
   output?: Record<string, unknown>;
   durationMs?: number;
   costCredits?: number;
-  error?: string;
+}
+
+interface AgentSearchResult {
+  agents: AgentSummary[];
+  total: number;
 }
 
 interface UsageStats {
@@ -60,6 +94,28 @@ interface UsageStats {
   creditsAvailable: number;
   periodStart: string;
   periodEnd: string;
+}
+
+// ---- Error class for API errors ----
+
+class AgentHrApiError extends Error {
+  code: string;
+
+  constructor(code: string, message: string) {
+    super(`[${code}] ${message}`);
+    this.name = 'AgentHrApiError';
+    this.code = code;
+  }
+}
+
+// ---- Helper: unwrap the envelope ----
+
+async function unwrap<T>(res: Response): Promise<T> {
+  const body: RuntimeApiResponse<T> = await res.json();
+  if (!body.ok) {
+    throw new AgentHrApiError(body.error.code, body.error.message);
+  }
+  return body.data;
 }
 
 // ---- API Functions ----
@@ -71,20 +127,18 @@ async function searchAgents(params: {
   riskLevel?: string;
   tool?: string;
   limit?: number;
-}): Promise<AgentSummary[]> {
+}): Promise<AgentSearchResult> {
   const url = new URL(`${BASE_URL}/api/agents`);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) url.searchParams.set(key, String(value));
   }
   const res = await fetch(url.toString(), { headers });
-  if (!res.ok) throw new Error(`searchAgents failed: ${res.status}`);
-  return res.json();
+  return unwrap<AgentSearchResult>(res);
 }
 
 async function getAgent(slug: string): Promise<AgentDetail> {
   const res = await fetch(`${BASE_URL}/api/agents/${slug}`, { headers });
-  if (!res.ok) throw new Error(`getAgent failed: ${res.status}`);
-  return res.json();
+  return unwrap<AgentDetail>(res);
 }
 
 async function callAgent(
@@ -97,45 +151,50 @@ async function callAgent(
     headers,
     body: JSON.stringify({ input, mode }),
   });
-  if (res.status === 403) {
-    const err = await res.json();
-    throw new Error(`Agent blocked: ${err.reason}`);
-  }
-  if (!res.ok) throw new Error(`callAgent failed: ${res.status}`);
-  return res.json();
+  // Unwrap handles both success and error envelopes,
+  // including blocked (AGENT_BLOCKED) errors
+  return unwrap<AgentRunResult>(res);
 }
 
 async function getRunStatus(runId: string): Promise<AgentRunResult> {
   const res = await fetch(`${BASE_URL}/api/runs/${runId}`, { headers });
-  if (!res.ok) throw new Error(`getRunStatus failed: ${res.status}`);
-  return res.json();
+  return unwrap<AgentRunResult>(res);
 }
 
 async function getUsage(): Promise<UsageStats> {
   const res = await fetch(`${BASE_URL}/api/usage`, { headers });
-  if (!res.ok) throw new Error(`getUsage failed: ${res.status}`);
-  return res.json();
+  return unwrap<UsageStats>(res);
 }
 
 // ---- Usage Examples ----
 
 async function main() {
   // Search for data analysis agents
-  const agents = await searchAgents({
+  const searchResult = await searchAgents({
     query: 'data analysis',
     riskLevel: 'R0',
     limit: 5,
   });
-  console.log(`Found ${agents.length} agents`);
+  console.log(`Found ${searchResult.total} agents`);
 
-  if (agents.length > 0) {
+  if (searchResult.agents.length > 0) {
+    const agentSlug = searchResult.agents[0].id;
+
     // Get full details
-    const detail = await getAgent(agents[0].id);
+    const detail = await getAgent(agentSlug);
     console.log(`Agent: ${detail.name}`);
 
     // Call the agent
-    const result = await callAgent(agents[0].id, { data: 'sample input' });
-    console.log(`Run ${result.runId}: ${result.status}`);
+    try {
+      const result = await callAgent(agentSlug, { data: 'sample input' });
+      console.log(`Run ${result.runId}: ${result.status}`);
+    } catch (err) {
+      if (err instanceof AgentHrApiError && err.code === 'AGENT_BLOCKED') {
+        console.log('Agent is blocked:', err.message);
+      } else {
+        throw err;
+      }
+    }
   }
 
   // Check usage

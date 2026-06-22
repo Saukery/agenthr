@@ -1,6 +1,6 @@
-# call-agent Example Workflow
+# call-agent Example Workflow (V0.4.1)
 
-This example shows how a user interacts with an AgentHR-enabled Claude Code session to discover and call an agent.
+This example shows how a user interacts with an AgentHR-enabled Claude Code session to discover and call an agent. All API responses use the **AgentHR V0.4.1 unified envelope**.
 
 ## Step 1: User Request
 
@@ -14,19 +14,31 @@ Claude uses the AgentHR Skill's `search_agents` function internally.
 
 ```json
 // Request to GET /api/agents?q=summarize+meeting&limit=5
-// Response:
-[
-  {
-    "id": "agent_meeting_minutes",
-    "name": "会议纪要助手",
-    "tagline": "自动生成会议摘要和待办事项",
-    "role": "assistant",
-    "industry": "general",
-    "riskLevel": "R0",
-    "price": "免费"
+// Response (envelope applied):
+{
+  "ok": true,
+  "data": {
+    "agents": [
+      {
+        "id": "agent_meeting_minutes",
+        "name": "会议纪要助手",
+        "tagline": "自动生成会议摘要和待办事项",
+        "role": "assistant",
+        "industry": "general",
+        "riskLevel": "R0",
+        "price": "免费"
+      }
+    ],
+    "total": 1
+  },
+  "meta": {
+    "mock": true,
+    "version": "v0.4.1"
   }
-]
+}
 ```
+
+> Note: The Skill unwraps `data` before returning results to the calling code.
 
 ## Step 3: Claude Presents Options
 
@@ -57,25 +69,34 @@ Claude uses the `call_agent` function with the meeting notes as input.
   "mode": "sync"
 }
 
-// Response:
+// Response (envelope):
 {
-  "runId": "run_abc123",
-  "status": "completed",
-  "output": {
-    "summary": "Today focused on three key areas: auth implementation, search improvements, and sprint planning.",
-    "actionItems": [
-      "Alice: Complete auth module by Friday",
-      "Bob: Finalize search API spec",
-      "Team: Review sprint scope"
-    ],
-    "keyDecisions": [
-      "New landing page design approved"
-    ]
+  "ok": true,
+  "data": {
+    "runId": "run_abc123",
+    "status": "completed",
+    "output": {
+      "summary": "Today focused on three key areas: auth implementation, search improvements, and sprint planning.",
+      "actionItems": [
+        "Alice: Complete auth module by Friday",
+        "Bob: Finalize search API spec",
+        "Team: Review sprint scope"
+      ],
+      "keyDecisions": [
+        "New landing page design approved"
+      ]
+    },
+    "durationMs": 342,
+    "costCredits": 0
   },
-  "durationMs": 342,
-  "costCredits": 0
+  "meta": {
+    "mock": true,
+    "version": "v0.4.1"
+  }
 }
 ```
+
+> Note: The Skill unwraps `data` before presenting results. The calling code sees only the inner `runId`, `status`, `output`, etc.
 
 ## Step 6: Claude Presents the Result
 
@@ -92,5 +113,25 @@ Claude: Done! Here's the summary from "会议纪要助手":
 **Key Decisions:**
 - New landing page design approved
 
-_Run ID: run_abc123 | Duration: 342ms | V0.4 Mock Runtime_
+_Run ID: run_abc123 | Duration: 342ms | V0.4.1 Mock Runtime_
 ```
+
+## Error Handling Example
+
+If Claude attempts to call a blocked agent (R3/R4), the response looks like this:
+
+```json
+{
+  "ok": false,
+  "error": {
+    "code": "AGENT_BLOCKED",
+    "message": "Agent 'contract-analyzer' (R4) requires approval and is not available in V0.4 mock runtime"
+  },
+  "meta": {
+    "mock": true,
+    "version": "v0.4.1"
+  }
+}
+```
+
+Claude must check `ok` before reading `data`. When `ok` is `false`, read `error.code` and `error.message` instead, inform the user, and suggest an alternative.

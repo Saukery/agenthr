@@ -1,26 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
+import { ok, err, validateMockAuth } from '@/lib/runtime-api';
 
-export async function GET(request: NextRequest) {
-  // Check Authorization header
-  const authHeader = request.headers.get('Authorization');
-  if (!authHeader || !authHeader.startsWith('Bearer aghr_mock_')) {
-    return NextResponse.json(
-      { error: 'Unauthorized. Use Authorization: Bearer aghr_mock_xxx' },
-      { status: 401, headers: { 'X-AgentHR-Mock': 'true' } },
-    );
+export async function GET(request: Request) {
+  if (!validateMockAuth(request)) {
+    return NextResponse.json(err('UNAUTHORIZED', 'Missing or invalid Authorization header. Use: Bearer aghr_mock_xxx'), { status: 401 });
   }
 
-  // Mock usage data — no real billing
-  return NextResponse.json(
-    {
-      balanceCents: 5000,
-      currency: 'CNY',
-      monthlyRuns: 100,
-      usedRuns: 23,
-      remainingRuns: 77,
-      recentLogs: [],
-      mock: true,
-    },
-    { headers: { 'X-AgentHR-Mock': 'true' } },
-  );
+  return NextResponse.json(ok({
+    balanceCents: 50000,
+    currency: 'CNY',
+    monthlyIncludedRuns: 1000,
+    usedRunsThisMonth: 47,
+    remainingRuns: 953,
+    plan: 'Pro',
+    recentLogs: [
+      { eventType: 'agent_call', amountCents: 15, createdAt: new Date().toISOString() },
+      { eventType: 'agent_call', amountCents: 30, createdAt: new Date(Date.now() - 3600000).toISOString() },
+      { eventType: 'agent_search', amountCents: 0, createdAt: new Date(Date.now() - 7200000).toISOString() },
+    ],
+  }));
 }
