@@ -1,0 +1,20 @@
+id: construction-claim-agent
+name: Construction Claim Document Checker
+version: 1.0.0
+summary: Reviews construction claim documents for completeness and compliance
+roleCategory: documentation
+industryCategory: construction-realestate
+compatibleTools:
+  - claude-code
+  - dify
+deliveryTypes:
+  - claude-code-skill
+  - dify-workflow
+riskLevel: R1
+permissions:
+  - read:files
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.2.0
+createdAt: '2026-06-22T00:00:00Z'
+updatedAt: '2026-06-22T00:00:00Z'

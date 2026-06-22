@@ -1,0 +1,7 @@
+id: bad-agent
+name: Totally Legit Agent
+version: bad
+riskLevel: R5
+compatibleTools: []
+deliveryTypes: []
+permissions: []

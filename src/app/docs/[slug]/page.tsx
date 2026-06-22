@@ -9,30 +9,32 @@ interface Doc {
 
 const DOCS: Record<string, Doc> = {
   'package-spec': {
-    title: 'Agent 封装规范 V0.1',
+    title: 'Agent Package 规范 V0.2',
     lastUpdated: '2026-06-22',
     content: `
       <section>
         <h2>概述</h2>
-        <p>Agent 封装规范定义了 AI Agent 模板的标准打包格式，确保所有 Agent 在 AgentHR 目录中具有统一的结构和元数据。遵循此规范的 Agent 可以被目录系统自动识别、索引和展示。</p>
+        <p>Agent Package V0.2 定义了 AI Agent 的标准化打包格式。基于 <code>agent.yaml</code> 清单驱动的声明式规范，确保 Agent 在目录中具有统一的结构、可校验的元数据和安全边界。详见 <code>docs/AGENT_PACKAGE_V0_2.md</code>。</p>
       </section>
 
       <section>
         <h2>包结构</h2>
-        <p>一个标准的 Agent 包包含以下文件和目录：</p>
         <ul>
-          <li><strong>package.json</strong> — 元数据描述文件，定义 Agent 的基本信息</li>
-          <li><strong>SKILL.md</strong> — 核心行为定义文件，描述 Agent 的能力和行为</li>
-          <li><strong>README.md</strong> — 供人类阅读的文档，介绍用途、配置和使用方法</li>
-          <li><strong>examples/</strong> — 示例用法目录，包含典型使用场景的演示</li>
-          <li><strong>tests/</strong> — 测试/验证脚本目录，确保 Agent 按预期工作</li>
-          <li><strong>assets/</strong> (可选) — 静态资源目录，存放图标、图片等资源文件</li>
+          <li><strong>agent.yaml</strong> (必填) — 机器可读清单</li>
+          <li><strong>README.md</strong> (必填) — 人类可读说明</li>
+          <li><strong>system_prompt.md</strong> (必填) — 核心行为定义</li>
+          <li><strong>risk_card.md</strong> (必填) — 风险评估卡</li>
+          <li><strong>workflow.md</strong> — 标准工作流</li>
+          <li><strong>install.md</strong> — 安装说明</li>
+          <li><strong>license.md</strong> — 许可证</li>
+          <li><strong>examples/</strong> — 输入/输出样例</li>
+          <li><strong>evals/</strong> — 评估用例</li>
+          <li><strong>knowledge/</strong> — 领域知识</li>
         </ul>
       </section>
 
       <section>
-        <h2>package.json 字段</h2>
-        <p>package.json 是 Agent 包的元数据核心，包含以下必填和可选字段：</p>
+        <h2>agent.yaml 必填字段</h2>
         <table>
           <thead>
             <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>

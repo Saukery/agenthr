@@ -1,0 +1,27 @@
+id: finance-research-agent
+name: Financial Research Assistant
+version: 1.0.0
+summary: Organizes financial data and generates research summaries. Does NOT provide investment advice.
+roleCategory: research-analysis
+industryCategory: finance-insurance
+compatibleTools:
+  - claude-code
+  - gpts
+deliveryTypes:
+  - claude-code-skill
+  - gpt-custom
+riskLevel: R1
+permissions:
+  - read:files
+  - read:database (for reference data only)
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.2.0
+createdAt: '2026-06-22T00:00:00Z'
+updatedAt: '2026-06-22T00:00:00Z'
+complianceNotes: |
+  DISCLAIMER: This agent provides information organization only.
+  It does NOT constitute investment advice, financial planning,
+  or trading recommendations. All outputs must be reviewed by
+  a qualified financial professional before use in any
+  decision-making context.

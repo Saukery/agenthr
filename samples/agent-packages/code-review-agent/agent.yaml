@@ -1,0 +1,20 @@
+id: code-review-agent
+name: Senior Code Reviewer
+version: 1.0.0
+summary: AI-powered deep code review covering security, performance, and maintainability
+roleCategory: coding
+industryCategory: software-it
+compatibleTools:
+  - claude-code
+  - cursor
+deliveryTypes:
+  - claude-code-skill
+  - cursor-rule
+riskLevel: R1
+permissions:
+  - read:files
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.2.0
+createdAt: '2026-06-22T00:00:00Z'
+updatedAt: '2026-06-22T00:00:00Z'
