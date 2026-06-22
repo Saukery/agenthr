@@ -1,0 +1,172 @@
+import { prisma } from '@/lib/prisma';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const agents = await prisma.agent.findMany({ select: { slug: true } });
+  return agents.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const agent = await prisma.agent.findUnique({
+    where: { slug },
+    select: { name: true, tagline: true },
+  });
+  if (!agent) return { title: 'Agent Not Found' };
+  return {
+    title: `${agent.name} — AgentHR`,
+    description: agent.tagline,
+  };
+}
+
+export default async function AgentDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const agent = await prisma.agent.findUnique({
+    where: { slug },
+    include: {
+      role: true,
+      industry: true,
+      riskLevel: true,
+      tools: { include: { tool: true } },
+    },
+  });
+
+  if (!agent) notFound();
+
+  const isComingSoon = !agent.riskLevel.availableForMVP;
+  const riskCode = agent.riskLevel.code;
+  const highlights: string[] = JSON.parse(agent.highlights || '[]');
+
+  const statusLabel =
+    agent.status === 'active'
+      ? 'Active'
+      : agent.status === 'coming_soon'
+        ? 'Coming Soon'
+        : 'Disabled';
+
+  return (
+    <div className="max-w-3xl mx-auto reveal-section">
+      <Link
+        href="/agents"
+        className="text-sm text-slate-300 hover:text-white mb-6 inline-block"
+      >
+        &larr; 返回 Agent 目录
+      </Link>
+
+      <div className="card-outer">
+        <div className="card-inner overflow-hidden space-y-6">
+          {isComingSoon && (
+            <div className="bg-red-500/[0.04] border-b border-red-500/[0.12] -mx-6 -mt-6 mb-6 px-6 py-4">
+              <div className="flex items-start gap-3">
+                <span className="text-2xl flex-shrink-0">🚧</span>
+                <div>
+                  <h2 className="text-base font-bold text-red-300">
+                    {riskCode === 'R4' ? 'Disabled — 受监管/高风险，V0.1 禁止开放' : 'Coming Soon — 涉及外部操作，V0.1 暂不开放'}
+                  </h2>
+                  <p className="text-sm text-red-400 mt-1">
+                    {riskCode === 'R4'
+                      ? '此 Agent 涉及受监管或高风险场景（R4），根据 AgentHR 安全政策，V0.1 目录 MVP 阶段禁止作为可用商品展示。未来版本需通过完整合规审查后方可开放。'
+                      : '此 Agent 涉及外部 API 调用或第三方系统操作（R3），需要身份认证、操作审计和人工审批节点。V0.1 目录 MVP 阶段暂不支持此类 Agent 的部署和使用。'}
+                  </p>
+                  <div className="mt-3 flex items-center gap-2 text-xs text-red-400 font-medium">
+                    <span className="px-2 py-0.5 rounded border border-red-500/[0.3] bg-red-500/[0.06] text-red-300">不在 V0.1 中开放使用</span>
+                    <span className="px-2 py-0.5 rounded border border-red-500/[0.3] bg-red-500/[0.06] text-red-300">下载/部署/使用按钮已禁用</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div>
+            <h1 className="text-2xl font-bold text-white tracking-[-0.02em]">{agent.name}</h1>
+            <p className="text-slate-300 mt-1">{agent.tagline}</p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <span className="badge-surface">
+              {agent.role.nameZh}
+            </span>
+            <span className="badge-surface">
+              {agent.industry.nameZh}
+            </span>
+            <span className="badge-risk" style={{ backgroundColor: agent.riskLevel.color }}>
+              {agent.riskLevel.code} {agent.riskLevel.nameZh}
+            </span>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-semibold text-slate-200 mb-2">简介</h2>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-[65ch]">{agent.description}</p>
+          </div>
+
+          {highlights.length > 0 && (
+            <div>
+              <h2 className="text-sm font-semibold text-slate-200 mb-2">亮点</h2>
+              <ul className="space-y-2">
+                {highlights.map((h, i) => (
+                  <li key={i} className="text-sm text-slate-300 pl-4 border-l border-white/[0.08]">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div>
+            <h2 className="text-sm font-semibold text-slate-200 mb-2">适用场景</h2>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-[65ch] whitespace-pre-wrap">
+              {agent.useCases}
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-semibold text-slate-200 mb-2">工具</h2>
+            <div className="flex flex-wrap gap-2">
+              {agent.tools.length > 0 ? (
+                agent.tools.map((at) => (
+                  <span
+                    key={at.tool.id}
+                    className="px-3 py-1 rounded text-sm bg-white/[0.04] border border-white/[0.06] text-slate-300"
+                  >
+                    {at.tool.nameZh}
+                  </span>
+                ))
+              ) : (
+                <span className="text-sm text-slate-400">无</span>
+              )}
+            </div>
+          </div>
+
+          <div className="border-t border-white/[0.04] pt-4 grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <span className="text-slate-400">价格</span>
+              <p className="text-slate-200">{agent.price}</p>
+            </div>
+            <div>
+              <span className="text-slate-400">状态</span>
+              <p className="text-slate-200">{statusLabel}</p>
+            </div>
+            <div>
+              <span className="text-slate-400">创建时间</span>
+              <p className="text-slate-200">
+                {agent.createdAt.toLocaleDateString('zh-CN')}
+              </p>
+            </div>
+            <div>
+              <span className="text-slate-400">更新时间</span>
+              <p className="text-slate-200">
+                {agent.updatedAt.toLocaleDateString('zh-CN')}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

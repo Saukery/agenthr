@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// ─── Agent: 核心实体 ───────────────────────────────────────────
+model Agent {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String
+  description String
+  avatarUrl   String?
+  price       String   @default("Free")
+  status      String   @default("active") // active | coming_soon | disabled
+
+  // 分类关联
+  roleId      String
+  industryId  String
+  riskLevelId String
+
+  role        Role      @relation(fields: [roleId], references: [id])
+  industry    Industry  @relation(fields: [industryId], references: [id])
+  riskLevel   RiskLevel @relation(fields: [riskLevelId], references: [id])
+
+  // 多对多：工具
+  tools AgentTool[]
+
+  // 元数据
+  highlights String         // 亮点列表 (JSON string)
+  useCases   String         // 适用场景 (markdown)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}
+
+// ─── Role: 通用岗位 ────────────────────────────────────────────
+model Role {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  nameZh      String
+  description String
+  icon        String?
+  agents      Agent[]
+}
+
+// ─── Industry: 行业 ─────────────────────────────────────────────
+model Industry {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  name           String
+  nameZh         String
+  description    String
+  icon           String?
+  complianceNote String? // 合规提示（金融/医疗/法律行业必须填写）
+  agents         Agent[]
+}
+
+// ─── Tool: 工具/平台 ────────────────────────────────────────────
+model Tool {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  nameZh      String
+  description String
+  icon        String?
+  agents      AgentTool[]
+}
+
+// ─── AgentTool: Agent-工具 多对多 ────────────────────────────────
+model AgentTool {
+  id      String @id @default(cuid())
+  agentId String
+  toolId  String
+  agent   Agent  @relation(fields: [agentId], references: [id])
+  tool    Tool   @relation(fields: [toolId], references: [id])
+
+  @@unique([agentId, toolId])
+}
+
+// ─── RiskLevel: 风险等级 ─────────────────────────────────────────
+model RiskLevel {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  code           String  @unique // R0, R1, R2, R3, R4
+  name           String
+  nameZh         String
+  description    String
+  color          String  // hex color for badge
+  availableForMVP Boolean @default(true) // R3/R4 = false
+  agents         Agent[]
+}

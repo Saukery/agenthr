@@ -1,0 +1,43 @@
+# AgentHR Roadmap
+
+## V0.1 — Directory MVP (当前版本)
+- [x] Agent 目录浏览和筛选
+- [x] Agent 详情页
+- [x] 分类浏览（岗位/行业/工具）
+- [x] 风险等级体系
+- [x] 文档页面（封装规范/风险等级/MVP边界）
+- [x] Admin Mock 只读页
+- [x] 50+ Mock Agent 种子数据
+- [x] Prisma + SQLite 数据层
+
+## V0.2 — Basic Platform
+- [ ] 用户注册 / 登录（NextAuth.js）
+- [ ] Agent 创建和编辑（Admin）
+- [ ] Agent 搜索（全文检索）
+- [ ] Agent 版本管理
+- [ ] Tag 系统
+- [ ] 角色权限（Admin / User）
+- [ ] 迁移到 PostgreSQL
+
+## V0.3 — Community Features
+- [ ] Agent 评分和评论
+- [ ] Agent 收藏和分享
+- [ ] 支付 / 订阅集成
+- [ ] 开发者 Dashboard
+- [ ] API (REST)
+- [ ] 国际化 (i18n)
+- [ ] Agent 使用统计
+
+## V1.0 — Agent Runtime
+- [ ] Agent 执行沙箱
+- [ ] API Key 管理（加密存储）
+- [ ] R3/R4 Agent 支持（需审批）
+- [ ] 执行审计日志
+- [ ] 成本追踪
+- [ ] 企业 SSO
+
+## 永不做 (Never)
+- 金融自动交易（监管红线）
+- 医疗诊断（监管红线）
+- 法律结论（监管红线）
+- 无人工审核的全自动高风险决策

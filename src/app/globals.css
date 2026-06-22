@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#09090d] text-slate-200 antialiased;
+    font-family: 'SF Pro Display', 'Geist Sans', 'Helvetica Neue', system-ui, sans-serif;
+  }
+
+  /* Ambient background glow — ultra subtle, fixed behind everything */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99,102,241,0.04), transparent),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(99,102,241,0.02), transparent);
+  }
+}
+
+@layer components {
+  /* ── Scroll-Reveal Animation ──────────────────────────── */
+  @keyframes reveal-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes reveal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50%      { opacity: 1; }
+  }
+  /* Apply reveal to each section */
+  .reveal-section {
+    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .reveal-section:nth-child(1) { animation-delay: 0.05s; }
+  .reveal-section:nth-child(2) { animation-delay: 0.12s; }
+  .reveal-section:nth-child(3) { animation-delay: 0.19s; }
+  .reveal-section:nth-child(4) { animation-delay: 0.26s; }
+  .reveal-section:nth-child(5) { animation-delay: 0.33s; }
+
+  /* ── Card stagger for grids ───────────────────────────── */
+  .card-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .card-stagger > *:nth-child(2) { animation-delay: 0.10s; }
+  .card-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+  .card-stagger > *:nth-child(4) { animation-delay: 0.20s; }
+  .card-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+  .card-stagger > *:nth-child(6) { animation-delay: 0.30s; }
+  .card-reveal {
+    animation: reveal-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* ── Double-Bezel Card System ─────────────────────────── */
+  .card-outer {
+    @apply bg-white/[0.04] border border-white/[0.08] rounded-2xl p-[1px];
+    transition: border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease, transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .card-inner {
+    @apply bg-[#111118] rounded-[15px] p-6;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+  }
+  .card-hover:hover {
+    @apply border-white/[0.16] bg-white/[0.06];
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px -8px rgba(99,102,241,0.10), 0 2px 8px -2px rgba(0,0,0,0.3);
+  }
+
+  /* ── Badge System ─────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-[0.02em];
+  }
+  .badge-surface {
+    @apply badge bg-white/[0.06] text-slate-300 border border-white/[0.08];
+  }
+  .badge-brand {
+    @apply badge bg-indigo-500/[0.10] text-indigo-300 border border-indigo-500/[0.14];
+  }
+  .badge-risk {
+    @apply badge text-white font-semibold tracking-[0.04em];
+  }
+
+  /* ── Section Titles ───────────────────────────────────── */
+  .section-eyebrow {
+    @apply inline-block px-3 py-1 rounded-full text-[10px] font-medium uppercase tracking-[0.15em] text-slate-400 bg-white/[0.04] border border-white/[0.06] mb-4;
+  }
+  .section-title {
+    @apply text-3xl font-bold text-white tracking-[-0.02em] leading-tight;
+  }
+  .section-subtitle {
+    @apply text-base text-slate-300 mt-3 max-w-2xl leading-relaxed;
+  }
+
+  /* ── Glass Panel ──────────────────────────────────────── */
+  .glass-panel {
+    @apply bg-white/[0.03] border border-white/[0.08] rounded-2xl backdrop-blur-xl;
+  }
+
+  /* ── Button System ────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-white text-black px-5 py-2.5 text-sm font-medium;
+    transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .btn-primary:hover {
+    @apply bg-slate-200;
+    transform: scale(0.98);
+  }
+  .btn-primary:active {
+    transform: scale(0.96);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl bg-white/[0.05] text-slate-200 border border-white/[0.08] px-5 py-2.5 text-sm font-medium;
+    transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .btn-ghost:hover {
+    @apply bg-white/[0.10] border-white/[0.16] text-white;
+    transform: scale(0.98);
+  }
+  .btn-ghost:active {
+    transform: scale(0.96);
+  }
+
+  /* ── Nav Pill Glow ────────────────────────────────────── */
+  .nav-pill {
+    transition: box-shadow 0.6s ease;
+  }
+  .nav-pill:hover {
+    box-shadow: 0 4px 24px -8px rgba(99,102,241,0.12), 0 1px 2px rgba(255,255,255,0.04) inset;
+  }
+
+  /* ── Prose for docs ───────────────────────────────────── */
+  .doc-content h2 { @apply text-xl font-bold text-white mt-8 mb-4 tracking-[-0.01em]; }
+  .doc-content h3 { @apply text-base font-semibold text-slate-200 mt-6 mb-3; }
+  .doc-content p { @apply text-slate-300 leading-relaxed mb-4 max-w-[65ch]; }
+  .doc-content ul, .doc-content ol { @apply text-slate-300 list-disc list-inside mb-4 space-y-1; }
+  .doc-content code { @apply bg-white/[0.06] text-slate-300 px-1.5 py-0.5 rounded text-sm font-mono; }
+  .doc-content strong { @apply text-white font-semibold; }
+  .doc-content table { @apply w-full border-collapse my-4; }
+  .doc-content th { @apply text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] border-b border-white/[0.08] py-2 px-3; }
+  .doc-content td { @apply text-sm text-slate-300 border-b border-white/[0.05] py-2 px-3; }
+}
