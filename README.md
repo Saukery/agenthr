@@ -87,6 +87,15 @@ Agent ──┬── Role (岗位: 10 种)
 
 详见 `docs/ROADMAP.md`
 
+## 质量验证
+
+```bash
+pnpm verify    # lint + typecheck + build (全量检查)
+pnpm lint      # ESLint only
+pnpm typecheck # TypeScript only
+pnpm build     # Build only
+```
+
 ## 文档
 
 - [产品设计](docs/PRODUCT_DESIGN.md)
@@ -94,7 +103,20 @@ Agent ──┬── Role (岗位: 10 种)
 - [风险等级体系](docs/RISK_LEVELS.md)
 - [MVP 边界说明](docs/MVP_BOUNDARY.md)
 - [路线图](docs/ROADMAP.md)
+- [本地开发指南](docs/LOCAL_DEVELOPMENT.md)
+- [QA 检查清单](docs/QA_CHECKLIST.md)
+- [合规边界](docs/COMPLIANCE_BOUNDARY.md)
+
+## 常见问题
+
+**Q: quant-mini 的 3000 端口被 AgentHR 占用了？**
+A: AgentHR dev server 固定在 `127.0.0.1:3100`，不会占用 3000。
+如果发现 AgentHR 占用 3000，说明使用了错误的启动方式（如直接 `next dev` 而非 `pnpm dev`）。
+正确方式：`pnpm dev`，访问 `http://127.0.0.1:3100`。
+
+**Q: 页面显示 "bg-surface-950 class does not exist"？**
+A: 使用 `pnpm dev` 启动（不要直接用 `next dev`）。Tailwind 配置文件已正确设置 surface 色板。
 
 ## 免责声明
 
-AgentHR V0.1 为目录型 MVP，所有 Agent 数据为 Mock 种子数据，仅供技术评估参考。本产品不提供金融交易、医疗诊断或法律意见。
+AgentHR V0.1 为目录型 MVP，所有 Agent 数据为 Mock 种子数据，仅供技术评估参考。本产品不提供金融交易、医疗诊断或法律意见。详见 `docs/COMPLIANCE_BOUNDARY.md`。
