@@ -233,6 +233,90 @@ model PaymentIntentMock {
   updatedAt DateTime @updatedAt
 }
 
+// ─── DeveloperAccount: 开发者账户 ─────────────────────────────
+model DeveloperAccount {
+  id        String   @id @default(cuid())
+  name      String
+  handle    String   @unique
+  email     String
+  company   String?
+  status    String   @default("ACTIVE")  // ACTIVE|SUSPENDED|PENDING
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  apiKeys   ApiKeyMock[]
+  balances  CreditBalance[]
+  runs      AgentRun[]
+  usageLogs UsageLog[]
+}
+
+// ─── ApiKeyMock: Mock API 密钥 ────────────────────────────────
+model ApiKeyMock {
+  id          String    @id @default(cuid())
+  developerId String
+  keyPrefix   String    // "aghr_mock_"
+  keyHashMock String
+  label       String
+  status      String    @default("ACTIVE")  // ACTIVE|REVOKED
+  scopesJson  String    // JSON array of scopes
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+  developer   DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── CreditBalance: 信用余额 ──────────────────────────────────
+model CreditBalance {
+  id                 String   @id @default(cuid())
+  developerId        String
+  balanceCents       Int      @default(0)
+  currency           String   @default("CNY")
+  monthlyIncludedRuns Int     @default(100)
+  usedRunsThisMonth  Int      @default(0)
+  updatedAt          DateTime @updatedAt
+  developer          DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── AgentRun: Agent 执行记录 ─────────────────────────────────
+model AgentRun {
+  id            String    @id @default(cuid())
+  developerId   String
+  agentId       String
+  apiKeyId      String?
+  runId         String    @unique
+  status        String    @default("QUEUED")  // QUEUED|RUNNING|SUCCEEDED|FAILED|BLOCKED
+  inputSummary  String?
+  outputPreview String?
+  riskLevel     String
+  costCents     Int       @default(0)
+  latencyMs     Int       @default(0)
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+  developer     DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── UsageLog: 使用日志 ───────────────────────────────────────
+model UsageLog {
+  id          String   @id @default(cuid())
+  developerId String
+  agentRunId  String?
+  eventType   String   // "agent_call"|"agent_search"|"run_created"|"billing"
+  amountCents Int      @default(0)
+  metadataJson String?
+  createdAt   DateTime @default(now())
+  developer   DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── RuntimePlan: 运行时套餐 ──────────────────────────────────
+model RuntimePlan {
+  id          String   @id @default(cuid())
+  name        String
+  priceCents  Int
+  monthlyRuns Int
+  overageCents Int
+  featuresJson String  // JSON array
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 // ─── ReviewDecision: 审核决定 ───────────────────────────────────
 model ReviewDecision {
   id           String   @id @default(cuid())

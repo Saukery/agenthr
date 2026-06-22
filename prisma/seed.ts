@@ -354,6 +354,94 @@ async function main() {
   });
   console.log('  ✓ 2 Payment Intent Mocks created');
 
+  // ─── V0.4 DeveloperAccounts ────────────────────────────────────
+  const dev1 = await prisma.developerAccount.create({
+    data: { name: 'Dev Studio Alpha', handle: 'dev-alpha', email: 'dev@alpha.dev', company: 'Alpha Labs', status: 'ACTIVE' },
+  });
+  const dev2 = await prisma.developerAccount.create({
+    data: { name: 'Beta Integration Co', handle: 'beta-integration', email: 'dev@beta.dev', company: 'Beta Inc', status: 'ACTIVE' },
+  });
+  const dev3 = await prisma.developerAccount.create({
+    data: { name: 'Pending Dev', handle: 'pending-dev', email: 'pending@example.com', status: 'PENDING' },
+  });
+  console.log('  ✓ 3 DeveloperAccounts created');
+
+  // ─── V0.4 ApiKeyMocks ──────────────────────────────────────────
+  await prisma.apiKeyMock.create({
+    data: { developerId: dev1.id, keyPrefix: 'aghr_mock_', keyHashMock: 'mock_hash_alpha_001', label: 'Production Key', scopesJson: '["search","call","read"]' },
+  });
+  await prisma.apiKeyMock.create({
+    data: { developerId: dev2.id, keyPrefix: 'aghr_mock_', keyHashMock: 'mock_hash_beta_001', label: 'Test Key', scopesJson: '["search","read"]' },
+  });
+  await prisma.apiKeyMock.create({
+    data: { developerId: dev3.id, keyPrefix: 'aghr_mock_', keyHashMock: 'mock_hash_pending_001', label: 'Default', scopesJson: '["search"]', status: 'REVOKED' },
+  });
+  console.log('  ✓ 3 ApiKeyMocks created');
+
+  // ─── V0.4 CreditBalances ───────────────────────────────────────
+  await prisma.creditBalance.create({
+    data: { developerId: dev1.id, balanceCents: 50000, monthlyIncludedRuns: 1000, usedRunsThisMonth: 47 },
+  });
+  await prisma.creditBalance.create({
+    data: { developerId: dev2.id, balanceCents: 10000, monthlyIncludedRuns: 100, usedRunsThisMonth: 89 },
+  });
+  await prisma.creditBalance.create({
+    data: { developerId: dev3.id, balanceCents: 0 },
+  });
+  console.log('  ✓ 3 CreditBalances created');
+
+  // ─── V0.4 Agent References ─────────────────────────────────────
+  const agentSR = (await prisma.agent.findUnique({ where: { slug: 'senior-code-reviewer' } }))!;
+  const agentFSB = (await prisma.agent.findUnique({ where: { slug: 'fullstack-builder' } }))!;
+  const agentFA = (await prisma.agent.findUnique({ where: { slug: 'financial-analyst' } }))!;
+  const agentPY = (await prisma.agent.findUnique({ where: { slug: 'python-backend-dev' } }))!;
+  const agentCA = (await prisma.agent.findUnique({ where: { slug: 'contract-analyzer' } }))!;
+  const agentPT = (await prisma.agent.findUnique({ where: { slug: 'patient-triage-assist' } }))!;
+
+  // ─── V0.4 AgentRuns ────────────────────────────────────────────
+  await prisma.agentRun.create({
+    data: { developerId: dev1.id, agentId: agentSR.id, runId: 'run_001_abc', status: 'SUCCEEDED', inputSummary: 'Review auth.ts for security issues', outputPreview: 'Found 3 issues: XSS in line 42, missing CSRF token in form handler, hardcoded credentials in line 128.', riskLevel: 'R1', costCents: 15, latencyMs: 2340, completedAt: new Date() },
+  });
+  await prisma.agentRun.create({
+    data: { developerId: dev1.id, agentId: agentFSB.id, runId: 'run_002_def', status: 'SUCCEEDED', inputSummary: 'Build a REST API endpoint for user profiles', outputPreview: 'Generated src/api/users.ts with GET/POST handlers, Prisma schema extension, and input validation.', riskLevel: 'R2', costCents: 45, latencyMs: 8900, completedAt: new Date() },
+  });
+  await prisma.agentRun.create({
+    data: { developerId: dev2.id, agentId: agentFA.id, runId: 'run_003_ghi', status: 'SUCCEEDED', inputSummary: 'Analyze Q2 revenue trends', outputPreview: 'Revenue increased 12.3% QoQ. Top drivers: Enterprise tier (+18%), API usage (+9%). Recommend: increase Enterprise sales investment.', riskLevel: 'R1', costCents: 30, latencyMs: 4500, completedAt: new Date() },
+  });
+  await prisma.agentRun.create({
+    data: { developerId: dev1.id, agentId: agentPY.id, runId: 'run_004_jkl', status: 'FAILED', inputSummary: 'Deploy microservice to production', outputPreview: 'Error: agent timeout after 30s. The deployment script exceeded max execution time.', riskLevel: 'R2', costCents: 0, latencyMs: 30000 },
+  });
+  await prisma.agentRun.create({
+    data: { developerId: dev1.id, agentId: agentCA.id, runId: 'run_005_mno', status: 'BLOCKED', inputSummary: 'Review this NDA contract', outputPreview: 'BLOCKED: R3 risk level agent. External action required.', riskLevel: 'R3', costCents: 0, latencyMs: 0 },
+  });
+  await prisma.agentRun.create({
+    data: { developerId: dev2.id, agentId: agentPT.id, runId: 'run_006_pqr', status: 'BLOCKED', inputSummary: 'Triage patient symptoms', outputPreview: 'BLOCKED: R4 risk level agent. Regulated domain, disabled in V0.4.', riskLevel: 'R4', costCents: 0, latencyMs: 0 },
+  });
+  console.log('  ✓ 6 AgentRuns created');
+
+  // ─── V0.4 UsageLogs ────────────────────────────────────────────
+  await prisma.usageLog.create({ data: { developerId: dev1.id, eventType: 'agent_call', amountCents: 15 } });
+  await prisma.usageLog.create({ data: { developerId: dev1.id, eventType: 'agent_call', amountCents: 45 } });
+  await prisma.usageLog.create({ data: { developerId: dev1.id, eventType: 'agent_search', amountCents: 0 } });
+  await prisma.usageLog.create({ data: { developerId: dev2.id, eventType: 'agent_call', amountCents: 30 } });
+  await prisma.usageLog.create({ data: { developerId: dev2.id, eventType: 'agent_search', amountCents: 0 } });
+  await prisma.usageLog.create({ data: { developerId: dev1.id, eventType: 'billing', amountCents: -50000, metadataJson: '{"type":"top_up","cents":50000}' } });
+  await prisma.usageLog.create({ data: { developerId: dev1.id, eventType: 'agent_call', amountCents: 0 } });
+  await prisma.usageLog.create({ data: { developerId: dev2.id, eventType: 'agent_search', amountCents: 0 } });
+  console.log('  ✓ 8 UsageLogs created');
+
+  // ─── V0.4 RuntimePlans ─────────────────────────────────────────
+  await prisma.runtimePlan.create({
+    data: { name: 'Free', priceCents: 0, monthlyRuns: 100, overageCents: 0, featuresJson: '["100 runs/month","Community agents","API access","Rate limited"]' },
+  });
+  await prisma.runtimePlan.create({
+    data: { name: 'Pro', priceCents: 9900, monthlyRuns: 5000, overageCents: 5, featuresJson: '["5,000 runs/month","All public agents","Priority API","Usage analytics","Email support"]' },
+  });
+  await prisma.runtimePlan.create({
+    data: { name: 'Team', priceCents: 49900, monthlyRuns: 50000, overageCents: 3, featuresJson: '["50,000 runs/month","All agents","Dedicated throughput","Custom agents","SSO","Slack support","99.9% SLA"]' },
+  });
+  console.log('  ✓ 3 RuntimePlans created');
+
   console.log('✅ Seed complete!');
 }
 

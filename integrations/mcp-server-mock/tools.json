@@ -1,0 +1,95 @@
+[
+  {
+    "name": "search_agents",
+    "description": "Search the AgentHR directory by query, role, industry, risk level, or tool. Returns matching agent summaries.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Full-text search across agent name and tagline"
+        },
+        "role": {
+          "type": "string",
+          "description": "Filter by role slug (e.g. \"analyst\", \"developer\", \"designer\")"
+        },
+        "industry": {
+          "type": "string",
+          "description": "Filter by industry slug (e.g. \"technology\", \"finance\")"
+        },
+        "riskLevel": {
+          "type": "string",
+          "description": "Filter by risk level (R0, R1, R2, R3, R4)"
+        },
+        "tool": {
+          "type": "string",
+          "description": "Filter by tool slug (e.g. \"python\", \"slack\")"
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum number of results to return (default: 10)"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_agent",
+    "description": "Get full details of a specific agent by slug. Returns description, highlights, use cases, tools, risk level, and pricing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "The agent slug (e.g. \"data-analyst\", \"meeting-minutes\")"
+        }
+      },
+      "required": ["slug"]
+    }
+  },
+  {
+    "name": "call_agent",
+    "description": "Invoke an agent with input data. In V0.4 this is a mock call — no real LLM execution occurs. R3/R4 agents are blocked.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "agentSlug": {
+          "type": "string",
+          "description": "The slug of the agent to call"
+        },
+        "input": {
+          "type": "object",
+          "description": "Input payload to send to the agent",
+          "additionalProperties": true
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["sync", "async"],
+          "description": "Call mode: \"sync\" returns result inline, \"async\" returns a run ID for polling"
+        }
+      },
+      "required": ["agentSlug", "input"]
+    }
+  },
+  {
+    "name": "get_run_status",
+    "description": "Poll the status of an asynchronous agent run. Returns current status, output (if completed), duration, and cost.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "description": "The run ID returned from an async call_agent request"
+        }
+      },
+      "required": ["runId"]
+    }
+  },
+  {
+    "name": "get_usage",
+    "description": "Get current account usage statistics: total runs, credits consumed, and available credits for the current billing period.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+]

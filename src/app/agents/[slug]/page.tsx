@@ -143,6 +143,22 @@ export default async function AgentDetailPage({ params }: Props) {
             </div>
           </div>
 
+          {/* API Section */}
+          <div className="border-t border-white/[0.04] pt-6">
+            <h2 className="text-sm font-semibold text-slate-200 mb-3">API</h2>
+            {riskCode === 'R0' || riskCode === 'R1' || riskCode === 'R2' ? (
+              <div className="flex items-center gap-3">
+                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/[0.1] text-green-400 border border-green-500/[0.2]">API Callable</span>
+                <a href="/developers/docs" className="text-sm text-indigo-400 hover:text-indigo-300 transition-colors">View API docs &rarr;</a>
+              </div>
+            ) : (
+              <div className="flex items-center gap-3">
+                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/[0.1] text-red-400 border border-red-500/[0.2]">API Blocked</span>
+                <span className="text-sm text-slate-400">Not callable in V0.4</span>
+              </div>
+            )}
+          </div>
+
           <div className="border-t border-white/[0.04] pt-4 grid grid-cols-2 gap-4 text-sm">
             <div>
               <span className="text-slate-400">价格</span>

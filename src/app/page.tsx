@@ -98,6 +98,51 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Agent-to-Agent Runtime */}
+      <section className="reveal-section">
+        <span className="section-eyebrow">Runtime</span>
+        <h2 className="text-2xl font-bold text-white tracking-[-0.02em] mt-4">Agent-to-Agent Runtime</h2>
+        <p className="text-slate-300 mt-2 max-w-xl leading-relaxed">Your AI can hire agents from AgentHR. Search, call, and orchestrate AI agents through a simple API, the AgentHR Skill, or the MCP Connector.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
+          <Link href="/developers/docs" className="card-hover card-reveal">
+            <div className="card-inner">
+              <div className="w-8 h-8 rounded-lg bg-indigo-500/[0.08] border border-indigo-500/[0.12] flex items-center justify-center mb-4">
+                <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <h3 className="text-base font-semibold text-white">REST API</h3>
+              <p className="text-sm text-slate-300 mt-1.5">Call agents via HTTP. Search, invoke, and retrieve run results programmatically.</p>
+              <span className="text-xs text-indigo-400 mt-3 inline-block">View docs &rarr;</span>
+            </div>
+          </Link>
+          <Link href="/developers/docs" className="card-hover card-reveal">
+            <div className="card-inner">
+              <div className="w-8 h-8 rounded-lg bg-indigo-500/[0.08] border border-indigo-500/[0.12] flex items-center justify-center mb-4">
+                <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+                </svg>
+              </div>
+              <h3 className="text-base font-semibold text-white">AgentHR Skill</h3>
+              <p className="text-sm text-slate-300 mt-1.5">Install the AgentHR Skill for Claude Code to discover and hire agents autonomously.</p>
+              <span className="text-xs text-indigo-400 mt-3 inline-block">View docs &rarr;</span>
+            </div>
+          </Link>
+          <Link href="/developers/docs" className="card-hover card-reveal">
+            <div className="card-inner">
+              <div className="w-8 h-8 rounded-lg bg-indigo-500/[0.08] border border-indigo-500/[0.12] flex items-center justify-center mb-4">
+                <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.46-2.607a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 006.364 6.364l1.757-1.757" />
+                </svg>
+              </div>
+              <h3 className="text-base font-semibold text-white">MCP Connector</h3>
+              <p className="text-sm text-slate-300 mt-1.5">Add AgentHR as an MCP server. Search and call agents via the Model Context Protocol.</p>
+              <span className="text-xs text-indigo-400 mt-3 inline-block">View docs &rarr;</span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* MVP Notice */}
       <section className="reveal-section">
         <div className="card-outer">

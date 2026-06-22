@@ -102,6 +102,64 @@
 - [ ] `.next/` in .gitignore
 - [ ] `*.db` in .gitignore
 
+## V0.4 — Developer Platform
+
+### /developers
+- [ ] Hero section renders with title, subtitle, and CTA buttons
+- [ ] Stats cards show correct counts (developers, runs, agents available)
+- [ ] 3 integration option cards render (REST API / AgentHR Skill / MCP Connector)
+- [ ] Quick links section renders with 4 links
+- [ ] Mock Runtime Notice banner visible at bottom
+
+### /developers/api-keys
+- [ ] API key list renders
+- [ ] Create/revoke key functionality works
+- [ ] Key preview shows masked key string
+
+### /developers/usage
+- [ ] Usage stats render correctly
+- [ ] Chart or table shows per-endpoint breakdown
+
+### /developers/docs
+- [ ] API documentation renders
+- [ ] All 5 endpoints documented (search_agents, get_agent, call_agent, get_run_status, get_usage)
+- [ ] SDK examples visible (cURL, TypeScript, Python)
+- [ ] MCP integration guide visible
+
+### Homepage Runtime Section
+- [ ] "Agent-to-Agent Runtime" section renders between Explore grid and MVP Notice
+- [ ] 3 cards: REST API / AgentHR Skill / MCP Connector
+- [ ] All cards link to /developers/docs
+
+### Agent Detail API Status
+- [ ] R0-R2 agents show green "API Callable" badge with docs link
+- [ ] R3-R4 agents show red "API Blocked" badge with "Not callable in V0.4" text
+
+### API Mock Endpoints
+- [ ] `GET /api/agents` returns agent list with filters
+- [ ] `GET /api/agents/:slug` returns full agent detail
+- [ ] `POST /api/agents/:slug/call` (R0-R2) returns mock run result
+- [ ] `POST /api/agents/:slug/call` (R3-R4) returns 403 blocked
+- [ ] `GET /api/runs/:runId` returns run status
+- [ ] `GET /api/usage` returns account usage stats
+
+### Integration Files
+- [ ] `integrations/agenthr-skill/SKILL.md` — Skill definition complete
+- [ ] `integrations/agenthr-skill/examples/` — Call and search workflows
+- [ ] `integrations/mcp-server-mock/tools.json` — 5 tool definitions
+- [ ] `integrations/sdk-examples/` — curl, TypeScript, Python examples
+- [ ] `docs/RUNTIME_API_V0_4.md` — Full API documentation
+- [ ] `docs/MCP_CONNECTOR_PLAN.md` — MCP connector design plan
+
+### R3/R4 API Blocking
+- [ ] Contract Analyzer (R3): call returns 403
+- [ ] Legal Document Reviewer (R3): call returns 403
+- [ ] Drug Interaction Checker (R4): call returns 403
+- [ ] Patient Triage Assistant (R4): call returns 403
+- [ ] Tax Preparation Assistant (R4): call returns 403
+- [ ] Labor Law Checker (R4): call returns 403
+- [ ] Investment Researcher (R4): call returns 403
+
 ## Build Verification
 
 - [ ] `pnpm lint` — 0 errors, 0 warnings

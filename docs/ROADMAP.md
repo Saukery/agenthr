@@ -10,6 +10,17 @@
 - [x] 50+ Mock Agent 种子数据
 - [x] Prisma + SQLite 数据层
 
+## V0.4 — Developer Platform (当前)
+- [x] Runtime API mock (5 endpoints)
+- [x] Developer Platform pages (/developers, /developers/docs, /developers/api-keys, /developers/usage)
+- [x] Agent-to-Agent Runtime section on homepage
+- [x] AgentHR Skill definition
+- [x] MCP Server mock tools
+- [x] SDK examples (cURL, TypeScript, Python)
+- [x] R3/R4 API blocking
+- [x] Agent detail API status badges
+- [x] Integration documentation (RUNTIME_API_V0_4.md, MCP_CONNECTOR_PLAN.md)
+
 ## V0.2 — Basic Platform
 - [ ] 用户注册 / 登录（NextAuth.js）
 - [ ] Agent 创建和编辑（Admin）

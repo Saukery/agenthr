@@ -1,6 +1,6 @@
 # AgentHR — AI 数字员工人才库
 
-V0.1 Directory MVP — 可浏览、可筛选、可展示的 AI Agent 目录。
+V0.4 Developer Platform — 可浏览、可筛选、可展示、可调用的 AI Agent 目录 + Agent-to-Agent Runtime。
 
 ## 本地启动
 
@@ -36,17 +36,27 @@ pnpm start
 | `/tools/[tool]` | 工具分类 | 按工具/平台浏览 Agent |
 | `/risk-levels` | 风险等级 | R0-R4 五级风险体系说明 |
 | `/docs/[slug]` | 文档 | package-spec / risk-levels / mvp-boundary |
+| `/developers` | Developer Platform | Runtime API、文档、API Keys、Usage |
+| `/developers/docs` | API 文档 | 集成指南和 SDK 示例 |
+| `/developers/api-keys` | API Key 管理 | 创建和管理 API Key |
+| `/developers/usage` | 用量统计 | API 调用统计和账单 |
 | `/admin/agents` | Admin | 只读 mock 数据展示 |
 
 ## MVP 边界
 
-### ✅ 当前版本 (V0.1)
+### ✅ 当前版本 (V0.4)
 - 50+ Mock Agent 模板浏览
 - 岗位/行业/工具/风险等级四维筛选
 - Agent 详情展示（亮点、用例、工具集）
 - 风险等级体系（R0-R4）
 - 金融/医疗/法律行业合规提示
 - Admin 只读数据展示
+- Developer Platform (/developers, /developers/docs, /developers/api-keys, /developers/usage)
+- Agent-to-Agent Runtime API (mock, 5 endpoints)
+- R3/R4 API blocking (call returns 403)
+- AgentHR Skill 定义
+- MCP Server mock (5 tools)
+- SDK 示例 (cURL / TypeScript / Python)
 
 ### ❌ 不包含
 - 真实支付、用户注册、Agent 上传
@@ -81,6 +91,7 @@ Agent ──┬── Role (岗位: 10 种)
 
 ## 后续计划
 
+- **V0.4** — Developer Platform、Runtime API mock、AgentHR Skill、MCP Connector ✅
 - **V0.2** — 用户系统、Agent CRUD、搜索、PostgreSQL 迁移
 - **V0.3** — 评分评论、支付、API、国际化
 - **V1.0** — Agent 执行沙箱、API Key 管理、审计日志
