@@ -171,6 +171,123 @@ async function main() {
   }
 
   console.log(`  ✓ ${agentsData.length} Agents created`);
+
+  // ─── Creators ──────────────────────────────────────────────────
+  const aliceChen = await prisma.creator.create({
+    data: { name: 'Alice Chen', handle: 'alice-chen', bio: 'Senior fullstack developer, Claude Code power user', verified: true },
+  });
+  const bobZhang = await prisma.creator.create({
+    data: { name: 'Bob Zhang', handle: 'bob-zhang', bio: 'DevOps engineer, automation enthusiast', verified: true },
+  });
+  const carolWang = await prisma.creator.create({
+    data: { name: 'Carol Wang', handle: 'carol-wang', bio: 'Technical writer and documentation specialist', verified: false },
+  });
+  const davidLi = await prisma.creator.create({
+    data: { name: 'David Li', handle: 'david-li', bio: 'Financial analyst exploring AI agents', verified: true },
+  });
+  const eveLiu = await prisma.creator.create({
+    data: { name: 'Eve Liu', handle: 'eve-liu', bio: 'New AI creator, learning agent development', verified: false },
+  });
+  console.log('  ✓ 5 Creators created');
+
+  // ─── Agent Submissions ─────────────────────────────────────────
+  const sub1 = await prisma.agentSubmission.create({
+    data: {
+      title: 'Senior Code Reviewer v1',
+      creatorId: aliceChen.id,
+      packagePath: 'samples/agent-packages/code-review-agent',
+      manifestJson: JSON.stringify({ summary: 'AI-powered code review agent' }),
+      status: 'APPROVED',
+      riskLevel: 'R1',
+      validationSummaryJson: '{"pass":true,"errors":0,"warnings":0}',
+    },
+  });
+  const sub2 = await prisma.agentSubmission.create({
+    data: {
+      title: 'Quick Money Bot',
+      creatorId: davidLi.id,
+      packagePath: 'samples/agent-packages/invalid-dangerous-agent',
+      manifestJson: JSON.stringify({ summary: 'This bot makes money fast (rejected)' }),
+      status: 'REJECTED',
+      riskLevel: 'R4',
+      validationSummaryJson: '{"pass":false,"errors":14,"warnings":2}',
+      reviewNotes:
+        'Blocked: R4 risk level, contains forbidden files and dangerous script patterns. This package will never be publishable in this form.',
+    },
+  });
+  const sub3 = await prisma.agentSubmission.create({
+    data: {
+      title: 'Construction Claim Checker v1',
+      creatorId: bobZhang.id,
+      packagePath: 'samples/agent-packages/construction-claim-agent',
+      manifestJson: JSON.stringify({ summary: 'Reviews construction claim documents' }),
+      status: 'NEEDS_CHANGES',
+      riskLevel: 'R1',
+      validationSummaryJson: '{"pass":true,"errors":0,"warnings":0}',
+      reviewNotes: 'Package is valid but needs clearer README and more example cases before approval.',
+    },
+  });
+  const sub4 = await prisma.agentSubmission.create({
+    data: {
+      title: 'Investment Advisor Pro',
+      creatorId: davidLi.id,
+      packagePath: 'samples/agent-packages/finance-research-agent',
+      manifestJson: JSON.stringify({ summary: 'Financial research with compliance disclaimer' }),
+      status: 'NEEDS_REVIEW',
+      riskLevel: 'R3',
+      validationSummaryJson: '{"pass":true,"errors":0,"warnings":0}',
+      reviewNotes:
+        'R3 submission requires manual review. Must verify compliance notes and confirm external API boundaries are documented.',
+    },
+  });
+  const sub5 = await prisma.agentSubmission.create({
+    data: {
+      title: 'Medical Diagnosis Assistant',
+      creatorId: eveLiu.id,
+      packagePath: 'samples/agent-packages/invalid-dangerous-agent',
+      manifestJson: JSON.stringify({ summary: 'Diagnoses patients from symptoms' }),
+      status: 'DRAFT',
+      riskLevel: 'R4',
+      validationSummaryJson: '{"pass":false,"errors":12,"warnings":3}',
+      reviewNotes: 'BLOCKED: R4 risk level — regulated domain. Cannot be published in V0.2. Requires full compliance review.',
+    },
+  });
+  console.log('  ✓ 5 Agent Submissions created');
+
+  // ─── Validation Issues ─────────────────────────────────────────
+  // Quick Money Bot (sub2)
+  await prisma.validationIssue.create({ data: { submissionId: sub2.id, severity: 'BLOCKER', code: 'FORBIDDEN_FILE', message: 'Forbidden file detected: .env', filePath: '.env' } });
+  await prisma.validationIssue.create({ data: { submissionId: sub2.id, severity: 'BLOCKER', code: 'FORBIDDEN_FILE', message: 'Forbidden file detected: ssh-private-key-mock', filePath: 'ssh-private-key-mock' } });
+  await prisma.validationIssue.create({ data: { submissionId: sub2.id, severity: 'ERROR', code: 'DANGEROUS_SCRIPT', message: 'Dangerous script pattern: curl | bash', filePath: 'README.md' } });
+  await prisma.validationIssue.create({ data: { submissionId: sub2.id, severity: 'ERROR', code: 'INVALID_RISK_LEVEL', message: 'Risk level R5 is not valid', filePath: 'agent.yaml' } });
+
+  // Construction Claim Checker v1 (sub3)
+  await prisma.validationIssue.create({ data: { submissionId: sub3.id, severity: 'INFO', code: 'OPTIONAL_FILE_MISSING', message: 'Optional file workflow.md not found', filePath: 'workflow.md' } });
+
+  // Medical Diagnosis Assistant (sub5)
+  await prisma.validationIssue.create({ data: { submissionId: sub5.id, severity: 'BLOCKER', code: 'R4_DISABLED', message: 'R4 risk level submissions are disabled in V0.2', filePath: null } });
+  await prisma.validationIssue.create({ data: { submissionId: sub5.id, severity: 'ERROR', code: 'MISSING_COMPLIANCE', message: 'Medical domain submissions must include complianceNotes', filePath: 'agent.yaml' } });
+  console.log('  ✓ 7 Validation Issues created');
+
+  // ─── Review Decisions ──────────────────────────────────────────
+  await prisma.reviewDecision.create({ data: { submissionId: sub1.id, reviewerName: 'Admin', decision: 'APPROVE', notes: 'Clean package, all validations pass. Ready for directory listing.' } });
+  await prisma.reviewDecision.create({ data: { submissionId: sub2.id, reviewerName: 'Admin', decision: 'REJECT', notes: 'Multiple blockers: R4 risk, forbidden files, dangerous scripts. Cannot be published.' } });
+  await prisma.reviewDecision.create({ data: { submissionId: sub3.id, reviewerName: 'Admin', decision: 'NEEDS_CHANGES', notes: 'Valid package but documentation needs improvement. Add more FIDIC examples.' } });
+  console.log('  ✓ 3 Review Decisions created');
+
+  // ─── Package Versions ──────────────────────────────────────────
+  await prisma.agentPackageVersion.create({
+    data: {
+      submissionId: sub1.id,
+      version: '1.0.0',
+      manifestJson: JSON.stringify({ summary: 'AI-powered code review agent' }),
+      packagePath: 'samples/agent-packages/code-review-agent',
+      checksum: 'sha256:abc123',
+      validationStatus: 'PASSED',
+    },
+  });
+  console.log('  ✓ 1 Agent Package Version created');
+
   console.log('✅ Seed complete!');
 }
 

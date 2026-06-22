@@ -94,3 +94,75 @@ model RiskLevel {
   availableForMVP Boolean @default(true) // R3/R4 = false
   agents         Agent[]
 }
+
+// ─── Creator: 创作者 ────────────────────────────────────────────
+model Creator {
+  id        String   @id @default(cuid())
+  name      String
+  handle    String   @unique
+  bio       String?
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  submissions AgentSubmission[]
+}
+
+// ─── AgentSubmission: 提交审核 ───────────────────────────────────
+model AgentSubmission {
+  id                String   @id @default(cuid())
+  title             String
+  creatorId         String
+  packagePath       String
+  manifestJson      String   // JSON string of agent.yaml contents
+  status            String   @default("DRAFT") // DRAFT|VALIDATING|NEEDS_REVIEW|APPROVED|REJECTED|NEEDS_CHANGES
+  riskLevel         String   // R0-R4
+  validationSummaryJson String? // JSON summary of validation result
+  reviewNotes       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  creator     Creator            @relation(fields: [creatorId], references: [id])
+  issues      ValidationIssue[]
+  versions    AgentPackageVersion[]
+  decisions   ReviewDecision[]
+}
+
+// ─── AgentPackageVersion: 包版本 ────────────────────────────────
+model AgentPackageVersion {
+  id               String   @id @default(cuid())
+  submissionId     String
+  version          String
+  manifestJson     String
+  packagePath      String
+  checksum         String?
+  validationStatus String   @default("PENDING") // PENDING|PASSED|FAILED
+  createdAt        DateTime @default(now())
+
+  submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
+
+// ─── ValidationIssue: 校验问题 ──────────────────────────────────
+model ValidationIssue {
+  id           String   @id @default(cuid())
+  submissionId String
+  severity     String   // INFO|WARNING|ERROR|BLOCKER
+  code         String   // e.g. "MISSING_REQUIRED_FIELD"
+  message      String
+  filePath     String?
+  createdAt    DateTime @default(now())
+
+  submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
+
+// ─── ReviewDecision: 审核决定 ───────────────────────────────────
+model ReviewDecision {
+  id           String   @id @default(cuid())
+  submissionId String
+  reviewerName String
+  decision     String   // APPROVE|REJECT|NEEDS_CHANGES
+  notes        String?
+  createdAt    DateTime @default(now())
+
+  submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
