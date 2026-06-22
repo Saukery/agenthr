@@ -288,6 +288,72 @@ async function main() {
   });
   console.log('  ✓ 1 Agent Package Version created');
 
+  // ─── V0.3 Mock Users ────────────────────────────────────────────
+  const user1 = await prisma.mockUser.create({
+    data: { name: 'Alice Chen', email: 'alice@example.com' },
+  });
+  const user2 = await prisma.mockUser.create({
+    data: { name: 'Bob Zhang', email: 'bob@example.com' },
+  });
+  const user3 = await prisma.mockUser.create({
+    data: { name: 'Demo User', email: 'demo@agenthr.local' },
+  });
+  console.log('  ✓ 3 MockUsers created');
+
+  // ─── V0.3 Agent References ──────────────────────────────────────
+  const agentSeniorCodeReviewer = (await prisma.agent.findUnique({ where: { slug: 'senior-code-reviewer' } }))!;
+  const agentFullstackBuilder = (await prisma.agent.findUnique({ where: { slug: 'fullstack-builder' } }))!;
+  const agentPythonBackend = (await prisma.agent.findUnique({ where: { slug: 'python-backend-dev' } }))!;
+  const agentDevops = (await prisma.agent.findUnique({ where: { slug: 'devops-automator' } }))!;
+
+  // ─── V0.3 Purchases ─────────────────────────────────────────────
+  const purchase1 = await prisma.purchase.create({
+    data: { userId: user1.id, agentId: agentSeniorCodeReviewer.id, orderNo: 'ORD-2026-0001', amountCny: 99.00, currency: 'CNY', status: 'PAID', paymentProvider: 'mock', paymentMode: 'mock', paidAt: new Date() },
+  });
+  const purchase2 = await prisma.purchase.create({
+    data: { userId: user2.id, agentId: agentFullstackBuilder.id, orderNo: 'ORD-2026-0002', amountCny: 199.00, currency: 'CNY', status: 'PAID', paymentProvider: 'mock', paymentMode: 'mock', paidAt: new Date() },
+  });
+  const purchase3 = await prisma.purchase.create({
+    data: { userId: user1.id, agentId: agentPythonBackend.id, orderNo: 'ORD-2026-0003', amountCny: 149.00, currency: 'CNY', status: 'PAID', paymentProvider: 'mock', paymentMode: 'mock', paidAt: new Date() },
+  });
+  const purchase4 = await prisma.purchase.create({
+    data: { userId: user3.id, agentId: agentDevops.id, orderNo: 'ORD-2026-0004', amountCny: 299.00, currency: 'CNY', status: 'PENDING', paymentProvider: null, paymentMode: 'mock' },
+  });
+  console.log('  ✓ 4 Purchases created');
+
+  // ─── V0.3 Download Grants ───────────────────────────────────────
+  await prisma.downloadGrant.create({
+    data: { purchaseId: purchase1.id, userId: user1.id, agentId: agentSeniorCodeReviewer.id, packagePath: 'packages/senior-code-reviewer-v1.zip', status: 'ACTIVE' },
+  });
+  await prisma.downloadGrant.create({
+    data: { purchaseId: purchase2.id, userId: user2.id, agentId: agentFullstackBuilder.id, packagePath: 'packages/fullstack-builder-v1.zip', status: 'ACTIVE', expiresAt: new Date('2027-06-22') },
+  });
+  await prisma.downloadGrant.create({
+    data: { purchaseId: purchase3.id, userId: user1.id, agentId: agentPythonBackend.id, packagePath: 'packages/python-backend-v1.zip', status: 'ACTIVE' },
+  });
+  console.log('  ✓ 3 Download Grants created');
+
+  // ─── V0.3 License Keys ──────────────────────────────────────────
+  await prisma.licenseKey.create({
+    data: { purchaseId: purchase1.id, key: 'AGHR-SCR-XXXX-0001-ABCD', status: 'ACTIVE' },
+  });
+  await prisma.licenseKey.create({
+    data: { purchaseId: purchase2.id, key: 'AGHR-FSB-XXXX-0002-EFGH', status: 'ACTIVE' },
+  });
+  await prisma.licenseKey.create({
+    data: { purchaseId: purchase3.id, key: 'AGHR-PYB-XXXX-0003-IJKL', status: 'ACTIVE' },
+  });
+  console.log('  ✓ 3 License Keys created');
+
+  // ─── V0.3 Payment Intent Mocks ──────────────────────────────────
+  await prisma.paymentIntentMock.create({
+    data: { orderNo: 'ORD-2026-0001', userId: user1.id, agentId: agentSeniorCodeReviewer.id, amountCny: 99.00, status: 'SUCCEEDED', provider: 'mock' },
+  });
+  await prisma.paymentIntentMock.create({
+    data: { orderNo: 'ORD-2026-0004', userId: user3.id, agentId: agentDevops.id, amountCny: 299.00, status: 'CREATED', provider: 'mock' },
+  });
+  console.log('  ✓ 2 Payment Intent Mocks created');
+
   console.log('✅ Seed complete!');
 }
 

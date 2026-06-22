@@ -32,7 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/docs/package-spec" className="px-3.5 py-1.5 rounded-full text-[13px] text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors duration-200">
               Docs
             </a>
+            <a href="/pricing" className="px-3.5 py-1.5 rounded-full text-[13px] text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors duration-200">
+              Pricing
+            </a>
             <span className="w-px h-4 bg-white/[0.10]" />
+            <a href="/dashboard/purchases" className="px-3.5 py-1.5 rounded-full text-[13px] text-slate-400 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-200">
+              Dashboard
+            </a>
             <a href="/admin/submissions" className="px-3.5 py-1.5 rounded-full text-[13px] text-slate-400 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-200">
               Review
             </a>

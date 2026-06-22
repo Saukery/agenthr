@@ -30,6 +30,12 @@ model Agent {
   // 多对多：工具
   tools AgentTool[]
 
+  // 购买
+  purchases Purchase[]
+
+  // 下载授权
+  downloadGrants DownloadGrant[]
+
   // 元数据
   highlights String         // 亮点列表 (JSON string)
   useCases   String         // 适用场景 (markdown)
@@ -153,6 +159,78 @@ model ValidationIssue {
   createdAt    DateTime @default(now())
 
   submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
+
+// ─── MockUser: 模拟用户 ───────────────────────────────────────
+model MockUser {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  purchases Purchase[]
+  grants   DownloadGrant[]
+}
+
+// ─── Purchase: 购买订单 ────────────────────────────────────────
+model Purchase {
+  id                    String    @id @default(cuid())
+  userId                String
+  agentId               String
+  agentPackageVersionId String?
+  orderNo               String    @unique
+  amountCny             Float
+  currency              String    @default("CNY")
+  status                String    @default("PENDING")
+  paymentProvider       String?
+  paymentMode           String    @default("mock")
+  createdAt             DateTime  @default(now())
+  paidAt                DateTime?
+  updatedAt             DateTime  @updatedAt
+  user     MockUser         @relation(fields: [userId], references: [id])
+  agent    Agent            @relation(fields: [agentId], references: [id])
+  grant    DownloadGrant?
+  licenses LicenseKey[]
+}
+
+// ─── DownloadGrant: 下载授权 ───────────────────────────────────
+model DownloadGrant {
+  id          String    @id @default(cuid())
+  purchaseId  String    @unique
+  userId      String
+  agentId     String
+  packagePath String
+  status      String    @default("ACTIVE")
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  purchase Purchase @relation(fields: [purchaseId], references: [id])
+  user     MockUser @relation(fields: [userId], references: [id])
+  agent    Agent    @relation(fields: [agentId], references: [id])
+}
+
+// ─── LicenseKey: 授权密钥 ─────────────────────────────────────
+model LicenseKey {
+  id         String   @id @default(cuid())
+  purchaseId String
+  key        String   @unique
+  status     String   @default("ACTIVE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  purchase Purchase @relation(fields: [purchaseId], references: [id])
+}
+
+// ─── PaymentIntentMock: Mock 支付意图 ──────────────────────────
+model PaymentIntentMock {
+  id        String   @id @default(cuid())
+  orderNo   String   @unique
+  userId    String
+  agentId   String
+  amountCny Float
+  status    String   @default("CREATED")
+  provider  String   @default("mock")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 // ─── ReviewDecision: 审核决定 ───────────────────────────────────
