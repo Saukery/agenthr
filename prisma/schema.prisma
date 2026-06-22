@@ -305,6 +305,51 @@ model UsageLog {
   developer   DeveloperAccount @relation(fields: [developerId], references: [id])
 }
 
+// ─── UploadedPackage: 上传包 ─────────────────────────────────
+model UploadedPackage {
+  id                   String    @id @default(cuid())
+  submissionId         String?
+  originalFilename     String
+  storedFilename       String
+  storagePath          String
+  extractedPath        String?
+  checksum             String
+  sizeBytes            Int
+  status               String    @default("UPLOADED")
+  validationResultJson String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  artifacts            PackageArtifact[]
+}
+
+// ─── DownloadEvent: 下载事件 ─────────────────────────────────
+model DownloadEvent {
+  id              String   @id @default(cuid())
+  downloadGrantId String?
+  purchaseId      String?
+  userId          String?
+  agentId         String?
+  packagePath     String
+  status          String   @default("PREVIEWED")
+  ipAddressMock   String?
+  userAgentMock   String?
+  createdAt       DateTime @default(now())
+}
+
+// ─── PackageArtifact: 包产物 ─────────────────────────────────
+model PackageArtifact {
+  id                  String   @id @default(cuid())
+  agentPackageVersionId String?
+  uploadedPackageId   String?
+  artifactType        String
+  filename            String
+  storagePath         String
+  checksum            String
+  sizeBytes           Int
+  createdAt           DateTime @default(now())
+  uploadedPackage     UploadedPackage? @relation(fields: [uploadedPackageId], references: [id])
+}
+
 // ─── RuntimePlan: 运行时套餐 ──────────────────────────────────
 model RuntimePlan {
   id          String   @id @default(cuid())

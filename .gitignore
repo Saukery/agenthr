@@ -5,3 +5,13 @@ node_modules/
 *.tsbuildinfo
 .env
 .env.*
+
+# Storage (keep .gitkeep, ignore everything else)
+storage/packages/*
+storage/uploads/*
+storage/extracted/*
+storage/downloads/*
+!storage/packages/.gitkeep
+!storage/uploads/.gitkeep
+!storage/extracted/.gitkeep
+!storage/downloads/.gitkeep
