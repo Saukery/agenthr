@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'API Keys — AgentHR Developer Platform',
+  title: 'API 密钥 — AgentHR 开发者平台',
   description: 'Manage your AgentHR mock API keys.',
 };
 
@@ -25,13 +25,13 @@ export default async function ApiKeysPage() {
           href="/developers"
           className="text-sm text-slate-400 hover:text-white mb-4 inline-block transition-colors"
         >
-          &larr; Back to Developer Platform
+          &larr; 返回开发者平台
         </Link>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <span className="section-eyebrow">Developer Platform</span>
-            <h1 className="section-title">API Keys</h1>
-            <p className="section-subtitle">Manage your mock API keys for agent runtime access.</p>
+            <span className="section-eyebrow">开发者平台</span>
+            <h1 className="section-title">API 密钥</h1>
+            <p className="section-subtitle">管理您的 mock API 密钥，用于 Agent 运行时访问。</p>
           </div>
           <div className="relative group">
             <button
@@ -42,7 +42,7 @@ export default async function ApiKeysPage() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
-              Create API Key
+              创建 API 密钥
             </button>
             <div className="absolute opacity-0 group-hover:opacity-100 transition-opacity bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none">
               <div className="bg-slate-800 text-xs text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap border border-white/[0.08] shadow-lg">
@@ -62,7 +62,7 @@ export default async function ApiKeysPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
               <p className="text-sm text-slate-300">
-                <strong className="text-amber-300">Mock API Keys</strong> &mdash; No real secrets stored. These keys are simulated for integration testing only. All API endpoints return mock data regardless of the key used.
+                <strong className="text-amber-300">Mock API 密钥</strong> &mdash; 不存储真实密钥。这些密钥仅为集成测试模拟。所有 API 端点无论使用哪个密钥均返回 mock 数据。
               </p>
             </div>
           </div>
@@ -77,8 +77,8 @@ export default async function ApiKeysPage() {
               <svg className="w-10 h-10 text-slate-500 mx-auto mb-3" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
               </svg>
-              <p className="text-slate-400 text-sm">No API keys found.</p>
-              <p className="text-xs text-slate-500 mt-1">The &quot;Create API Key&quot; button is disabled in this mock version.</p>
+              <p className="text-slate-400 text-sm">未找到 API 密钥。</p>
+              <p className="text-xs text-slate-500 mt-1">&ldquo;创建 API 密钥&rdquo;按钮在此 mock 版本中已禁用。</p>
             </div>
           </div>
         ) : (

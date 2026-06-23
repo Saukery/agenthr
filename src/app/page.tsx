@@ -56,7 +56,7 @@ export default function HomePage() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
                   </svg>
                 </div>
-                <h2 className="text-lg font-semibold text-white">Agent Directory</h2>
+                <h2 className="text-lg font-semibold text-white">智能体市场</h2>
                 <p className="text-sm text-slate-300 mt-1.5 leading-relaxed">按岗位、行业、工具、风险等级筛选 AI 数字员工模板</p>
               </div>
               <span className="text-xs text-slate-400 mt-4 inline-block">58 agents &rarr;</span>
@@ -101,8 +101,8 @@ export default function HomePage() {
       {/* Agent-to-Agent Runtime */}
       <section className="reveal-section">
         <span className="section-eyebrow">Runtime</span>
-        <h2 className="text-2xl font-bold text-white tracking-[-0.02em] mt-4">Agent-to-Agent Runtime</h2>
-        <p className="text-slate-300 mt-2 max-w-xl leading-relaxed">Your AI can hire agents from AgentHR. Search, call, and orchestrate AI agents through a simple API, the AgentHR Skill, or the MCP Connector.</p>
+        <h2 className="text-2xl font-bold text-white tracking-[-0.02em] mt-4">智能体 API 调用</h2>
+        <p className="text-slate-300 mt-2 max-w-xl leading-relaxed">通过 REST API、AgentHR Skill 或 MCP Connector，你的 AI 也能来 AgentHR 调用数字员工。</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
           <Link href="/developers/docs" className="card-hover card-reveal">
             <div className="card-inner">
@@ -163,7 +163,7 @@ export default function HomePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
                 </svg>
               </div>
-              <h3 className="text-sm font-semibold text-white">AI Workflow &amp; Developers</h3>
+              <h3 className="text-sm font-semibold text-white">AI 工作流</h3>
               <p className="text-xs text-slate-300 mt-1">Code review and workflow automation agents</p>
             </div>
           </a>
@@ -174,7 +174,7 @@ export default function HomePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
                 </svg>
               </div>
-              <h3 className="text-sm font-semibold text-white">Docs &amp; Business</h3>
+              <h3 className="text-sm font-semibold text-white">文档与商务</h3>
               <p className="text-xs text-slate-300 mt-1">Contract, meeting, and quote comparison agents</p>
             </div>
           </a>
@@ -185,7 +185,7 @@ export default function HomePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
                 </svg>
               </div>
-              <h3 className="text-sm font-semibold text-white">Content &amp; E-commerce</h3>
+              <h3 className="text-sm font-semibold text-white">内容与电商</h3>
               <p className="text-xs text-slate-300 mt-1">Social media content and marketing agents</p>
             </div>
           </a>
@@ -196,7 +196,7 @@ export default function HomePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
                 </svg>
               </div>
-              <h3 className="text-sm font-semibold text-white">Sales &amp; Support</h3>
+              <h3 className="text-sm font-semibold text-white">销售与客服</h3>
               <p className="text-xs text-slate-300 mt-1">Follow-up automation and ticket routing agents</p>
             </div>
           </a>
@@ -207,7 +207,7 @@ export default function HomePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
                 </svg>
               </div>
-              <h3 className="text-sm font-semibold text-white">Industry Verticals</h3>
+              <h3 className="text-sm font-semibold text-white">行业方案</h3>
               <p className="text-xs text-slate-300 mt-1">Construction, healthcare, and legal domain agents</p>
             </div>
           </a>

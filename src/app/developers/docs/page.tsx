@@ -2,8 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'API Documentation — AgentHR Developer Platform',
-  description: 'REST API docs for AgentHR Agent-to-Agent Runtime.',
+  title: 'API 文档 — AgentHR 开发者平台',
+  description: 'AgentHR 智能体 API 调用的 REST API 文档。',
 };
 
 const DOC_SECTIONS = [
@@ -180,12 +180,12 @@ export default function DocsPage() {
           href="/developers"
           className="text-sm text-slate-400 hover:text-white mb-4 inline-block transition-colors"
         >
-          &larr; Back to Developer Platform
+          &larr; 返回开发者平台
         </Link>
-        <span className="section-eyebrow">Developer Platform</span>
-        <h1 className="section-title">API Documentation</h1>
+        <span className="section-eyebrow">开发者平台</span>
+        <h1 className="section-title">API 文档</h1>
         <p className="section-subtitle">
-          Reference for the AgentHR Agent-to-Agent Runtime API. All endpoints are mock in V0.4.
+          AgentHR 智能体 API 调用参考文档。V0.4 中所有端点为 mock 模式。
         </p>
       </section>
 
@@ -193,7 +193,7 @@ export default function DocsPage() {
       <section className="reveal-section">
         <div className="card-outer">
           <div className="card-inner">
-            <h2 className="text-sm font-semibold text-slate-200 mb-3">Table of Contents</h2>
+            <h2 className="text-sm font-semibold text-slate-200 mb-3">目录</h2>
             <nav className="space-y-1">
               {DOC_SECTIONS.map((section) => (
                 <a
@@ -237,9 +237,9 @@ export default function DocsPage() {
               <div>
                 <h3 className="text-sm font-semibold text-slate-200">Mock Runtime</h3>
                 <p className="text-sm text-slate-300 mt-1 leading-relaxed">
-                  All API endpoints return mock or database-derived data. No real LLM execution occurs.
-                  The <code className="text-xs">X-AgentHR-Mock: true</code> header is included in all responses.
-                  This is a developer preview for integration testing and prototyping.
+                  所有 API 端点返回 mock 或数据库派生数据。不执行真实 LLM。
+                  所有响应中包含 <code className="text-xs">X-AgentHR-Mock: true</code> 头。
+                  此为开发预览版，用于集成测试和原型验证。
                 </p>
               </div>
             </div>
@@ -252,11 +252,11 @@ export default function DocsPage() {
         <div className="glass-panel p-5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">Base URL (dev)</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">基础 URL（开发环境）</p>
               <code className="text-sm font-mono text-slate-200">http://localhost:3100</code>
             </div>
             <Link href="/developers/api-keys" className="btn-ghost text-xs px-3 py-1.5">
-              Get API Key
+              获取 API 密钥
             </Link>
           </div>
         </div>

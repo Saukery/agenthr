@@ -4,13 +4,13 @@ export default async function DemoPage() {
 
   const ROUTES = [
     { href: '/', label: 'Homepage', desc: 'Hero + stats + runtime section' },
-    { href: '/agents?status=ready', label: 'Ready-to-Deploy Agents', desc: 'Deliverable agent packages in the unified marketplace' },
-    { href: '/agents', label: 'Agent Directory', desc: 'All agents, filters by status/category/role/industry/tool/risk' },
+    { href: '/agents?status=ready', label: '可用智能体', desc: '可交付的 Agent Package，已整合到统一市场。' },
+    { href: '/agents', label: '智能体市场', desc: 'All agents, filters by status/category/role/industry/tool/risk' },
     { href: '/submit/upload', label: 'Upload Package', desc: 'Local upload simulation' },
-    { href: '/pricing', label: 'Pricing', desc: 'Mock pricing tiers' },
+    { href: '/pricing', label: '定价', desc: 'Mock pricing tiers' },
     { href: '/checkout/senior-code-reviewer', label: 'Checkout', desc: 'Mock purchase flow' },
     { href: '/dashboard/downloads', label: 'Downloads', desc: 'Authorized download grants' },
-    { href: '/developers', label: 'Developer Platform', desc: 'Runtime API, SDK examples' },
+    { href: '/developers', label: '开发者平台', desc: 'Runtime API, SDK examples' },
     { href: '/admin/submissions', label: 'Review Queue', desc: 'Admin submission review' },
     { href: '/admin/payments', label: 'Payment Admin', desc: 'Mock payment panel' },
     { href: '/api/health', label: 'Health Check', desc: 'GET /api/health' },
@@ -46,8 +46,8 @@ export default async function DemoPage() {
         <div className="card-inner border-l-2 border-amber-500/20 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
           {[
             { label: 'Demo Mode', value: 'Active' },
-            { label: 'Payment', value: 'Mock Only' },
-            { label: 'LLM Runtime', value: 'Mock Only' },
+            { label: 'Payment', value: '仅演示模式' },
+            { label: 'LLM Runtime', value: '仅演示模式' },
             { label: 'Delivery', value: 'Local Only' },
           ].map((s) => (
             <div key={s.label}>
@@ -79,8 +79,8 @@ export default async function DemoPage() {
 
       <div className="card-outer">
         <div className="card-inner border-l-2 border-emerald-500/20">
-          <h2 className="text-sm font-semibold text-emerald-300">Ready-to-Deploy Agents Available</h2>
-          <p className="text-xs text-slate-400 mt-1">Browse all ready-to-deploy agents in the unified marketplace.</p>
+          <h2 className="text-sm font-semibold text-emerald-300">可用智能体已就绪</h2>
+          <p className="text-xs text-slate-400 mt-1">可交付的 Agent Package，已整合到统一市场。</p>
           <div className="mt-2">
             <Link href="/agents?status=ready" className="text-sm text-emerald-400 hover:text-emerald-300 underline">
               Browse Ready Agents &rarr;

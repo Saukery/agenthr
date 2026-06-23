@@ -76,7 +76,7 @@ export default async function CheckoutPage({ params }: Props) {
               </p>
               <div className="mt-6 flex items-center gap-3">
                 <Link href="/pricing" className="btn-ghost text-sm">
-                  View Pricing
+                  查看定价
                 </Link>
                 <Link href="/agents" className="btn-primary text-sm">
                   Browse Agents

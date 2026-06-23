@@ -156,7 +156,7 @@ export default async function SubmissionDetailPage({ params }: Props) {
           />
         </svg>
         <span>
-          <strong>Admin Mock Only</strong> — Review actions are mock
+          <strong>内部管理后台 — 审核操作为演示模式</strong>
         </span>
       </div>
 

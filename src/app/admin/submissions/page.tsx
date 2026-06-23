@@ -107,7 +107,7 @@ export default async function SubmissionsPage({ searchParams }: Props) {
           />
         </svg>
         <span>
-          <strong>Admin Mock Only</strong> — 仅限本地管理面板测试
+          <strong>内部管理后台 — 仅演示</strong> — 仅限本地管理面板测试
         </span>
       </div>
 

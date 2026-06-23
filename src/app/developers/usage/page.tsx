@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Usage & Billing — AgentHR Developer Platform',
+  title: '用量与账单 — AgentHR 开发者平台',
   description: 'View your mock usage and billing for AgentHR agent runtime.',
 };
 
@@ -30,11 +30,11 @@ export default async function UsagePage() {
           href="/developers"
           className="text-sm text-slate-400 hover:text-white mb-4 inline-block transition-colors"
         >
-          &larr; Back to Developer Platform
+          &larr; 返回开发者平台
         </Link>
-        <span className="section-eyebrow">Developer Platform</span>
-        <h1 className="section-title">Usage &amp; Billing</h1>
-        <p className="section-subtitle">Monitor your mock agent runtime usage.</p>
+        <span className="section-eyebrow">开发者平台</span>
+        <h1 className="section-title">用量与账单</h1>
+        <p className="section-subtitle">监控您的 mock Agent 运行时用量。</p>
       </section>
 
       {/* Balance Card */}
@@ -42,7 +42,7 @@ export default async function UsagePage() {
         <div className="grid md:grid-cols-3 gap-4">
           <div className="card-outer">
             <div className="card-inner text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">Balance</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">余额</p>
               <p className="text-3xl font-bold text-white">
                 {balance ? `¥${(balance.balanceCents / 100).toFixed(2)}` : '¥0.00'}
               </p>
@@ -51,22 +51,22 @@ export default async function UsagePage() {
           </div>
           <div className="card-outer">
             <div className="card-inner text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">Monthly Runs</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">月调用次数</p>
               <p className="text-3xl font-bold text-white">
                 {balance ? balance.monthlyIncludedRuns : '100'}
               </p>
-              <p className="text-xs text-slate-500 mt-1">included per month</p>
+              <p className="text-xs text-slate-500 mt-1">每月包含</p>
             </div>
           </div>
           <div className="card-outer">
             <div className="card-inner text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">Remaining Runs</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">剩余调用次数</p>
               <p className="text-3xl font-bold text-white">
                 {balance
                   ? Math.max(0, balance.monthlyIncludedRuns - balance.usedRunsThisMonth)
                   : '0'}
               </p>
-              <p className="text-xs text-slate-500 mt-1">this month</p>
+              <p className="text-xs text-slate-500 mt-1">本月剩余</p>
             </div>
           </div>
         </div>
@@ -74,15 +74,15 @@ export default async function UsagePage() {
 
       {/* Usage Log Table */}
       <section className="reveal-section">
-        <h2 className="text-lg font-semibold text-white mb-4">Usage Log</h2>
+        <h2 className="text-lg font-semibold text-white mb-4">用量日志</h2>
         {!developer || developer.usageLogs.length === 0 ? (
           <div className="card-outer">
             <div className="card-inner py-12 text-center">
               <svg className="w-10 h-10 text-slate-500 mx-auto mb-3" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
               </svg>
-              <p className="text-sm text-slate-400">No usage logs yet.</p>
-              <p className="text-xs text-slate-500 mt-1">Usage logs will appear here as you call agents via the API.</p>
+              <p className="text-sm text-slate-400">暂无用量日志。</p>
+              <p className="text-xs text-slate-500 mt-1">通过 API 调用 Agent 后，用量日志将显示在此处。</p>
             </div>
           </div>
         ) : (
@@ -122,7 +122,7 @@ export default async function UsagePage() {
             </div>
             {developer.usageLogs.length === 50 && (
               <div className="px-5 py-3 border-t border-white/[0.04]">
-                <p className="text-xs text-slate-500">Showing last 50 entries</p>
+                <p className="text-xs text-slate-500">显示最近 50 条记录</p>
               </div>
             )}
           </div>
@@ -138,7 +138,7 @@ export default async function UsagePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
               <p className="text-sm text-slate-300">
-                <strong className="text-amber-300">Mock Billing</strong> &mdash; No real charges. All balance and usage data shown here is mock/simulated for integration testing. No actual payments or billing occur.
+                <strong className="text-amber-300">Mock 账单</strong> &mdash; 无真实费用。此处显示的所有余额和用量数据均为 mock/模拟，用于集成测试。不涉及真实支付或账单。
               </p>
             </div>
           </div>

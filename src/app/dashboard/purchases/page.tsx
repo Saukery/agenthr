@@ -63,7 +63,7 @@ export default async function PurchasesPage() {
             My Downloads
           </Link>
           <Link href="/pricing" className="btn-ghost text-sm">
-            Pricing
+            定价
           </Link>
         </div>
       </section>
@@ -82,7 +82,7 @@ export default async function PurchasesPage() {
                 Browse agents and try a mock purchase.
               </p>
               <Link href="/pricing" className="btn-primary text-sm mt-4 inline-flex">
-                View Pricing
+                查看定价
               </Link>
             </div>
           </div>

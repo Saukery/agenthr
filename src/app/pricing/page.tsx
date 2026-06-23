@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Pricing — AgentHR',
+  title: '定价 — AgentHR',
   description: 'Mock pricing tiers for AgentHR Agent packages.',
 };
 
@@ -19,7 +19,7 @@ interface PricingTier {
 
 const tiers: PricingTier[] = [
   {
-    name: 'Agent Package',
+    name: '单个智能体包',
     priceLabel: '99 - 299 CNY',
     priceSub: 'per agent, one-time',
     description: 'Purchase individual AI agent packages for your team. Each package includes the agent template, manifests, and integration assets.',
@@ -34,7 +34,7 @@ const tiers: PricingTier[] = [
     href: '/agents',
   },
   {
-    name: 'Industry Bundle',
+    name: '行业组合包',
     priceLabel: '799 CNY',
     priceSub: '5-10 agents per industry',
     description: 'Bundle pricing for industry-specific agent collections. Get a curated set of agents tailored to your industry needs.',
@@ -50,7 +50,7 @@ const tiers: PricingTier[] = [
     featured: true,
   },
   {
-    name: 'Enterprise',
+    name: '企业方案',
     priceLabel: 'Contact Us',
     priceSub: 'private library + custom review',
     description: 'For organizations needing a private agent library, custom review pipelines, and dedicated onboarding.',
@@ -71,10 +71,10 @@ export default function PricingPage() {
     <div className="max-w-5xl mx-auto space-y-12">
       {/* Header */}
       <section className="reveal-section text-center">
-        <span className="section-eyebrow">Mock Pricing</span>
-        <h1 className="section-title">Pricing</h1>
+        <span className="section-eyebrow">演示定价</span>
+        <h1 className="section-title">定价</h1>
         <p className="section-subtitle mx-auto">
-          Explore our mock pricing tiers for AI agent packages. No real payments accepted in V0.3.
+          所有价格均为模拟演示。V0.8 将接入真实支付。
         </p>
       </section>
 
@@ -116,7 +116,7 @@ export default function PricingPage() {
                   </Link>
                 </div>
                 <span className="badge-surface self-center mt-3 text-[10px]">
-                  Mock &mdash; No Real Payment
+                  仅演示 — 无真实支付
                 </span>
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function PricingPage() {
         <div className="card-outer">
           <div className="card-inner border-l-2 border-amber-500/20">
             <p className="text-sm text-slate-300 leading-relaxed">
-              All prices displayed above are <strong className="text-amber-300">mock values</strong> for demonstration purposes only. No real payment processing is available in V0.3.
+              所有价格均为模拟演示。V0.8 将接入真实支付。
               <br />
               <span className="text-slate-400 mt-1 inline-block">
                 V0.4 will integrate Alipay Sandbox for sandbox payment testing.
