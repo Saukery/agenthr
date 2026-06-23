@@ -350,6 +350,66 @@ model PackageArtifact {
   uploadedPackage     UploadedPackage? @relation(fields: [uploadedPackageId], references: [id])
 }
 
+// ─── PaymentProviderConfigMock ──────────────────────────────
+model PaymentProviderConfigMock {
+  id              String   @id @default(cuid())
+  provider        String   // MOCK|ALIPAY_SANDBOX|WECHAT_PAY_FUTURE|BALANCE_FUTURE
+  mode            String   @default("sandbox")
+  appIdMock       String?
+  gatewayUrlMock  String?
+  returnUrlMock   String?
+  notifyUrlMock   String?
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ─── PaymentTransaction ─────────────────────────────────────
+model PaymentTransaction {
+  id                 String    @id @default(cuid())
+  purchaseId         String?
+  paymentIntentId    String?
+  orderNo            String
+  provider           String
+  mode               String    @default("sandbox")
+  tradeNoMock        String?
+  amountCny          Float
+  currency           String    @default("CNY")
+  status             String    @default("CREATED")
+  requestPayloadJson  String?
+  responsePayloadJson String?
+  createdAt          DateTime  @default(now())
+  paidAt             DateTime?
+  updatedAt          DateTime  @updatedAt
+  events             PaymentEvent[]
+}
+
+// ─── PaymentEvent ───────────────────────────────────────────
+model PaymentEvent {
+  id                    String   @id @default(cuid())
+  transactionId         String?
+  orderNo               String
+  provider              String
+  eventType             String   // RETURN|NOTIFY|MANUAL_SYNC|REFUND_NOTIFY
+  eventPayloadJson      String?
+  signatureVerifiedMock Boolean  @default(false)
+  status                String   @default("RECEIVED") // RECEIVED|VERIFIED|REJECTED|PROCESSED
+  createdAt             DateTime @default(now())
+  transaction           PaymentTransaction? @relation(fields: [transactionId], references: [id])
+}
+
+// ─── PaymentRefundMock ──────────────────────────────────────
+model PaymentRefundMock {
+  id            String   @id @default(cuid())
+  transactionId String
+  orderNo       String
+  amountCny     Float
+  reason        String?
+  status        String   @default("CREATED") // CREATED|PROCESSED|FAILED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
 // ─── RuntimePlan: 运行时套餐 ──────────────────────────────────
 model RuntimePlan {
   id          String   @id @default(cuid())

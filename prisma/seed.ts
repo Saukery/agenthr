@@ -442,6 +442,58 @@ async function main() {
   });
   console.log('  ✓ 3 RuntimePlans created');
 
+  // ─── V0.5A Payment Seed Data ──────────────────────────────────────
+  const ord0001 = await prisma.purchase.findUnique({ where: { orderNo: 'ORD-2026-0001' } });
+
+  if (ord0001) {
+    await prisma.paymentProviderConfigMock.create({
+      data: { provider: 'ALIPAY_SANDBOX', mode: 'sandbox', status: 'ACTIVE' },
+    });
+
+    const paymentTx = await prisma.paymentTransaction.create({
+      data: {
+        purchaseId: ord0001.id,
+        orderNo: ord0001.orderNo,
+        provider: 'ALIPAY_SANDBOX',
+        mode: 'sandbox',
+        tradeNoMock: 'mock_trade_seed_001',
+        amountCny: ord0001.amountCny,
+        status: 'PAID',
+        paidAt: new Date(),
+        requestPayloadJson: JSON.stringify({ out_trade_no: ord0001.orderNo, total_amount: ord0001.amountCny, subject: 'AgentHR Purchase' }),
+        responsePayloadJson: JSON.stringify({ code: '10000', msg: 'Success', trade_no: 'mock_trade_seed_001' }),
+      },
+    });
+
+    await prisma.paymentEvent.create({
+      data: {
+        transactionId: paymentTx.id,
+        orderNo: paymentTx.orderNo,
+        provider: 'ALIPAY_SANDBOX',
+        eventType: 'NOTIFY',
+        eventPayloadJson: JSON.stringify({ trade_no: 'mock_trade_seed_001', out_trade_no: ord0001.orderNo, trade_status: 'TRADE_SUCCESS', sign: 'mock_seed_sign', total_amount: ord0001.amountCny }),
+        signatureVerifiedMock: true,
+        status: 'VERIFIED',
+      },
+    });
+
+    await prisma.paymentEvent.create({
+      data: {
+        transactionId: paymentTx.id,
+        orderNo: paymentTx.orderNo,
+        provider: 'ALIPAY_SANDBOX',
+        eventType: 'RETURN',
+        eventPayloadJson: JSON.stringify({ out_trade_no: ord0001.orderNo, trade_no: 'mock_trade_seed_001', total_amount: ord0001.amountCny }),
+        signatureVerifiedMock: true,
+        status: 'RECEIVED',
+      },
+    });
+
+    console.log(`  ✓ 1 PaymentProviderConfigMock, 1 PaymentTransaction, 2 PaymentEvents created`);
+  } else {
+    console.log('  ⚠ Skipping payment seed — ORD-2026-0001 not found');
+  }
+
   console.log('✅ Seed complete!');
 }
 

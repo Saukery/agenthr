@@ -16,6 +16,7 @@
     "db:studio": "prisma studio",
     "package:validate": "tsx scripts/validate-agent-package.ts",
     "smoke:runtime": "tsx scripts/smoke-runtime-api.ts",
+    "smoke:payment": "tsx scripts/smoke-payment-sandbox.ts",
     "smoke:upload-download": "tsx scripts/smoke-upload-download.ts",
     "postinstall": "prisma generate"
   },

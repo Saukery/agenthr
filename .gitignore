@@ -5,6 +5,7 @@ node_modules/
 *.tsbuildinfo
 .env
 .env.*
+!.env.example
 
 # Storage (keep .gitkeep, ignore everything else)
 storage/packages/*
