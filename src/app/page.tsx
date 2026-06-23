@@ -14,7 +14,7 @@ export default function HomePage() {
         </p>
         <div className="flex items-center justify-center gap-3 mt-8">
           <Link href="/agents" className="btn-primary">
-            Browse Agents
+            浏览智能体
             <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
           </Link>
           <Link href="/risk-levels" className="btn-ghost">
@@ -149,11 +149,11 @@ export default function HomePage() {
         <div className="flex items-center gap-3 mt-4">
           <h2 className="text-2xl font-bold text-white tracking-[-0.02em]">5 Product Tracks</h2>
           <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-950/50 text-emerald-400 border border-emerald-700">
-            Ready to Deploy
+            可部署就绪
           </span>
         </div>
         <p className="text-slate-300 mt-2 max-w-xl leading-relaxed">
-          Ready-to-deploy agents across AI workflow, business docs, content creation, sales operations, and industry verticals — now available in the unified Agents marketplace.
+          覆盖 AI 工作流、商务文档、内容创作、销售运营和行业方案的可部署智能体 — 现已整合至统一 Agents 市场。
         </p>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-6">
           <a href="/agents?category=ai-workflow-dev" className="card-hover card-reveal">

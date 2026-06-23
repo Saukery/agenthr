@@ -5,31 +5,31 @@ const SECTIONS = [
   {
     title: '智能体管理', items: [
       { label: '智能体目录（只读）', href: '/admin/agents', desc: '查看和搜索全部智能体' },
-      { label: 'Submission Review Queue', href: '/admin/submissions', desc: '审核待处理的提交' },
+      { label: '提交审核队列', href: '/admin/submissions', desc: '审核待处理的提交' },
     ],
   },
   {
     title: '支付与订单', items: [
-      { label: 'Payment Admin Panel', href: '/admin/payments', desc: 'Mock 支付交易和事件' },
-      { label: 'User Purchases', href: '/dashboard/purchases', desc: 'Mock 订单历史' },
+      { label: '支付管理面板', href: '/admin/payments', desc: 'Mock 支付交易和事件' },
+      { label: '用户购买记录', href: '/dashboard/purchases', desc: 'Mock 订单历史' },
     ],
   },
   {
     title: '交付管理', items: [
-      { label: 'Download Grants', href: '/dashboard/downloads', desc: '授权下载管理' },
+      { label: '下载授权', href: '/dashboard/downloads', desc: '授权下载管理' },
     ],
   },
   {
     title: '开发者平台', items: [
-      { label: 'API Usage & Billing', href: '/developers/usage', desc: 'Mock API 用量和余额' },
+      { label: 'API 用量与计费', href: '/developers/usage', desc: 'Mock API 用量和余额' },
       { label: 'API Keys', href: '/developers/api-keys', desc: 'Mock API 密钥管理' },
     ],
   },
   {
     title: '系统', items: [
-      { label: 'Health Check', href: '/api/health', desc: 'GET /api/health — service status', external: true },
-      { label: 'Readiness Check', href: '/api/v1/readiness', desc: 'GET /api/v1/readiness — deployment readiness', external: true },
-      { label: 'Demo Walkthrough', href: '/demo', desc: 'Guided demo route for presentations' },
+      { label: '健康检查', href: '/api/health', desc: 'GET /api/health — service status', external: true },
+      { label: '就绪检查', href: '/api/v1/readiness', desc: 'GET /api/v1/readiness — deployment readiness', external: true },
+      { label: '演示导览', href: '/demo', desc: 'Guided demo route for presentations' },
     ],
   },
 ];
@@ -46,8 +46,8 @@ export default async function AdminPage() {
   return (
     <div className="space-y-10 reveal-section">
       <div>
-        <span className="section-eyebrow">Admin Console</span>
-        <h1 className="section-title">AgentHR Admin</h1>
+        <span className="section-eyebrow">管理后台</span>
+        <h1 className="section-title">AgentHR 管理后台</h1>
         <p className="section-subtitle">仅演示模式管理面板。无真实用户认证、无真实支付、无真实管理操作。</p>
       </div>
 
@@ -60,11 +60,11 @@ export default async function AdminPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
-          { label: 'Agents', value: agentCount },
-          { label: 'Real Packages', value: realCount },
-          { label: 'Submissions', value: submissionCount },
-          { label: 'Purchases', value: purchaseCount },
-          { label: 'API Runs', value: runCount },
+          { label: '智能体', value: agentCount },
+          { label: '真实包', value: realCount },
+          { label: '提交', value: submissionCount },
+          { label: '订单', value: purchaseCount },
+          { label: 'API 调用', value: runCount },
         ].map((s) => (
           <div key={s.label} className="card-outer">
             <div className="card-inner text-center py-4">

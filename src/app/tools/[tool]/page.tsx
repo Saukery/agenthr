@@ -94,7 +94,7 @@ export default async function ToolDetailPage({ params }: Props) {
               >
                 {isComingSoon && (
                   <span className={`absolute top-3 right-3 px-2 py-0.5 rounded text-xs font-semibold ${agent.riskLevel.code === 'R4' ? 'bg-red-900/30 text-red-400 border border-red-800/50' : 'bg-amber-900/30 text-amber-400 border border-amber-800/50'}`}>
-                    {agent.riskLevel.code === 'R4' ? 'Disabled' : 'Coming Soon'}
+                    {agent.riskLevel.code === 'R4' ? '已禁用' : '即将推出'}
                   </span>
                 )}
 

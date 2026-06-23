@@ -23,10 +23,10 @@ export default async function AlipayReturnPage({ searchParams }: Props) {
       {/* Header */}
       <div className="text-center">
         <h1 className="text-2xl font-bold text-white tracking-[-0.02em]">
-          Payment Return
+          支付回跳
         </h1>
         <p className="text-slate-400 text-sm mt-2">
-          Alipay Sandbox Mock &middot; Return URL
+          支付宝沙箱模拟 &middot; 回跳 URL
         </p>
       </div>
 
@@ -41,7 +41,7 @@ export default async function AlipayReturnPage({ searchParams }: Props) {
         <div className="flex items-center justify-between">
           <span className="text-sm text-slate-400">Return Status</span>
           <span className="inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ring-white/[0.06] bg-amber-950/50 text-amber-400">
-            {mockReturnStatus === 'return_received' ? 'Return Received' : 'No Order'}
+            {mockReturnStatus === 'return_received' ? '回跳已收到' : '无订单'}
           </span>
         </div>
       </div>
@@ -67,20 +67,20 @@ export default async function AlipayReturnPage({ searchParams }: Props) {
             href={`/orders/${orderNo}`}
             className="btn-primary text-sm"
           >
-            View Order Details
+            查看订单详情
           </Link>
         )}
         <Link
           href="/agents"
           className="btn-ghost text-sm"
         >
-          Browse Agents
+          浏览智能体
         </Link>
       </div>
 
       {/* Mock Disclaimer */}
       <div className="text-center text-xs text-slate-500 space-y-1">
-        <p>Alipay Sandbox Mock &middot; V0.5A</p>
+        <p>支付宝沙箱模拟 &middot; V0.5A</p>
         <p>No real payment has been processed. This page simulates the return URL redirect after a mock Alipay payment.</p>
       </div>
     </div>

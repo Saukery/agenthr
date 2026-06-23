@@ -88,7 +88,7 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
             </span>
             {agent.status === 'ready' && agent.packagePath && (
               <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-green-950/50 text-green-400 border border-green-700">
-                Real Package Available
+                真实包可用
               </span>
             )}
           </div>
@@ -96,12 +96,12 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
           {/* Real Package info */}
           {agent.status === 'ready' && agent.packagePath && (
             <div>
-              <h2 className="text-sm font-semibold text-slate-200 mb-2">Package</h2>
+              <h2 className="text-sm font-semibold text-slate-200 mb-2">包</h2>
               <div className="text-xs text-slate-400">
-                Path: <code className="text-slate-300 bg-white/[0.04] px-1.5 py-0.5 rounded">{agent.packagePath}</code>
+                路径: <code className="text-slate-300 bg-white/[0.04] px-1.5 py-0.5 rounded">{agent.packagePath}</code>
               </div>
               <p className="text-xs text-slate-500 mt-2">
-                This package is validated and ready to deploy. Download via purchase, then follow install.md to set up.
+                该包已验证并可部署。购买后下载，然后按照 install.md 进行设置。
               </p>
             </div>
           )}
@@ -163,7 +163,7 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
 
           {/* Source badge */}
           <div className="border-t border-white/[0.04] pt-4 text-xs text-slate-500">
-            来源: {agent.source === 'catalog' ? 'Agent Catalog' : 'Database'}
+            来源: {agent.source === 'catalog' ? 'Agent 目录' : '数据库'}
           </div>
         </div>
       </div>
@@ -191,10 +191,10 @@ export default async function AgentDetailPage({ params }: Props) {
 
     const statusLabel =
       agent.status === 'active'
-        ? 'Active'
+        ? '已启用'
         : agent.status === 'coming_soon'
-          ? 'Coming Soon'
-          : 'Disabled';
+          ? '即将推出'
+          : '已禁用';
 
     return (
       <div className="max-w-3xl mx-auto reveal-section">
@@ -213,7 +213,7 @@ export default async function AgentDetailPage({ params }: Props) {
                   <span className="text-2xl flex-shrink-0">&#x1f6a7;</span>
                   <div>
                     <h2 className="text-base font-bold text-red-300">
-                      {riskCode === 'R4' ? 'Disabled — 受监管/高风险，V0.1 禁止开放' : 'Coming Soon — 涉及外部操作，V0.1 暂不开放'}
+                      {riskCode === 'R4' ? '已禁用 — 受监管/高风险，V0.1 禁止开放' : '即将推出 — 涉及外部操作，V0.1 暂不开放'}
                     </h2>
                     <p className="text-sm text-red-400 mt-1">
                       {riskCode === 'R4'
@@ -246,14 +246,14 @@ export default async function AgentDetailPage({ params }: Props) {
               </span>
               {agent.isRealPackageAvailable && (
                 <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-green-950/50 text-green-400 border border-green-700">
-                  Real Package Available
+                  真实包可用
                 </span>
               )}
             </div>
 
             {agent.isRealPackageAvailable && agent.packagePath && (
               <div className="text-xs text-slate-400">
-                Package: <code className="text-slate-300 bg-white/[0.04] px-1.5 py-0.5 rounded">{agent.packagePath}</code>
+                包: <code className="text-slate-300 bg-white/[0.04] px-1.5 py-0.5 rounded">{agent.packagePath}</code>
               </div>
             )}
 
@@ -277,7 +277,7 @@ export default async function AgentDetailPage({ params }: Props) {
 
             {agent.isRealPackageAvailable && (
               <div>
-                <h2 className="text-sm font-semibold text-slate-200 mb-2">Package Contents</h2>
+                <h2 className="text-sm font-semibold text-slate-200 mb-2">包内容</h2>
                 <div className="text-sm text-slate-300 space-y-1">
                   {agent.packagePath && (
                     <div className="mb-2 text-xs text-slate-400">
@@ -297,7 +297,7 @@ export default async function AgentDetailPage({ params }: Props) {
                     <div className="text-slate-400">knowledge/</div>
                   </div>
                   <p className="text-xs text-slate-500 mt-2">
-                    This package is validated and ready to deploy. Download via purchase, then follow install.md to set up.
+                    该包已验证并可部署。购买后下载，然后按照 install.md 进行设置。
                   </p>
                 </div>
               </div>
@@ -333,13 +333,13 @@ export default async function AgentDetailPage({ params }: Props) {
               <h2 className="text-sm font-semibold text-slate-200 mb-3">API</h2>
               {riskCode === 'R0' || riskCode === 'R1' || riskCode === 'R2' ? (
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/[0.1] text-green-400 border border-green-500/[0.2]">API Callable</span>
-                  <a href="/developers/docs" className="text-sm text-indigo-400 hover:text-indigo-300 transition-colors">View API docs &rarr;</a>
+                  <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/[0.1] text-green-400 border border-green-500/[0.2]">API 可调用</span>
+                  <a href="/developers/docs" className="text-sm text-indigo-400 hover:text-indigo-300 transition-colors">查看 API 文档 →</a>
                 </div>
               ) : (
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/[0.1] text-red-400 border border-red-500/[0.2]">API Blocked</span>
-                  <span className="text-sm text-slate-400">Not callable in V0.4</span>
+                  <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/[0.1] text-red-400 border border-red-500/[0.2]">API 已禁用</span>
+                  <span className="text-sm text-slate-400">V0.4 不可调用</span>
                 </div>
               )}
             </div>

@@ -6,13 +6,13 @@ export default async function DemoPage() {
     { href: '/', label: 'Homepage', desc: 'Hero + stats + runtime section' },
     { href: '/agents?status=ready', label: '可用智能体', desc: '可交付的 Agent Package，已整合到统一市场。' },
     { href: '/agents', label: '智能体市场', desc: 'All agents, filters by status/category/role/industry/tool/risk' },
-    { href: '/submit/upload', label: 'Upload Package', desc: 'Local upload simulation' },
-    { href: '/pricing', label: '定价', desc: 'Mock pricing tiers' },
-    { href: '/checkout/senior-code-reviewer', label: 'Checkout', desc: 'Mock purchase flow' },
-    { href: '/dashboard/downloads', label: 'Downloads', desc: 'Authorized download grants' },
-    { href: '/developers', label: '开发者平台', desc: 'Runtime API, SDK examples' },
-    { href: '/admin/submissions', label: 'Review Queue', desc: 'Admin submission review' },
-    { href: '/admin/payments', label: 'Payment Admin', desc: 'Mock payment panel' },
+    { href: '/submit/upload', label: '上传智能体包', desc: '本地上传模拟' },
+    { href: '/pricing', label: '定价', desc: '演示定价方案' },
+    { href: '/checkout/senior-code-reviewer', label: '下单', desc: '模拟购买流程' },
+    { href: '/dashboard/downloads', label: '下载', desc: '授权下载管理' },
+    { href: '/developers', label: '开发者平台', desc: 'Runtime API、SDK 示例' },
+    { href: '/admin/submissions', label: '审核队列', desc: '后台提交审核' },
+    { href: '/admin/payments', label: '支付管理', desc: '模拟支付面板' },
     { href: '/api/health', label: 'Health Check', desc: 'GET /api/health' },
   ];
 
@@ -45,8 +45,8 @@ export default async function DemoPage() {
       <div className="card-outer border-amber-700/30">
         <div className="card-inner border-l-2 border-amber-500/20 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
           {[
-            { label: 'Demo Mode', value: 'Active' },
-            { label: 'Payment', value: '仅演示模式' },
+            { label: '演示模式', value: '已启用' },
+            { label: '支付', value: '仅演示模式' },
             { label: 'LLM Runtime', value: '仅演示模式' },
             { label: 'Delivery', value: 'Local Only' },
           ].map((s) => (
@@ -83,7 +83,7 @@ export default async function DemoPage() {
           <p className="text-xs text-slate-400 mt-1">可交付的 Agent Package，已整合到统一市场。</p>
           <div className="mt-2">
             <Link href="/agents?status=ready" className="text-sm text-emerald-400 hover:text-emerald-300 underline">
-              Browse Ready Agents &rarr;
+              浏览可用智能体 →
             </Link>
           </div>
         </div>
