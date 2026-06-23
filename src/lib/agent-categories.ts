@@ -2,11 +2,11 @@ export type AgentCategory = 'all' | 'ai-workflow-dev' | 'docs-business' | 'conte
 
 export const CATEGORIES: { key: AgentCategory; enLabel: string; zhLabel: string }[] = [
   { key: 'all', enLabel: 'All', zhLabel: '全部' },
-  { key: 'ai-workflow-dev', enLabel: 'AI Workflow & Developers', zhLabel: 'AI 工作流与开发者' },
+  { key: 'ai-workflow-dev', enLabel: 'AI Workflow', zhLabel: 'AI 工作流' },
   { key: 'docs-business', enLabel: 'Docs & Business', zhLabel: '文档与商务' },
   { key: 'content-ecommerce', enLabel: 'Content & E-commerce', zhLabel: '内容与电商' },
   { key: 'sales-support', enLabel: 'Sales & Support', zhLabel: '销售与客服' },
-  { key: 'industry-vertical', enLabel: 'Industry Verticals', zhLabel: '行业垂直' },
+  { key: 'industry-vertical', enLabel: 'Industry Solutions', zhLabel: '行业方案' },
 ];
 
 /** Map real agent slugs to categories */

@@ -136,12 +136,11 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
           <div>
             <h2 className="text-sm font-semibold text-slate-200 mb-2">交付方式</h2>
             <div className="flex flex-wrap gap-2">
-              {agent.deliveryTypesZh.map((dt) => (
-                <span
-                  key={dt}
+              {agent.deliveryMethods.map((dm, i) => (
+                <span key={i}
                   className="px-3 py-1 rounded text-sm bg-indigo-950/30 text-indigo-300 border border-indigo-800/40"
                 >
-                  {dt}
+                  {dm.icon} {dm.labelZh}
                 </span>
               ))}
             </div>
