@@ -1,8 +1,13 @@
-# Commercialization Analysis — AgentHR V0.5A
+# Commercialization Analysis — AgentHR V0.7A
 
 **Can AgentHR make money?**
 
 This document analyzes three revenue streams, recommends the first 12 real agents to produce, and identifies the key risks.
+
+> **V0.7A update:** Construction is not the only target. AgentHR has expanded to 5 product tracks:
+> AI Workflow/Developer, Document/Contract/Business, Content/E-commerce, Sales/Service/Ops,
+> and Industry Vertical. The five tracks reflect diverse real-world AI adoption patterns
+> and broaden the addressable market beyond any single vertical.
 
 ## Three Revenue Streams
 
@@ -81,6 +86,20 @@ These should be produced before opening the marketplace. Prioritize agents that 
 | 11 | Budget Planner | Finance | R1 | Recurring use case (monthly/quarterly) |
 | 12 | SEO Content Writer | Marketing | R0 | High volume use case, easy to demonstrate ROI |
 
+### V0.7A Expansion: Five Tracks, Eight Agents
+
+AgentHR V0.7A reorganizes the product lineup into 5 tracks covering 8 real agent packages:
+
+| Track | Agents | Market |
+|-------|--------|--------|
+| AI Workflow / Developer | claude-code-workorder-reviewer | Developers, AI engineers, tech leads |
+| Document / Contract / Business | contract-risk-summarizer, meeting-notes-action-agent, quote-comparison-agent | Legal ops, contract managers, startup founders |
+| Content / E-commerce | xiaohongshu-content-planner | Content creators, social media managers, e-commerce operators |
+| Sales / Service / Ops | sales-followup-agent, customer-ticket-router | Sales reps, customer support teams, operations managers |
+| Industry Vertical | construction-claim-reviewer | Construction PMs, quantity surveyors, project directors |
+
+This multi-track approach diversifies revenue risk. If one vertical slows (e.g., construction), others can compensate. It also creates cross-sell opportunities: a construction firm that buys the claim reviewer may also want the contract risk summarizer.
+
 ### Why These First
 
 1. **R0-R2 only** — Avoid R3/R4 compliance complexity during MVP
@@ -147,19 +166,19 @@ For third-party creators (when marketplace opens in V0.7+):
 
 ## Next Steps
 
-### Immediate (V0.5A → V0.6)
+### Immediate (V0.5A → V0.7A)
 1. Produce 3 real agent packages (Construction Contract Checker, Code Reviewer, Financial Analyst)
 2. Find 5 seed users through personal network
 3. Set up sandbox Alipay testing
 4. Get ICP license (if mainland China target)
 
-### Short-term (V0.6 → V0.7)
+### Short-term (V0.6 → V0.7A)
 5. Launch demo server with 12 agents
 6. Integrate real Alipay sandbox (not mock)
 7. Collect feedback from seed users
 8. Refine pricing based on willingness-to-pay signals
 
-### Medium-term (V0.7+)
+### Medium-term (V0.7A+)
 9. Accept first real payments
 10. Open marketplace to 3rd-party creators
 11. Launch hosted runtime (if demand warrants)

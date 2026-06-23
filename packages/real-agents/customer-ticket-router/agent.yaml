@@ -1,0 +1,21 @@
+id: customer-ticket-router
+name: Customer Ticket Router
+version: 1.0.0
+summary: "Classifies customer service tickets by priority, responsible department, and suggested response template."
+roleCategory: sales-support
+industryCategory: retail-ecommerce
+compatibleTools: [claude-code, dify, coze]
+deliveryTypes: [claude-code-skill, dify-workflow]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'
+complianceNotes: |
+  DISCLAIMER: This agent classifies and routes customer tickets based on
+  provided text. It does NOT make binding decisions about compensation,
+  service levels, or policy exceptions. All routing suggestions should be
+  reviewed by human supervisors before action. The agent does NOT replace
+  human judgment in customer service decisions.

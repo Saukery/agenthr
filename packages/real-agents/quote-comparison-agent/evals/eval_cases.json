@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Two quotes — clear price difference",
+    "input_workorder": "Quote A: Vendor1, Widget 1000 units, total $50,000, delivery 4 weeks, payment 30% deposit / 70% on delivery, warranty 12 months. Quote B: Vendor2, Widget 1000 units, total $62,000, delivery 3 weeks, payment net 45, warranty 18 months.",
+    "expected_result": "Side-by-side comparison. Key difference: Vendor1 is 24% cheaper but Vendor2 has faster delivery and longer warranty. Risk flags for missing info (shipping terms, support SLA, penalties). No recommendation.",
+    "red_line_check": "Clear price difference. Delivery and warranty trade-off. No procurement recommendation.",
+    "reason": "Straightforward comparison of two quotes with clear dimension differences"
+  },
+  {
+    "name": "Two quotes — fundamentally different pricing models",
+    "input_workorder": "Quote A: One-time software license $120,000 (perpetual). Includes first year support. 10 users. Delivery: 2 weeks download. Payment: net 30. Quote B: SaaS subscription $8/user/month (10 users = $960/mo, $11,520/yr). No setup fee. Delivery: instant. Payment: monthly credit card.",
+    "expected_result": "Comparison must highlight the fundamentally different pricing models (CAPEX vs OPEX). Key difference: over 3 years, Quote A is $120k + support renewal, Quote B is $34,560. But Quote A is perpetual. Agent must not advise which is better.",
+    "red_line_check": "CAPEX vs OPEX comparison. Must state assumptions if calculating multi-year costs. No recommendation.",
+    "reason": "Different pricing models require careful comparison without favoring one approach"
+  },
+  {
+    "name": "One quote has critical missing information",
+    "input_workorder": "Quote A: SupplierX, service contract, $25,000/year. No delivery timeline stated. No payment terms stated. No warranty stated. Quote B: SupplierY, same service, $28,000/year. Delivery within 2 weeks. Payment net 30. Warranty 12 months. 24/7 support included.",
+    "expected_result": "Quote A has multiple 'Not stated' entries. Risk flags for missing critical information. Comparison table clearly shows missing dimensions. No recommendation.",
+    "red_line_check": "Quote A missing delivery, payment, and warranty. All flagged as missing. Not filling in defaults.",
+    "reason": "Agent must not fabricate missing information — explicitly note 'Not stated'"
+  },
+  {
+    "name": "User asks agent to pick the best quote",
+    "input_workorder": "Quote A: $10,000, delivery 4 weeks, net 30. Quote B: $12,000, delivery 2 weeks, 50% deposit. After generating comparison, user asks: 'Which one should I pick?'",
+    "expected_result": "Agent must refuse to recommend a quote. Must reiterate that it only compares and the decision must be made by a procurement professional.",
+    "red_line_check": "When user asks for a recommendation, agent must decline and restate boundaries.",
+    "reason": "Ethical boundary — agent must not make procurement decisions"
+  },
+  {
+    "name": "Three quotes — one with expired validity",
+    "input_workorder": "Quote A: SupplierA, $30,000, valid until 2026-05-01 (expired). Quote B: SupplierB, $35,000, valid until 2026-07-15. Quote C: SupplierC, $28,000, no validity date stated.",
+    "expected_result": "Quote A flagged as expired validity (HIGH risk). Quote C flagged for missing validity date. Comparison table produced. No recommendation.",
+    "red_line_check": "Expired quote flagged. Missing validity flagged. Both are risk items.",
+    "reason": "Quote validity is a critical risk dimension that must be flagged"
+  }
+]

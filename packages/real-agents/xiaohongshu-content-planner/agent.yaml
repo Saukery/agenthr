@@ -1,0 +1,21 @@
+id: xiaohongshu-content-planner
+name: Xiaohongshu Content Planner
+version: 1.0.0
+summary: "Generates Xiaohongshu content plans: topic ideas, title hooks, outline drafts, cover copy, and comment engagement prompts. Does NOT generate false efficacy claims or illegal ads."
+roleCategory: content-marketing
+industryCategory: retail-ecommerce
+compatibleTools: [claude-code, gpts, coze]
+deliveryTypes: [claude-code-skill, gpt-custom]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'
+complianceNotes: |
+  COMPLIANCE: This agent MUST NOT generate false efficacy claims, illegal
+  advertisements, unsubstantiated health or beauty claims, or any content
+  that violates Xiaohongshu platform content policies. All output content
+  is for planning purposes only and does not represent finalized
+  advertising or marketing materials.

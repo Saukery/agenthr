@@ -10,7 +10,7 @@ export default function HomePage() {
           AI 数字员工人才库
         </h1>
         <p className="text-lg text-slate-200 max-w-xl mx-auto mt-5 leading-relaxed">
-          浏览、筛选、评估 AI Agent 模板。为你的团队找到合适的数字员工。
+          Hire AI agents for real work. 面向真实工作流的 AI 数字员工市场。
         </p>
         <div className="flex items-center justify-center gap-3 mt-8">
           <Link href="/agents" className="btn-primary">

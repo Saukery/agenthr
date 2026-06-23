@@ -1,0 +1,21 @@
+id: quote-comparison-agent
+name: Quote Comparison Agent
+version: 1.0.0
+summary: "Compares multiple supplier quotes across price, delivery, payment terms, risk items, and missing information."
+roleCategory: documentation
+industryCategory: professional-services
+compatibleTools: [claude-code, cursor, dify]
+deliveryTypes: [claude-code-skill, markdown-spec]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'
+complianceNotes: |
+  DISCLAIMER: This agent compares supplier quotes for informational
+  purposes. It does NOT make procurement decisions, provide legal
+  conclusions, or evaluate supplier suitability. All comparisons are
+  suggestions and must be reviewed by qualified procurement
+  professionals before any purchasing decision.

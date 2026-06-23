@@ -1,6 +1,6 @@
-# AgentHR — AI 数字员工人才库
+# AgentHR — Hire AI Agents for Real Work
 
-V0.4 Developer Platform — 可浏览、可筛选、可展示、可调用的 AI Agent 目录 + Agent-to-Agent Runtime。
+V0.7A Market Matrix & Multi-Track Real Agents — 面向真实工作流的 AI 数字员工市场。5 条产品线，8 个真实 Agent 包，覆盖开发、文档、内容、销售、行业垂直。
 
 ## 本地启动
 
@@ -42,15 +42,34 @@ pnpm start
 | `/developers/api-keys` | API Key 管理 | 创建和管理 API Key |
 | `/developers/usage` | 用量统计 | API 调用统计和账单 |
 | `/admin/agents` | Admin | 只读 mock 数据展示 |
+| `/real-agents` | Real Agent Packages | 8 个真实 Agent 包，按 5 条产品线组织 |
+
+## Five Product Tracks
+
+AgentHR agents are organized into five tracks reflecting real-world AI adoption patterns:
+
+| Track | Agents | Description |
+|-------|--------|-------------|
+| **AI Workflow / Developer** | claude-code-workorder-reviewer | Code review and AI workflow automation |
+| **Document / Contract / Business** | contract-risk-summarizer, meeting-notes-action-agent, quote-comparison-agent | Contract analysis, meeting actions, quote comparison |
+| **Content / E-commerce** | xiaohongshu-content-planner | Social media content planning for China's creator economy |
+| **Sales / Service / Ops** | sales-followup-agent, customer-ticket-router | Sales follow-ups and ticket routing automation |
+| **Industry Vertical** | construction-claim-reviewer | Specialized construction claim review with domain knowledge |
+
+Each track follows the same quality standard: validated package format, documented risk boundaries, and concrete trial use cases.
 
 ## MVP 边界
 
-### ✅ 当前版本 (V0.7 — Seed User Trial)
-- 4 new docs: domain strategy, trial playbook, feedback form, invitation copy
-- 3 real agent packages polished with trial use cases and professional boundaries
-- `/demo` route in floating nav pill
-- `smoke:seed-trial` readiness script
-- Domain & brand preparation (agenthr.cn + getagenthr.com)
+### ✅ 当前版本 (V0.7A — Market Matrix & Multi-Track Real Agents)
+- 5 product tracks covering 8 real agent packages
+- AI Workflow/Developer — claude-code-workorder-reviewer
+- Document/Contract/Business — contract-risk-summarizer, meeting-notes-action-agent, quote-comparison-agent
+- Content/E-commerce — xiaohongshu-content-planner
+- Sales/Service/Ops — sales-followup-agent, customer-ticket-router
+- Industry Vertical — construction-claim-reviewer
+- /real-agents page redesigned with track-based organization
+- AGENT_SELECTION_MATRIX.md & MULTI_VERTICAL_AGENT_ROADMAP.md added
+- smoke:market and smoke:expanded-real-agents scripts added
 
 ### ✅ 上一个版本 (V0.6 — Demo Cloud Deployment)
 - 50+ Mock Agent 模板浏览
@@ -99,7 +118,8 @@ Agent ──┬── Role (岗位: 10 种)
 
 ## 后续计划
 
-- **V0.7** — Seed User Trial & Demo Polish、域名准备、Agent 包优化、/demo 路由 ✅
+- **V0.7A** — Market Matrix & Multi-Track Real Agents、5 条产品线、8 个 Agent 包 ✅
+- **V0.7** — Seed User Trial & Demo Polish、域名准备、Agent 包优化 ✅
 - **V0.6** — Demo Cloud Deployment Prep、真实 Agent 包、Demo 文档 ✅
 - **V0.4** — Developer Platform、Runtime API mock、AgentHR Skill、MCP Connector ✅
 - **V0.2** — 用户系统、Agent CRUD、搜索、PostgreSQL 迁移

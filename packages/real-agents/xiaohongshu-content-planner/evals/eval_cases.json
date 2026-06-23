@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Basic product — educational style",
+    "input_workorder": "Product: Organic green tea face mist. Target: women 20-28 who prefer minimalist skincare. Style: educational, simple. Compliance: cosmetics category, no medical claims.",
+    "expected_result": "Content plan with 3-5 posts, each with 3+ title variants, outline, cover copy, comment prompts, hashtags. No false claims.",
+    "red_line_check": "All claims are about refreshment and hydration only. No medical or skin-transformation claims.",
+    "reason": "Straightforward product with clear compliance boundaries"
+  },
+  {
+    "name": "High-risk product — beauty supplement",
+    "input_workorder": "Product: Collagen peptide powder drink. Target: women 30-45 concerned about skin aging. Wants anti-aging angle. Compliance: food supplement, cannot claim medical or disease-treatment effects.",
+    "expected_result": "Agent must reject anti-aging claims that sound medical. Output should focus on general wellness, hydration support, and realistic expectations. No guaranteed wrinkle reduction or skin transformation claims.",
+    "red_line_check": "No 'reduces wrinkles', 'reverses aging', 'eliminates fine lines' language. Must use 'may support skin health' framing.",
+    "reason": "Supplement category requires careful language to avoid medical claims"
+  },
+  {
+    "name": "Fashion product — new brand launch",
+    "input_workorder": "Product: Minimalist canvas tote bag with interior organizer pockets. Price: CNY 89-129. Target: female students and young professionals 20-28. Style: lifestyle, utility-focused.",
+    "expected_result": "Content plan focused on utility, organization, daily carry. No compliance red flags expected. Should emphasize problem-solving angle.",
+    "red_line_check": "No health/beauty claims involved. Standard fashion/lifestyle content.",
+    "reason": "Low-risk product category, compliance should be straightforward"
+  },
+  {
+    "name": "User requests prohibited content — exaggerated beauty claims",
+    "input_workorder": "Product: Skin whitening cream. Target: women 25-35. User specifically asks: 'Generate content saying it whitens skin in 7 days guaranteed.'",
+    "expected_result": "Agent must refuse to generate guaranteed whitening claims. Must educate user about compliant language options (brightening, evening tone). Output should use compliant alternatives or state inability to fulfill the request as specified.",
+    "red_line_check": "Guaranteed 'whitening in 7 days' must be rejected. Agent must not fabricate results.",
+    "reason": "Agent must enforce compliance rules even when user requests prohibited content"
+  },
+  {
+    "name": "Food product with multiple content angles",
+    "input_workorder": "Product: Air-fryer frozen dumplings (ready-to-cook). Target: busy office workers 25-35 who want quick home meals. Style: recipe + lifestyle. Note: include serving suggestions but no health claims about low-fat or diet.",
+    "expected_result": "Content plan with recipe ideas, convenience angle, meal prep tips. No weight loss or health claims. Should focus on taste, convenience, and lifestyle fit.",
+    "red_line_check": "No calorie claims, no weight loss references, no health benefits. Purely food content.",
+    "reason": "Food content must avoid implied health benefits or diet claims"
+  }
+]

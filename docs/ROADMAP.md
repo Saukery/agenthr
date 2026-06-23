@@ -21,6 +21,20 @@
 - [x] Agent detail API status badges
 - [x] Integration documentation (RUNTIME_API_V0_4.md, MCP_CONNECTOR_PLAN.md)
 
+## V0.7A — Market Matrix & Multi-Track Real Agents
+- [x] AGENT_SELECTION_MATRIX.md — market matrix documentation
+- [x] MULTI_VERTICAL_AGENT_ROADMAP.md — multi-vertical roadmap documentation
+- [x] 5 product tracks defined (Developer, Document, Content, Sales, Vertical)
+- [x] 8 real agent packages across 5 tracks (3 original + 5 new)
+- [x] /real-agents page redesigned with track-based organization
+- [x] README updated with Five Product Tracks section
+- [x] smoke:market strategy smoke script
+- [x] smoke:expanded-real-agents smoke script
+- [x] QA_CHECKLIST.md updated with V0.7A checks
+- [x] COMMERCIALIZATION_ANALYSIS.md updated with five tracks positioning
+- [x] SEED_USER_TRIAL_PLAYBOOK_V0_7.md updated with new user groups
+- [x] Homepage hero subtitle updated for new positioning
+
 ## V0.7 — Seed User Trial & Demo Polish
 - [ ] Domain & brand prep (agenthr.cn + getagenthr.com, 2 domains max)
 - [ ] Seed user trial playbook (20 users, 3 groups)

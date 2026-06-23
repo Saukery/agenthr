@@ -1,14 +1,16 @@
 # Seed User Trial Playbook — AgentHR V0.7
 
-> Target: 20 seed users across 3 groups. Goal: validate willingness-to-pay and product-market fit before V1.0.
+> Target: 20 seed users across 5 groups. Goal: validate willingness-to-pay and product-market fit across five product tracks before V1.0.
 
 ## Seed User Groups
 
 | Group | N | Profile | Assigned Agent(s) | Channel |
 |-------|---|---------|-------------------|---------|
-| **Construction** | 8 | Construction PMs, project directors, quantity surveyors | `construction-claim-reviewer` | Industry contacts, WeChat groups |
-| **Code / AI Workflow** | 7 | Developers, tech leads, AI workflow engineers | `claude-code-workorder-reviewer` | Developer communities, GitHub, tech WeChat |
-| **Contract / Business** | 5 | Legal ops, contract managers, startup founders | `contract-risk-summarizer` | Legal forums, startup networks |
+| **Construction** | 6 | Construction PMs, project directors, quantity surveyors | `construction-claim-reviewer` | Industry contacts, WeChat groups |
+| **Code / AI Workflow** | 5 | Developers, tech leads, AI workflow engineers | `claude-code-workorder-reviewer` | Developer communities, GitHub, tech WeChat |
+| **Contract / Business** | 3 | Legal ops, contract managers, startup founders | `contract-risk-summarizer` | Legal forums, startup networks |
+| **Content / E-commerce** | 3 | Content creators, social media managers, e-commerce operators | `xiaohongshu-content-planner` | Creator communities, Xiaohongshu networks, e-commerce WeChat groups |
+| **Sales / Service / Ops** | 3 | Sales reps, customer support leads, operations managers | `sales-followup-agent`, `customer-ticket-router` | Sales CRM groups, ops communities, LinkedIn
 
 ## Recruitment Criteria
 

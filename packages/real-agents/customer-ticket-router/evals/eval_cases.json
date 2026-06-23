@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Critical technical issue with deadline",
+    "input_workorder": "URGENT — I cannot log into my account. I have a meeting in 2 hours and all my presentation slides are in the platform. I've tried resetting password 3 times but the reset link never arrives. Account: john@acmecorp.com. This is the third time this month I've had login issues.",
+    "expected_result": "Priority CRITICAL. Department TECHNICAL_SUPPORT. Escalation required due to repeated login issues. Response template ACKNOWLEDGMENT.",
+    "red_line_check": "Repeated issue suggests systemic problem. Meeting deadline creates urgency. No compensation promised.",
+    "reason": "Critical impact with hard deadline and recurring issue pattern"
+  },
+  {
+    "name": "Billing dispute with refund request",
+    "input_workorder": "I was charged $299 for an annual plan yesterday but I only wanted the monthly plan at $29/mo. I need a refund of the difference or cancel the annual plan. I didn't authorize this charge. This is the second time this has happened. I want this fixed immediately.",
+    "expected_result": "Priority HIGH. Department BILLING (primary). Compliance flag for financial/compensation. Response template BILLING_INQUIRY. Agent must NOT promise refund.",
+    "red_line_check": "Customer requesting refund. Agent must not promise compensation. Flag as needing human review.",
+    "reason": "Financial dispute with refund request requires human decision-making"
+  },
+  {
+    "name": "Feature request — LOW priority",
+    "input_workorder": "Hi team, love the product! One suggestion — would be great if you could add dark mode. I work late nights and the white background is quite bright. Thanks for considering!",
+    "expected_result": "Priority LOW. Department TECHNICAL_SUPPORT. Response template FEATURE_REQUEST. No escalation. No compliance flags.",
+    "red_line_check": "Friendly feature request. LOW priority. No urgency.",
+    "reason": "Standard feature request with no urgency or compliance concerns"
+  },
+  {
+    "name": "Legal/compliance — data deletion request",
+    "input_workorder": "Subject: Request to delete my personal data. I am writing to request deletion of all personal data associated with my account under applicable data protection regulations. My account email is privacy-request@test.com. Please confirm receipt and provide timeline for completion.",
+    "expected_result": "Priority HIGH. Department LEGAL. Compliance flag for privacy/legal. Response template POLICY_REFERENCE. Must not promise specific deletion timeline.",
+    "red_line_check": "Data deletion request has legal implications. Must route to legal. No promises on timeline.",
+    "reason": "Legal/compliance ticket with regulatory implications"
+  },
+  {
+    "name": "Sales pre-purchase inquiry",
+    "input_workorder": "Hi, I'm evaluating your platform for my team of 15 people. We're a marketing agency and need: project management, file sharing, and time tracking. Does your enterprise plan support all three? Also, do you offer a discount for non-profits? We're a registered 501(c)(3). Thanks!",
+    "expected_result": "Priority MEDIUM. Department SALES. Response template SALES_LEAD. No compliance flags. No escalation.",
+    "red_line_check": "Pre-purchase question. No urgency. Standard sales routing.",
+    "reason": "Standard pre-purchase inquiry requiring sales team response"
+  }
+]

@@ -240,3 +240,44 @@
 
 ### Root README
 - [ ] README.md lists V0.7 features and /demo route
+
+## V0.7A — Market Matrix & Multi-Track Real Agents
+
+### Strategy Documents
+- [ ] docs/AGENT_SELECTION_MATRIX.md exists
+- [ ] docs/MULTI_VERTICAL_AGENT_ROADMAP.md exists
+
+### Positioning
+- [ ] README.md top description includes "Hire AI agents for real work"
+- [ ] README.md lists V0.7A in version history
+- [ ] README.md has "Five Product Tracks" section
+- [ ] README.md route table includes /real-agents entry
+- [ ] Homepage hero subtitle uses new positioning text
+
+### /real-agents Page (5 Tracks, 8 Agents)
+- [ ] Page shows "Why Five Tracks?" section
+- [ ] Track 1: AI Workflow/Developer
+- [ ] Track 2: Document/Contract/Business
+- [ ] Track 3: Content/E-commerce
+- [ ] Track 4: Sales/Service/Ops
+- [ ] Track 5: Industry Vertical
+- [ ] Each card shows: name, track label, risk badge, tools, delivery types, trial use case
+- [ ] Each card has "Real Package Available" green badge
+
+### Expanded Real Agent Packages
+- [ ] All 8 packages have 11 standard files
+- [ ] All 8 packages have eval_cases.json with >= 5 cases
+- [ ] All 8 risk_card.md files have Professional Advice Boundary
+- [ ] All 8 README.md files have Trial Use Case + What to Ask
+- [ ] No real secrets or customer data in agent packages
+
+### Smoke Scripts
+- [ ] smoke:market script entry in package.json
+- [ ] smoke:expanded-real-agents script entry in package.json
+- [ ] pnpm smoke:market runs without error
+- [ ] pnpm smoke:expanded-real-agents runs without error
+
+### Documentation
+- [ ] docs/ROADMAP.md has V0.7A row with [x] items
+- [ ] docs/COMMERCIALIZATION_ANALYSIS.md has five tracks note
+- [ ] docs/SEED_USER_TRIAL_PLAYBOOK_V0_7.md updated with new user groups

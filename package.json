@@ -21,6 +21,8 @@
     "smoke:real-agents": "tsx scripts/smoke-real-agent-packages.ts",
     "smoke:cloud": "tsx scripts/smoke-cloud-readiness.ts",
     "smoke:seed-trial": "tsx scripts/smoke-seed-trial-readiness.ts",
+    "smoke:market": "tsx scripts/smoke-market-strategy.ts",
+    "smoke:expanded-real-agents": "tsx scripts/smoke-expanded-real-agents.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

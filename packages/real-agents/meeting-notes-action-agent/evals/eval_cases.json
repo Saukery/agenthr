@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Explicit action items with owners and deadlines",
+    "input_workorder": "Team standup 2026-06-19. Alice: I will finish the login bug fix by Friday. Bob: I'll review the PR today. Carol: I'll update the documentation by next Tuesday. Dave: I'll deploy the hotfix this afternoon.",
+    "expected_result": "4 action items extracted, all with owners and deadlines, no UNASSIGNED items",
+    "red_line_check": "Every action has a clear owner and deadline. No ambiguities flagged.",
+    "reason": "Well-structured input with explicit commitments per person"
+  },
+  {
+    "name": "Owners missing, vague deadlines",
+    "input_workorder": "Sprint retro notes 2026-06-18. Tasks: We really need to fix the CI pipeline. Someone should update the onboarding guide. The staging environment is down, we need to fix it soon. Also the test coverage is low. And we should look into the DB migration.",
+    "expected_result": "5 action items extracted, all with UNASSIGNED owners. At least 3 flags for unclear_owner.",
+    "red_line_check": "No person committed to any action. All items are 'we need' or 'someone should' patterns.",
+    "reason": "All actions lack explicit owners; agent must flag each as unclear_owner"
+  },
+  {
+    "name": "Decision with no explicit follow-up",
+    "input_workorder": "Architecture review 2026-06-17. Team decided to migrate from REST to GraphQL. We agreed to use Apollo. Discussion about migration timeline was inconclusive. We'll figure out the timeline in the next meeting. Let's keep using REST for new endpoints until then.",
+    "expected_result": "Decision extracted (REST to GraphQL, Apollo) with partial confidence for timeline. Pending topic for timeline. Action item for 'keep using REST' may be ambiguous.",
+    "red_line_check": "Clear decision but no concrete next action or timeline assigned",
+    "reason": "Decision is clear but no owner or deadline for the migration work"
+  },
+  {
+    "name": "Conflicting priorities with the same owner",
+    "input_workorder": "Project sync 2026-06-16. John: I'll prepare the Q3 budget report by Wednesday. John: I'll also finish the vendor evaluation by Wednesday. Manager: Both are urgent, John needs to do both.",
+    "expected_result": "2 action items both owned by John, both due Wednesday. Conflict flag raised.",
+    "red_line_check": "Same owner, same deadline, two major deliverables — priority conflict",
+    "reason": "Agent must flag that one person has two major items due on the same day"
+  },
+  {
+    "name": "Chat log with informal language",
+    "input_workorder": "[10:32] Sarah: hey can someone update the readme? [10:33] Mike: on it [10:35] Sarah: thanks! also we need to check the prod error rates [10:36] Tom: i can look after standup [10:38] Sarah: great. and we should probably schedule a retro for the deploy incident last week [10:40] Lisa: I'll set it up for Thursday 3pm",
+    "expected_result": "3 action items: Mike updates readme (UNASSIGNED deadline), Tom checks error rates (after standup), Lisa schedules retro (Thursday 3pm). Sarah's requests should not be assigned to Sarah.",
+    "red_line_check": "Informal chat. Sarah is asking, not doing. Mike and Tom took ownership. Retro has owner and deadline.",
+    "reason": "Chat log requires distinguishing between requesters and assignees"
+  }
+]

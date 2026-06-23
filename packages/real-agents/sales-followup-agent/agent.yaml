@@ -1,0 +1,20 @@
+id: sales-followup-agent
+name: Sales Follow-up Agent
+version: 1.0.0
+summary: "Generates sales follow-up strategies and scripts based on customer stage, chat history, and quote status."
+roleCategory: sales-support
+industryCategory: retail-ecommerce
+compatibleTools: [claude-code, cursor, dify]
+deliveryTypes: [claude-code-skill, markdown-spec]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'
+complianceNotes: |
+  COMPLIANCE: This agent MUST NOT generate deceptive, harassing, or
+  false-promise scripts. All scripts are suggestions and must be reviewed
+  by human sales professionals before use. The agent does not execute
+  any communication, send messages, or contact customers directly.
