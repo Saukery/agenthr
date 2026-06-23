@@ -48,6 +48,16 @@
 | `evals/eval_cases.json` | 5 evaluation test cases |
 | `knowledge/README.md` | Reference: common risk patterns, standard clauses |
 
+## Trial Use Case
+
+Seed users paste a contract excerpt (non-confidential or anonymized). The agent extracts key terms and flags risks. User compares with their own reading.
+
+## What to Ask Seed Users
+
+- Did the summary capture the terms you care about?
+- Were the risk flags actionable?
+- Would you use this before sending to legal?
+
 ## License
 
 MIT

@@ -54,6 +54,14 @@ If the reviewer produces clearly incorrect or harmful output:
 3. File a report at [AgentHR repository issues](https://github.com/example/agenthr/issues).
 4. Do not rely on reviewer output for safety-critical decisions.
 
+## Professional Advice Boundary
+
+This agent reviews work order structure and completeness. It does NOT make engineering decisions, approve production deployments, or replace human code review. All outputs are suggestions for the human operator. This is not professional engineering advice.
+
+## Professional Advice Boundary
+
+This agent reviews work order structure and completeness. It does NOT make engineering decisions, approve production deployments, or replace human code review. All outputs are suggestions for the human operator to evaluate.
+
 ## Approval
 
 | Role | Date | Decision |

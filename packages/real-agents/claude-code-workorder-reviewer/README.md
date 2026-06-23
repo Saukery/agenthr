@@ -44,6 +44,16 @@ Includes a revised work order that addresses all gaps.
 | `evals/eval_cases.json` | 5 evaluation test cases |
 | `knowledge/README.md` | Reference patterns and common pitfalls |
 
+## Trial Use Case
+
+Seed users test this agent by submitting a real work order and comparing the review output against their own manual review.
+
+## What to Ask Seed Users
+
+- Did the agent catch risks you missed?
+- Was the revised work order actually usable?
+- Would you pay for this?
+
 ## License
 
 MIT

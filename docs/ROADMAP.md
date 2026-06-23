@@ -21,6 +21,16 @@
 - [x] Agent detail API status badges
 - [x] Integration documentation (RUNTIME_API_V0_4.md, MCP_CONNECTOR_PLAN.md)
 
+## V0.7 — Seed User Trial & Demo Polish
+- [ ] Domain & brand prep (agenthr.cn + getagenthr.com, 2 domains max)
+- [ ] Seed user trial playbook (20 users, 3 groups)
+- [ ] Seed user feedback form (13 fields)
+- [ ] Seed user invitation copy (3 templates)
+- [ ] Real agent package polish (trial use case sections, professional boundaries)
+- [ ] /demo route in floating nav pill
+- [ ] smoke:seed-trial readiness script
+- [ ] Domain cost ceiling: $30 total
+
 ## V0.6 — Demo Cloud Deployment Prep
 - [x] Demo data freeze (58 mock agents + 3 real agent packages)
 - [x] Real Agent Packages (Senior Code Reviewer / Contract Analyst / Marketing Strategist)

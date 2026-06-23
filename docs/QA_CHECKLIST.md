@@ -216,3 +216,27 @@
 - [ ] `pnpm typecheck` — 0 errors
 - [ ] `pnpm build` — 96 pages, 0 errors
 - [ ] `pnpm verify` — all three pass
+
+## V0.7 — Seed User Trial & Demo Polish
+
+### New Documentation
+- [ ] `docs/DOMAIN_BRAND_PREP_V0_7.md` — domain strategy documented
+- [ ] `docs/SEED_USER_TRIAL_PLAYBOOK_V0_7.md` — trial flow and metrics documented
+- [ ] `docs/SEED_USER_FEEDBACK_FORM.md` — structured feedback form documented
+- [ ] `docs/SEED_USER_INVITATION_COPY.md` — 3 invitation templates documented
+
+### Real Agent Package Polish
+- [ ] `claude-code-workorder-reviewer/README.md` — Trial Use Case + What to Ask sections added
+- [ ] `claude-code-workorder-reviewer/risk_card.md` — Professional Advice Boundary section added
+- [ ] `construction-claim-reviewer/README.md` — Trial Use Case + What to Ask sections added
+- [ ] `construction-claim-reviewer/risk_card.md` — Professional Advice Boundary section added
+- [ ] `contract-risk-summarizer/README.md` — Trial Use Case + What to Ask sections added
+- [ ] `contract-risk-summarizer/risk_card.md` — Professional Advice Boundary section added
+
+### Nav & Scripts
+- [ ] `/demo` link visible in floating nav pill (between Docs and Pricing)
+- [ ] `smoke:seed-trial` script entry in package.json
+- [ ] `pnpm smoke:seed-trial` runs without error
+
+### Root README
+- [ ] README.md lists V0.7 features and /demo route

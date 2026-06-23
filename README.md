@@ -36,6 +36,7 @@ pnpm start
 | `/tools/[tool]` | 工具分类 | 按工具/平台浏览 Agent |
 | `/risk-levels` | 风险等级 | R0-R4 五级风险体系说明 |
 | `/docs/[slug]` | 文档 | package-spec / risk-levels / mvp-boundary |
+| `/demo` | Demo | V0.7 seed user trial demo experience |
 | `/developers` | Developer Platform | Runtime API、文档、API Keys、Usage |
 | `/developers/docs` | API 文档 | 集成指南和 SDK 示例 |
 | `/developers/api-keys` | API Key 管理 | 创建和管理 API Key |
@@ -44,7 +45,14 @@ pnpm start
 
 ## MVP 边界
 
-### ✅ 当前版本 (V0.4)
+### ✅ 当前版本 (V0.7 — Seed User Trial)
+- 4 new docs: domain strategy, trial playbook, feedback form, invitation copy
+- 3 real agent packages polished with trial use cases and professional boundaries
+- `/demo` route in floating nav pill
+- `smoke:seed-trial` readiness script
+- Domain & brand preparation (agenthr.cn + getagenthr.com)
+
+### ✅ 上一个版本 (V0.6 — Demo Cloud Deployment)
 - 50+ Mock Agent 模板浏览
 - 岗位/行业/工具/风险等级四维筛选
 - Agent 详情展示（亮点、用例、工具集）
@@ -91,6 +99,7 @@ Agent ──┬── Role (岗位: 10 种)
 
 ## 后续计划
 
+- **V0.7** — Seed User Trial & Demo Polish、域名准备、Agent 包优化、/demo 路由 ✅
 - **V0.6** — Demo Cloud Deployment Prep、真实 Agent 包、Demo 文档 ✅
 - **V0.4** — Developer Platform、Runtime API mock、AgentHR Skill、MCP Connector ✅
 - **V0.2** — 用户系统、Agent CRUD、搜索、PostgreSQL 迁移
@@ -139,6 +148,7 @@ docker compose down
 - [QA 检查清单](docs/QA_CHECKLIST.md)
 - [合规边界](docs/COMPLIANCE_BOUNDARY.md)
 - [V0.6 部署文档集](docs/DEMO_CLOUD_DEPLOYMENT_PLAN.md) — Demo 数据冻结 / 部署计划 / 安全清单 / 演示流程
+- [V0.7 种子用户测试文档](docs/SEED_USER_TRIAL_PLAYBOOK_V0_7.md) — 内测流程 / 反馈表单 / 邀请文案 / 域名准备
 
 ## 常见问题
 

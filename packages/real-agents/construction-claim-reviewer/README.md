@@ -46,6 +46,16 @@
 | `evals/eval_cases.json` | 5 evaluation test cases |
 | `knowledge/README.md` | Reference: FIDIC/NEC, common claim types |
 
+## Trial Use Case
+
+Seed users submit a real (or anonymized) visa/claim document set. The agent checks completeness and flags gaps. User compares against their own checklist.
+
+## What to Ask Seed Users
+
+- Did the agent find gaps you would have missed?
+- Was the output format usable by your project team?
+- Would this replace your current manual check?
+
 ## License
 
 MIT

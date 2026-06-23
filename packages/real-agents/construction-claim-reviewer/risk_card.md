@@ -37,6 +37,10 @@
 - The reviewer does not access any external APIs or databases.
 - The reviewer explicitly disclaims legal advice in every output.
 
+## Professional Advice Boundary
+
+This agent performs document completeness checks. It does NOT interpret contract law, adjudicate claims, or replace professional quantity surveyors. All outputs are suggestions. Final claim decisions must be made by qualified professionals.
+
 ## Safety Controls
 
 | Control | Implementation |

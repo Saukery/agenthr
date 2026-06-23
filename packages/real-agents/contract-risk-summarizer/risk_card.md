@@ -40,6 +40,10 @@
 - The summarizer explicitly disclaims legal advice in every output.
 - The summarizer does not recommend signing or not signing a contract.
 
+## Professional Advice Boundary
+
+This agent organizes and summarizes contract information. It does NOT provide legal opinions, interpret statutes, or replace licensed attorney review. All risk assessments are suggestions for human legal review.
+
 ## Safety Controls
 
 | Control | Implementation |
