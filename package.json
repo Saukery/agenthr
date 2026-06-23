@@ -24,6 +24,7 @@
     "smoke:market": "tsx scripts/smoke-market-strategy.ts",
     "smoke:expanded-real-agents": "tsx scripts/smoke-expanded-real-agents.ts",
     "smoke:product-ux": "tsx scripts/smoke-product-ux.ts",
+    "smoke:localization": "tsx scripts/smoke-localization-depth.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
