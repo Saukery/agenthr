@@ -146,9 +146,14 @@ export default function HomePage() {
       {/* Five Tracks */}
       <section className="reveal-section">
         <span className="section-eyebrow">Five Tracks</span>
-        <h2 className="text-2xl font-bold text-white tracking-[-0.02em] mt-4">5 Product Tracks</h2>
+        <div className="flex items-center gap-3 mt-4">
+          <h2 className="text-2xl font-bold text-white tracking-[-0.02em]">5 Product Tracks</h2>
+          <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-950/50 text-emerald-400 border border-emerald-700">
+            Ready to Deploy
+          </span>
+        </div>
         <p className="text-slate-300 mt-2 max-w-xl leading-relaxed">
-          Real agents across AI workflow, business docs, content creation, sales operations, and industry verticals.
+          Ready-to-deploy agents across AI workflow, business docs, content creation, sales operations, and industry verticals — now available in the unified Agents marketplace.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-6">
           <a href="/agents?category=ai-workflow-dev" className="card-hover card-reveal">

@@ -21,6 +21,23 @@
 - [x] Agent detail API status badges
 - [x] Integration documentation (RUNTIME_API_V0_4.md, MCP_CONNECTOR_PLAN.md)
 
+## V0.7B.2 — Unified Agent Catalog: Real Agents in /agents marketplace, catalog smoke
+- [x] Real Agents merged into /agents unified marketplace
+- [x] /real-agents retained as compat page (redirects or renders legacy layout)
+- [x] Agent catalog single source of truth (agent-catalog.ts)
+- [x] getAllCatalogAgents() returns all agents including real packages
+- [x] All 8 ready agents have packagePath defined
+- [x] Catalog supports ready/demo/coming-soon statuses
+- [x] smoke:agent-catalog smoke script with 12 checks
+- [x] smoke:agent-catalog entry in package.json
+- [x] README route table updated: /real-agents row removed, /agents description updated
+- [x] README version history updated with V0.7B.2
+- [x] docs/ROADMAP.md updated with V0.7B.2 row
+- [x] docs/QA_CHECKLIST.md updated with V0.7B.2 checks
+- [x] docs/DEMO_WALKTHROUGH.md updated to use /agents?status=ready
+- [x] docs/AGENT_SELECTION_MATRIX.md notes agents unified in /agents marketplace
+- [x] docs/MULTI_VERTICAL_AGENT_ROADMAP.md references updated
+
 ## V0.7B — Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console
 - [x] i18n language switch (中英文切换) via /api/lang-switch route
 - [x] LanguageToggle component in site nav

@@ -1,14 +1,11 @@
 import Link from 'next/link';
-import { prisma } from '@/lib/prisma';
 
 export default async function DemoPage() {
-  const agentCount = await prisma.agent.count();
-  const realAgents = await prisma.agent.count({ where: { isRealPackageAvailable: true } });
 
   const ROUTES = [
     { href: '/', label: 'Homepage', desc: 'Hero + stats + runtime section' },
-    { href: '/real-agents', label: 'Real Agent Packages', desc: `${realAgents} deliverable packages` },
-    { href: '/agents', label: 'Agent Directory', desc: `${agentCount} agents, filters by role/industry/tool/risk` },
+    { href: '/agents?status=ready', label: 'Ready-to-Deploy Agents', desc: 'Deliverable agent packages in the unified marketplace' },
+    { href: '/agents', label: 'Agent Directory', desc: 'All agents, filters by status/category/role/industry/tool/risk' },
     { href: '/submit/upload', label: 'Upload Package', desc: 'Local upload simulation' },
     { href: '/pricing', label: 'Pricing', desc: 'Mock pricing tiers' },
     { href: '/checkout/senior-code-reviewer', label: 'Checkout', desc: 'Mock purchase flow' },
@@ -23,8 +20,26 @@ export default async function DemoPage() {
     <div className="space-y-10 reveal-section">
       <div>
         <span className="section-eyebrow">V0.7 Demo</span>
-        <h1 className="section-title">AgentHR Demo Walkthrough</h1>
+        <h1 className="section-title">Demo Walkthrough / 演示导览</h1>
         <p className="section-subtitle">Suggested demo route for seed user trials and stakeholder presentations.</p>
+      </div>
+
+      {/* Internal tool banner */}
+      <div className="card-outer border-amber-700/30">
+        <div className="card-inner border-l-2 border-amber-500/20 p-5">
+          <div className="flex items-start gap-3">
+            <span className="text-xl flex-shrink-0">&#x1f6a7;</span>
+            <div>
+              <p className="text-sm font-semibold text-amber-300">
+                Internal Demo Tool — Not a Product Feature
+              </p>
+              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                This is a guided walkthrough for internal demos, Boss review, and seed user presentations.
+                It is not a product feature. All payments, runtime, and downloads are mock/demo mode.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="card-outer border-amber-700/30">
@@ -64,11 +79,12 @@ export default async function DemoPage() {
 
       <div className="card-outer">
         <div className="card-inner border-l-2 border-emerald-500/20">
-          <h2 className="text-sm font-semibold text-emerald-300">Real Agent Packages Available</h2>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {['claude-code-workorder-reviewer', 'construction-claim-reviewer', 'contract-risk-summarizer'].map((p) => (
-              <Link key={p} href="/real-agents" className="text-xs text-emerald-400 hover:text-emerald-300 underline">{p}</Link>
-            ))}
+          <h2 className="text-sm font-semibold text-emerald-300">Ready-to-Deploy Agents Available</h2>
+          <p className="text-xs text-slate-400 mt-1">Browse all ready-to-deploy agents in the unified marketplace.</p>
+          <div className="mt-2">
+            <Link href="/agents?status=ready" className="text-sm text-emerald-400 hover:text-emerald-300 underline">
+              Browse Ready Agents &rarr;
+            </Link>
           </div>
         </div>
       </div>

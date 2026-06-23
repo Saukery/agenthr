@@ -154,4 +154,14 @@ Contract Risk Summarizer 从 Construction 场景切入，但这**不意味着 Ag
 
 ---
 
+## 7. V0.7B.2 Update — Agents Unified in /agents Marketplace
+
+Real Agents are no longer displayed on a standalone /real-agents page. All agents (mock + real packages) are now unified in the **/agents** marketplace, filterable by status (`?status=ready` for real packages). The /real-agents compat page is retained for legacy links but no longer advertised in navigation.
+
+This ensures:
+- Single source of truth for agent discovery (agent-catalog.ts)
+- Consistent filtering by status, category, risk level
+- Clear separation between ready/demo/coming-soon agents
+- Reduced UX fragmentation between "mock agents" and "real agents"
+
 *本文档对应 AgentHR V0.7A 战略层决策，更新需经产品委员会讨论。*

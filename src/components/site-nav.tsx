@@ -7,7 +7,6 @@ interface NavItem { href: string; key: string; matchPrefix?: boolean }
 
 const ITEMS: NavItem[] = [
   { href: '/demo', key: 'nav.demo' },
-  { href: '/real-agents', key: 'nav.realAgents' },
   { href: '/agents', key: 'nav.agents', matchPrefix: true },
   { href: '/pricing', key: 'nav.pricing' },
   { href: '/developers', key: 'nav.developers', matchPrefix: true },

@@ -25,6 +25,7 @@
     "smoke:expanded-real-agents": "tsx scripts/smoke-expanded-real-agents.ts",
     "smoke:product-ux": "tsx scripts/smoke-product-ux.ts",
     "smoke:localization": "tsx scripts/smoke-localization-depth.ts",
+    "smoke:agent-catalog": "tsx scripts/smoke-agent-catalog.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

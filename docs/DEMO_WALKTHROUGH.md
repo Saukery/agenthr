@@ -9,13 +9,19 @@
 - Real Agent Packages section highlighting 3 real packages.
 - Agent-to-Agent Runtime section with REST API / AgentHR Skill / MCP Connector cards.
 
-## 2. /real-agents
+## 2. /agents?status=ready (Unified Agent Marketplace)
 
-- Lists all 3 real agent packages:
-  - Senior Code Reviewer
-  - Contract Analyst
-  - Marketing Strategist
+- Shows all real agent packages filtered by ready status:
+  - Claude Code Workorder Reviewer
+  - Contract Risk Summarizer
+  - Meeting Notes Action Agent
+  - Quote Comparison Agent
+  - Xiaohongshu Content Planner
+  - Sales Follow-up Agent
+  - Customer Ticket Router
+  - Construction Claim Reviewer
 - Each card shows "Real Package Available" badge.
+- Previously at /real-agents (compat page retained for legacy links).
 - Click through to agent detail.
 
 ## 3. Agent Detail (/agents/[slug])

@@ -1,6 +1,6 @@
 # AgentHR — Hire AI Agents for Real Work
 
-V0.7B Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console — 面向真实工作流的 AI 数字员工市场。支持中英文切换、导航活跃状态、Agent 分类筛选、管理控制台。
+V0.7B.2 Unified Agent Catalog: Real Agents now in /agents marketplace, catalog smoke script — 面向真实工作流的 AI 数字员工市场。支持中英文切换、导航活跃状态、Agent 分类筛选、管理控制台。
 
 ## 本地启动
 
@@ -29,7 +29,7 @@ pnpm start
 | 路由 | 页面 | 说明 |
 |------|------|------|
 | `/` | 首页 | 项目概览、快速入口 |
-| `/agents` | Agent 列表 | 可按岗位/行业/工具/风险等级筛选 |
+| `/agents` | Agent 列表/市场 | 可按岗位/行业/工具/风险等级筛选；Real Agents 已合并至统一市场 |
 | `/agents/[slug]` | Agent 详情 | 完整信息、亮点、用例 |
 | `/roles/[role]` | 岗位分类 | 按岗位浏览 Agent |
 | `/industries/[industry]` | 行业分类 | 按行业浏览 Agent（金融/医疗/法律含合规提示） |
@@ -43,7 +43,6 @@ pnpm start
 | `/developers/usage` | 用量统计 | API 调用统计和账单 |
 | `/admin` | Admin Console | Admin 总览页面，5 项统计数据、功能导航区块 |
 | `/admin/agents` | Admin | 只读 mock 数据展示 |
-| `/real-agents` | Real Agent Packages | 8 个真实 Agent 包，按 5 条产品线组织 |
 
 ## Five Product Tracks
 
@@ -61,7 +60,14 @@ Each track follows the same quality standard: validated package format, document
 
 ## MVP 边界
 
-### ✅ 当前版本 (V0.7B — Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console)
+### ✅ 当前版本 (V0.7B.2 — Unified Agent Catalog: Real Agents in /agents marketplace, catalog smoke)
+- Real Agents 已合并至 /agents 统一市场，/real-agents 保留为兼容页面
+- Agent catalog 统一管理 ready/demo/coming-soon 状态
+- getAllCatalogAgents() 作为单数据源
+- smoke:agent-catalog 烟雾测试脚本
+- 8 个 ready Agent 全部有 packagePath 指向 packages/real-agents/
+
+### ✅ 上一个版本 (V0.7B — Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console)
 - i18n language switch (中英文切换) via /api/lang-switch
 - Navigation active states using usePathname(), no hardcoded active items
 - Agent categories (CATEGORIES array for 5 tracks)
@@ -127,6 +133,7 @@ Agent ──┬── Role (岗位: 10 种)
 
 ## 后续计划
 
+- **V0.7B.2** — Unified Agent Catalog: Real Agents in /agents marketplace, catalog smoke ✅
 - **V0.7B** — Product UX: i18n Language Switch、Navigation Active States、Agent Categories、Admin Console ✅
 - **V0.7A** — Market Matrix & Multi-Track Real Agents、5 条产品线、8 个 Agent 包 ✅
 - **V0.7** — Seed User Trial & Demo Polish、域名准备、Agent 包优化 ✅

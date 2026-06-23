@@ -333,3 +333,44 @@
 - [ ] docs/DEMO_WALKTHROUGH.md includes /admin route
 - [ ] docs/COMMERCIALIZATION_ANALYSIS.md has five tracks note
 - [ ] docs/SEED_USER_TRIAL_PLAYBOOK_V0_7.md updated with new user groups
+
+## V0.7B.2 — Unified Agent Catalog: Real Agents in /agents marketplace
+
+### Agent Catalog
+- [ ] src/lib/agent-catalog.ts exists with CatalogAgent interface
+- [ ] getAllCatalogAgents() returns >= 8 agents
+- [ ] All 8 expected agent slugs present in catalog
+- [ ] Catalog includes ready/demo/coming-soon statuses
+- [ ] All 'ready' catalog agents have non-empty packagePath
+- [ ] commit-review-agent is 'coming-soon' (no packagePath needed)
+
+### Marketplace Unification
+- [ ] /agents page exists and renders catalog
+- [ ] /real-agents page still exists as compat page
+- [ ] /demo page exists
+- [ ] /agents route table description mentions Real Agents are merged
+
+### Smoke Script
+- [ ] scripts/smoke-agent-catalog.ts exists with 12 checks
+- [ ] smoke:agent-catalog script entry in package.json
+- [ ] pnpm smoke:agent-catalog runs without error
+
+### Nav Updates
+- [ ] site-nav.tsx ITEMS array does NOT contain /real-agents
+- [ ] site-nav.tsx ITEMS array still contains /agents
+
+### Security & Hygiene
+- [ ] No .env file in project root
+- [ ] No .secrets directory
+- [ ] No credentials files
+- [ ] .env.example has DO_NOT_COMMIT placeholder
+
+### Documentation
+- [ ] README.md updated to V0.7B.2 with Unified Agent Catalog description
+- [ ] README.md route table removes standalone /real-agents row
+- [ ] README.md version history includes V0.7B.2
+- [ ] docs/ROADMAP.md has V0.7B.2 row with [x] items
+- [ ] docs/QA_CHECKLIST.md has V0.7B.2 section
+- [ ] docs/DEMO_WALKTHROUGH.md uses /agents?status=ready instead of /real-agents
+- [ ] docs/AGENT_SELECTION_MATRIX.md notes unified marketplace
+- [ ] docs/MULTI_VERTICAL_AGENT_ROADMAP.md references updated

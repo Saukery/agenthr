@@ -267,4 +267,8 @@
 
 ---
 
+## V0.7B.2 Update — Unified Agent Marketplace
+
+All agents (mock + real packages) are now discoverable through the unified **/agents** marketplace, not a separate /real-agents page. The /agents page supports filtering by `?status=ready` to show only real, deliverable agent packages. This consolidation ensures a single discovery path across all five product tracks.
+
 *本文档对应 AgentHR V0.7A 产品线战略，每条线的具体 Agent 开发排期和人员投入见 Product Roadmap 执行层文档。更新需经产品委员会讨论。*
