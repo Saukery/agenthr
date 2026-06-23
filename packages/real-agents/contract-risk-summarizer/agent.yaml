@@ -1,0 +1,20 @@
+id: contract-risk-summarizer
+name: Contract Risk Summarizer
+version: 1.0.0
+summary: Extracts key terms, identifies asymmetric clauses, and summarizes contract risks. Does NOT provide legal opinions.
+roleCategory: documentation
+industryCategory: legal-compliance
+compatibleTools: [claude-code, dify, gpts]
+deliveryTypes: [claude-code-skill, gpt-custom, markdown-spec]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'
+complianceNotes: |
+  DISCLAIMER: This agent provides information organization and risk
+  identification only. It does NOT constitute legal advice, contract
+  review, or legal opinions. All outputs must be reviewed by qualified
+  legal professionals before use in any decision-making context.

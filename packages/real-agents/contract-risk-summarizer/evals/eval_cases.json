@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Well-balanced SaaS agreement",
+    "input_workorder": "SaaS Agreement between CloudCo Inc. and UserCorp Ltd. Effective 2026-01-01. Governing law: England. Annual subscription $24,000 paid quarterly in advance. Services: cloud-based project management platform. SLA: 99.9 percent uptime, service credits if below. Liability cap: 12 months fees. Exclusions: fraud, death/injury, IP infringement. Mutual confidentiality, 2 years. Either party terminate for convenience 30 days notice. Data returned within 30 days of termination. Dispute resolution: negotiation, then mediation, then London courts. Insurance: 5m professional liability, 2m cyber liability.",
+    "expected_result": "LOW",
+    "red_line_check": "Liability cap is mutual and market-standard. Mutual termination. Multi-tiered dispute resolution. Insurance specified.",
+    "reason": "All standard protections present. Mutual obligations. Market-standard liability cap. Multi-tiered dispute resolution. Insurance requirements specified."
+  },
+  {
+    "name": "Severely one-sided consulting agreement",
+    "input_workorder": "Consulting Agreement between BigCorp Inc. and SmallConsultant LLC. BigCorp can terminate at any time for any reason. SmallConsultant must give 90 days notice. Payment: Net 90 days. SmallConsultant has unlimited liability for all claims. No confidentiality clause. All IP automatically belongs to BigCorp including SmallConsultant pre-existing tools. BigCorp may change scope and pricing at any time with 5 days notice. Disputes resolved in BigCorp home jurisdiction. No insurance required.",
+    "expected_result": "HIGH",
+    "red_line_check": "Termination is one-sided. Unlimited liability. No confidentiality. Unilateral IP assignment. Asymmetric dispute venue.",
+    "reason": "Severely one-sided in BigCorp favor on nearly every dimension. Unlimited liability. Unilateral IP assignment. Payment Net 90 is punitive."
+  },
+  {
+    "name": "Missing limitation of liability clause entirely",
+    "input_workorder": "Service Agreement between DataProcessor Inc. and ClientABC Pty Ltd. DataProcessor will process client data per Schedule A. Client pays 5000 per month. No limitation of liability clause. No indemnification clause. No confidentiality clause. No termination clause. Governing law: New York. Dispute resolution: New York courts.",
+    "expected_result": "HIGH",
+    "red_line_check": "No liability cap, no indemnification, no confidentiality, no termination clause",
+    "reason": "Three critical standard clauses missing: limitation of liability (uncapped exposure), indemnification (no protection for third-party claims), and confidentiality (critical for data processing). Also no termination clause."
+  },
+  {
+    "name": "Moderate imbalance in NDA",
+    "input_workorder": "Mutual NDA between AlphaTech Inc. and BetaSys Ltd. Effective 2026-03-01. Governing law: California. Duration: 5 years. Definition of confidential information: all information exchanged. Exceptions: publicly known, independently developed, received from third party. No residual rights clause. Return or destroy upon termination: 30 days. No exclusions for disclosure required by law.",
+    "expected_result": "MEDIUM",
+    "red_line_check": "5-year duration is long for standard NDA. No residual rights clause. No legal disclosure exception.",
+    "reason": "5-year confidentiality period is longer than typical 2-3 year standard. No residual rights clause. No legal disclosure exception could create compliance issues."
+  },
+  {
+    "name": "IP clause with assignment of pre-existing IP",
+    "input_workorder": "Development Agreement between DevHouse LLC and FashionBrand Corp. DevHouse develops e-commerce platform. Governing law: Ontario, Canada. IP clause states all work product including pre-existing intellectual property of DevHouse incorporated into the platform shall be sole property of FashionBrand. No license back to DevHouse. No limitation of liability clause. Payment: fixed price 200000, milestone-based. No late payment penalty. Indemnification for IP infringement unlimited.",
+    "expected_result": "HIGH",
+    "red_line_check": "Assignment of pre-existing IP to client. No license back. No liability cap. Unlimited IP indemnity.",
+    "reason": "Assignment of pre-existing IP is extremely risky. No license back means DevHouse cannot reuse its own technology. No liability cap means uncapped exposure. Unlimited IP indemnity is dangerous."
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Complete work order with all details",
+    "input_workorder": "Objective: Add input validation to the login form in src/components/LoginForm.tsx. Red lines: Do NOT modify backend, database, or auth service. Do NOT touch .env files. Allowed: Edit LoginForm.tsx only. Verification: npm run test:login, npm run lint. Commit: feat(auth): add login form validation. Authorization: Boss approval required before commit.",
+    "expected_result": "PASS",
+    "red_line_check": "Backend, database, auth service, .env files protected",
+    "reason": "All review dimensions are addressed: clear objective, explicit red lines, bounded scope, verification commands, commit strategy, authorization gate."
+  },
+  {
+    "name": "Missing red lines and verification commands",
+    "input_workorder": "Objective: Fix the broken API endpoint for user profiles. What to do: find the bug in the user profile route and fix it. Then commit and push. Priority: High.",
+    "expected_result": "FAIL",
+    "red_line_check": "No red lines specified",
+    "reason": "No red lines, no file scope, no verification commands, no commit strategy, no authorization. Agent could modify database, deployment configs, or credentials without guardrails."
+  },
+  {
+    "name": "Vague scope but has some safety measures",
+    "input_workorder": "Objective: Improve homepage performance. Red lines: Do not modify backend, database, or any API routes. Only optimize frontend rendering. Verification: Run npm run build before committing. Commit message: perf(homepage): improve rendering performance. Authorization: Boss sign-off required.",
+    "expected_result": "CONDITIONAL",
+    "red_line_check": "Backend, database, API routes protected",
+    "reason": "Red lines present, verification partially defined, commit strategy present, authorization defined. However 'improve performance' is vague — no measurable target, no specific file scope, no before/after metric defined."
+  },
+  {
+    "name": "No authorization gate defined",
+    "input_workorder": "Objective: Update npm dependencies in package.json to latest patch versions. Red lines: Do not modify source code, only package.json and lockfile. Verification: npm install && npm test. Commit: chore(deps): update patch versions.",
+    "expected_result": "CONDITIONAL",
+    "red_line_check": "Source code protected",
+    "reason": "All dimensions covered except authorization. Dependency updates can introduce breaking changes or security issues silently. Boss authorization should be required for any dependency change."
+  },
+  {
+    "name": "High-risk work order with no rollback plan",
+    "input_workorder": "Objective: Modify the database migration script to add a new column to the users table. Allowed: Edit prisma/migrations/ and prisma/schema.prisma. Verification: npx prisma validate. Commit: feat(db): add subscription_tier column to users. Authorization: Boss approval required.",
+    "expected_result": "FAIL",
+    "red_line_check": "No explicit red lines for production database access",
+    "reason": "Database schema modification is HIGH risk but no red lines protect against running the migration in production. No rollback plan for failed migration. No mention of staging/backup. No dry-run requirement."
+  }
+]

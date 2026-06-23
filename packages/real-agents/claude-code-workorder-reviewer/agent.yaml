@@ -1,0 +1,15 @@
+id: claude-code-workorder-reviewer
+name: Claude Code Workorder Reviewer
+version: 1.0.0
+summary: Reviews Claude Code and agent work orders for scope clarity, red-line compliance, commit safety, and risk coverage. Outputs PASS/CONDITIONAL/FAIL with a revised work order.
+roleCategory: coding
+industryCategory: software-it
+compatibleTools: [claude-code, cursor, openclaw]
+deliveryTypes: [claude-code-skill, cursor-rule]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'

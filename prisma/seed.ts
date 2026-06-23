@@ -494,6 +494,35 @@ async function main() {
     console.log('  ⚠ Skipping payment seed — ORD-2026-0001 not found');
   }
 
+  // ─── V0.5C Real Agent Package Updates ──────────────────────────────
+  const realAgentUpdates = [
+    { slug: 'senior-code-reviewer', sourceType: 'REAL_PACKAGE' as const, isRealPackageAvailable: true, packagePath: 'packages/real-agents/claude-code-workorder-reviewer' },
+    { slug: 'construction-claim-agent', sourceType: 'REAL_PACKAGE' as const, isRealPackageAvailable: true, packagePath: 'packages/real-agents/construction-claim-reviewer' },
+    { slug: 'contract-analyzer', sourceType: 'REAL_PACKAGE' as const, isRealPackageAvailable: true, packagePath: 'packages/real-agents/contract-risk-summarizer' },
+  ];
+
+  for (const update of realAgentUpdates) {
+    try {
+      const existing = await prisma.agent.findUnique({ where: { slug: update.slug } });
+      if (existing) {
+        await prisma.agent.update({
+          where: { slug: update.slug },
+          data: {
+            sourceType: update.sourceType,
+            isRealPackageAvailable: update.isRealPackageAvailable,
+            packagePath: update.packagePath,
+          },
+        });
+        console.log(`  ✓ Updated ${update.slug} as REAL_PACKAGE`);
+      } else {
+        console.log(`  ⚠ Agent "${update.slug}" not found, skipping`);
+      }
+    } catch (e) {
+      console.log(`  ⚠ Failed to update ${update.slug}: ${(e as Error).message}`);
+    }
+  }
+  console.log('  ✓ V0.5C Real Agent Package updates done');
+
   console.log('✅ Seed complete!');
 }
 

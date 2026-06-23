@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Complete variation claim with all documentation",
+    "input_workorder": "Contract: FIDIC Red Book 1999. Project: North Wing Extension. Original contract sum: $8,200,000. Variation V-012 for additional steelwork. Claimed amount: $124,500. Claim period: 2026-02-01 to 2026-02-28. Supporting: SI-045 (instruction), steel measurement sheets, mill certificates, daily diaries, labour returns, baseline programme, updated programme showing 7-day critical path delay, cost breakdown by BOQ rates, previous certificate PC-008 for $3,450,000.",
+    "expected_result": "COMPLETE",
+    "red_line_check": "All seven dimensions present",
+    "reason": "Contract identified, claim type clear, quantity evidence provided, site records included, timeline with critical path analysis, detailed cost breakdown, certification history referenced."
+  },
+  {
+    "name": "Claim with no contract basis and no cost breakdown",
+    "input_workorder": "Claim for additional piling works. Project: Harbour View Apartments. Claim amount: $95,000. We did extra piles because the ground was bad. Please pay. Attached: some photos of piling rig.",
+    "expected_result": "CRITICAL_GAPS",
+    "red_line_check": "No contract basis, no cost breakdown, no quantities",
+    "reason": "Contract not identified, no cost breakdown (lump sum claim without substantiation), no quantities measured, no site records, no timeline, no certification history. Missing 6 of 7 dimensions."
+  },
+  {
+    "name": "Interim payment with partial documentation",
+    "input_workorder": "Contract: NEC3 Option A. Project: City Hospital Refurbishment. Contract sum: $15,000,000. Interim Application #6. Claimed amount: $1,200,000. Period: 2026-05-01 to 2026-05-31. BOQ items referenced 5.1-5.24. Measurement sheets attached. Cost breakdown provided. Previous certificate PC-005 for $6,800,000 stated. No site diaries attached, no progress photos, no labour returns.",
+    "expected_result": "INCOMPLETE",
+    "red_line_check": "Site diaries and progress photos missing",
+    "reason": "Contract, claim identification, cost breakdown, certification history all present. But site records (diaries, photos, labour returns) are missing. Engineer may query the absence of contemporaneous records."
+  },
+  {
+    "name": "Extension of time claim with no delay analysis",
+    "input_workorder": "Contract: JCT Design & Build 2016. Project: Greenfield School. Variation V-008. EOT requested: 21 days. Reason: late issuance of structural drawings by Employer's design team. Claim period: 2026-03-15 to 2026-04-04. Supporting: email correspondence (12 emails), meeting minutes, baseline programme referenced. No critical path analysis. No updated programme.",
+    "expected_result": "INCOMPLETE",
+    "red_line_check": "EOT claim without critical path analysis",
+    "reason": "Contract identified, claim type clear, cause documented with correspondence. But critical path analysis is missing — cannot demonstrate 21-day impact vs. float absorption. Updated programme not provided."
+  },
+  {
+    "name": "Loss and expense claim without supporting receipts",
+    "input_workorder": "Contract: FIDIC Silver Book 2017. Project: Industrial Park Phase 2. Variation V-031. Claim type: Loss & Expense. Claimed: $340,000 for prolongation costs. Period: 2026-01-01 to 2026-02-15. Site diaries provided. Labour returns provided. Cost breakdown shows preliminaries and overhead. No plant invoices. No subcontractor claims attached. No certification history stated.",
+    "expected_result": "INCOMPLETE",
+    "red_line_check": "Plant invoices and subcontractor claims missing",
+    "reason": "Contract basis and claim identification clear. Site records and basic cost breakdown present. However plant invoices are missing (claimed preliminaries include plant but no third-party invoices), subcontractor claims not attached, and no certification history. Risk of cost disallowance for unsubstantiated plant charges."
+  }
+]

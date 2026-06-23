@@ -98,7 +98,18 @@ export default async function AgentDetailPage({ params }: Props) {
             <span className="badge-risk" style={{ backgroundColor: agent.riskLevel.color }}>
               {agent.riskLevel.code} {agent.riskLevel.nameZh}
             </span>
+            {agent.isRealPackageAvailable && (
+              <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-green-950/50 text-green-400 border border-green-700">
+                Real Package Available
+              </span>
+            )}
           </div>
+
+          {agent.isRealPackageAvailable && agent.packagePath && (
+            <div className="text-xs text-slate-400">
+              Package: <code className="text-slate-300 bg-white/[0.04] px-1.5 py-0.5 rounded">{agent.packagePath}</code>
+            </div>
+          )}
 
           <div>
             <h2 className="text-sm font-semibold text-slate-200 mb-2">简介</h2>
@@ -115,6 +126,34 @@ export default async function AgentDetailPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {agent.isRealPackageAvailable && (
+            <div>
+              <h2 className="text-sm font-semibold text-slate-200 mb-2">Package Contents</h2>
+              <div className="text-sm text-slate-300 space-y-1">
+                {agent.packagePath && (
+                  <div className="mb-2 text-xs text-slate-400">
+                    Path: <code className="text-slate-300 bg-white/[0.04] px-1.5 py-0.5 rounded">{agent.packagePath}</code>
+                  </div>
+                )}
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                  <div className="text-slate-400">agent.yaml</div>
+                  <div className="text-slate-400">README.md</div>
+                  <div className="text-slate-400">system_prompt.md</div>
+                  <div className="text-slate-400">workflow.md</div>
+                  <div className="text-slate-400">install.md</div>
+                  <div className="text-slate-400">risk_card.md</div>
+                  <div className="text-slate-400">license.md</div>
+                  <div className="text-slate-400">examples/</div>
+                  <div className="text-slate-400">evals/eval_cases.json</div>
+                  <div className="text-slate-400">knowledge/</div>
+                </div>
+                <p className="text-xs text-slate-500 mt-2">
+                  This package is validated and ready to deploy. Download via purchase, then follow install.md to set up.
+                </p>
+              </div>
             </div>
           )}
 

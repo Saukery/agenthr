@@ -30,6 +30,11 @@ model Agent {
   // 多对多：工具
   tools AgentTool[]
 
+  // Real package metadata
+  sourceType           String   @default("MOCK") // MOCK|REAL_PACKAGE
+  packagePath          String?
+  isRealPackageAvailable Boolean @default(false)
+
   // 购买
   purchases Purchase[]
 

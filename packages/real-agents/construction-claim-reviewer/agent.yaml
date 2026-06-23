@@ -1,0 +1,20 @@
+id: construction-claim-reviewer
+name: Construction Claim Reviewer
+version: 1.0.0
+summary: Reviews construction visa claims and variation orders for document completeness, contract compliance, and risk identification. Does NOT provide legal opinions.
+roleCategory: documentation
+industryCategory: construction-realestate
+compatibleTools: [claude-code, dify, openclaw]
+deliveryTypes: [claude-code-skill, markdown-spec]
+riskLevel: R1
+permissions: [read:files]
+author: AgentHR
+license: MIT
+minAgentHRVersion: 0.5.0
+createdAt: '2026-06-23T00:00:00Z'
+updatedAt: '2026-06-23T00:00:00Z'
+complianceNotes: |
+  DISCLAIMER: This agent provides document completeness review only.
+  It does NOT constitute legal advice, contract interpretation, or
+  construction claim adjudication. All outputs must be reviewed by
+  qualified construction professionals before use.
