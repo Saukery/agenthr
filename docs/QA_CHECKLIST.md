@@ -279,5 +279,57 @@
 
 ### Documentation
 - [ ] docs/ROADMAP.md has V0.7A row with [x] items
+
+## V0.7B — Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console
+
+### Components
+- [ ] src/components/site-nav.tsx exists and uses usePathname()
+- [ ] src/components/language-toggle.tsx exists with form-based language switch
+- [ ] LanguageToggle renders inside SiteNav
+
+### i18n
+- [ ] src/lib/i18n.ts exists with 'nav.home' and 'nav.demo' keys
+- [ ] i18n.ts has both 'en' and 'zh' language dictionaries
+- [ ] src/app/api/lang-switch/route.ts exists for language switching
+- [ ] Language switch form posts to /api/lang-switch
+
+### Agent Categories
+- [ ] src/lib/agent-categories.ts exists with CATEGORIES array
+- [ ] CATEGORIES array includes all 5 tracks plus 'all'
+- [ ] AGENT_CATEGORY_MAP covers all 9 real agent packages
+- [ ] getAgentCategory() provides fallback
+
+### Admin Console
+- [ ] /admin route renders overview page with stats cards
+- [ ] Stats cards show: Agents, Real Packages, Submissions, Purchases, API Runs
+- [ ] Section navigation blocks link to admin sub-pages
+- [ ] Admin Mock Only banner visible at top
+- [ ] No create/edit/delete buttons
+
+### Nav Active States
+- [ ] site-nav.tsx imports usePathname from next/navigation
+- [ ] isActive() function checks pathname dynamically
+- [ ] Each nav link has proper active/inactive styling
+- [ ] No hardcoded "Demo active" or similar patterns
+- [ ] matchPrefix logic for /agents, /developers, /admin routes
+
+### Smoke Script
+- [ ] scripts/smoke-product-ux.ts exists with all 11 checks
+- [ ] smoke:product-ux script entry in package.json
+- [ ] pnpm smoke:product-ux runs without error
+
+### Security & Hygiene
+- [ ] .env.example contains DO_NOT_COMMIT placeholders
+- [ ] No real API keys in .env.example
+- [ ] No .env file in project root
+- [ ] .gitignore covers storage/ directories with .gitkeep
+- [ ] .gitkeep files exist for all storage subdirectories
+
+### Documentation
+- [ ] README.md updated to V0.7B with Product UX description
+- [ ] README.md route table includes /admin entry
+- [ ] README.md mentions language toggle/i18n
+- [ ] docs/ROADMAP.md has V0.7B row with [x] items
+- [ ] docs/DEMO_WALKTHROUGH.md includes /admin route
 - [ ] docs/COMMERCIALIZATION_ANALYSIS.md has five tracks note
 - [ ] docs/SEED_USER_TRIAL_PLAYBOOK_V0_7.md updated with new user groups

@@ -1,6 +1,6 @@
 # AgentHR — Hire AI Agents for Real Work
 
-V0.7A Market Matrix & Multi-Track Real Agents — 面向真实工作流的 AI 数字员工市场。5 条产品线，8 个真实 Agent 包，覆盖开发、文档、内容、销售、行业垂直。
+V0.7B Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console — 面向真实工作流的 AI 数字员工市场。支持中英文切换、导航活跃状态、Agent 分类筛选、管理控制台。
 
 ## 本地启动
 
@@ -41,6 +41,7 @@ pnpm start
 | `/developers/docs` | API 文档 | 集成指南和 SDK 示例 |
 | `/developers/api-keys` | API Key 管理 | 创建和管理 API Key |
 | `/developers/usage` | 用量统计 | API 调用统计和账单 |
+| `/admin` | Admin Console | Admin 总览页面，5 项统计数据、功能导航区块 |
 | `/admin/agents` | Admin | 只读 mock 数据展示 |
 | `/real-agents` | Real Agent Packages | 8 个真实 Agent 包，按 5 条产品线组织 |
 
@@ -60,7 +61,15 @@ Each track follows the same quality standard: validated package format, document
 
 ## MVP 边界
 
-### ✅ 当前版本 (V0.7A — Market Matrix & Multi-Track Real Agents)
+### ✅ 当前版本 (V0.7B — Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console)
+- i18n language switch (中英文切换) via /api/lang-switch
+- Navigation active states using usePathname(), no hardcoded active items
+- Agent categories (CATEGORIES array for 5 tracks)
+- Admin console overview page with stats and navigation blocks
+- LanguageToggle component in site nav
+- smoke:product-ux smoke script added
+
+### ✅ 上一个版本 (V0.7A — Market Matrix & Multi-Track Real Agents)
 - 5 product tracks covering 8 real agent packages
 - AI Workflow/Developer — claude-code-workorder-reviewer
 - Document/Contract/Business — contract-risk-summarizer, meeting-notes-action-agent, quote-comparison-agent
@@ -118,6 +127,7 @@ Agent ──┬── Role (岗位: 10 种)
 
 ## 后续计划
 
+- **V0.7B** — Product UX: i18n Language Switch、Navigation Active States、Agent Categories、Admin Console ✅
 - **V0.7A** — Market Matrix & Multi-Track Real Agents、5 条产品线、8 个 Agent 包 ✅
 - **V0.7** — Seed User Trial & Demo Polish、域名准备、Agent 包优化 ✅
 - **V0.6** — Demo Cloud Deployment Prep、真实 Agent 包、Demo 文档 ✅

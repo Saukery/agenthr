@@ -91,6 +91,13 @@ curl -X POST http://localhost:3100/api/agents/contract-analyzer/call \
 curl http://localhost:3100/api/runs/mock-run-001
 ```
 
+## 9.5. /admin (Admin Console Overview)
+
+- Admin overview page with 5 stats cards (Agents, Real Packages, Submissions, Purchases, API Runs).
+- Section navigation blocks for Agent Management, Payment & Orders, Delivery, Developer Platform, System.
+- Mock-only banner with amber warning at top.
+- All links navigate to admin sub-pages.
+
 ## 10. /admin/submissions
 
 - Review queue with pending submissions.

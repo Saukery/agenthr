@@ -21,6 +21,22 @@
 - [x] Agent detail API status badges
 - [x] Integration documentation (RUNTIME_API_V0_4.md, MCP_CONNECTOR_PLAN.md)
 
+## V0.7B — Product UX: i18n Language Switch, Navigation Active States, Agent Categories, Admin Console
+- [x] i18n language switch (中英文切换) via /api/lang-switch route
+- [x] LanguageToggle component in site nav
+- [x] site-nav.tsx uses usePathname() for dynamic active state
+- [x] No hardcoded "Demo active" pattern in nav
+- [x] i18n.ts with nav.home and nav.demo keys
+- [x] agent-categories.ts with CATEGORIES array for 5 tracks
+- [x] AGENT_CATEGORY_MAP for all 9 real agent packages
+- [x] Admin console overview page (/admin) with stats and nav blocks
+- [x] README updated with V0.7B version info, /admin route, i18n mention
+- [x] QA_CHECKLIST.md updated with V0.7B checks
+- [x] DEMO_WALKTHROUGH.md updated with /admin route
+- [x] smoke:product-ux smoke script added
+- [x] .env.example has DO_NOT_COMMIT placeholder
+- [x] No .env in git, no storage artifacts tracked
+
 ## V0.7A — Market Matrix & Multi-Track Real Agents
 - [x] AGENT_SELECTION_MATRIX.md — market matrix documentation
 - [x] MULTI_VERTICAL_AGENT_ROADMAP.md — multi-vertical roadmap documentation

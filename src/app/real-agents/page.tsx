@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { CATEGORIES } from '@/lib/agent-categories';
 
 export const metadata: Metadata = {
   title: 'Real Agent Packages — AgentHR',
@@ -168,8 +169,27 @@ const TRACK_COLORS: Record<TrackId, { border: string; text: string; bg: string }
   vertical:  { border: 'border-emerald-500/30',text: 'text-emerald-300',bg: 'bg-emerald-950/30' },
 };
 
+// ─── Category-to-track mapping ─────────────────────────────────────────────
+const CATEGORY_TO_TRACK: Record<string, TrackId> = {
+  'ai-workflow-dev': 'developer',
+  'docs-business': 'document',
+  'content-ecommerce': 'content',
+  'sales-support': 'sales',
+  'industry-vertical': 'vertical',
+};
+
 // ─── Component ────────────────────────────────────────────────────────────
-export default function RealAgentsPage() {
+export default async function RealAgentsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category } = await searchParams;
+  const currentCategory = category || 'all';
+  const visibleTracks = currentCategory === 'all'
+    ? TRACKS
+    : TRACKS.filter((t) => t.id === CATEGORY_TO_TRACK[currentCategory]);
+
   return (
     <div className="space-y-20 reveal-section">
 
@@ -183,8 +203,27 @@ export default function RealAgentsPage() {
         </p>
       </div>
 
+      {/* ── Category filter pills ──────────────────────────────────── */}
+      <div className="flex flex-wrap items-center gap-2">
+        {CATEGORIES.map((cat) => {
+          const href = cat.key === 'all' ? '/real-agents' : `/real-agents?category=${cat.key}`;
+          const isActive = currentCategory === cat.key;
+          return (
+            <Link key={cat.key} href={href}
+              className={`px-3.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
+                isActive
+                  ? 'text-white bg-indigo-600/60 border border-indigo-500/30'
+                  : 'text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
+              }`}
+            >
+              {cat.enLabel}
+            </Link>
+          );
+        })}
+      </div>
+
       {/* ── Tracks ────────────────────────────────────────────────── */}
-      {TRACKS.map((track) => {
+      {visibleTracks.map((track) => {
         const agents = AGENTS.filter((a) => a.track === track.id);
         const color = TRACK_COLORS[track.id];
         return (

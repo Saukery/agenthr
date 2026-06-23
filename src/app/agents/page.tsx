@@ -1,8 +1,10 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { CATEGORIES, AGENT_CATEGORY_MAP } from '@/lib/agent-categories';
 
 interface Props {
   searchParams: Promise<{
+    category?: string;
     role?: string;
     industry?: string;
     tool?: string;
@@ -29,9 +31,17 @@ export default async function AgentsPage({ searchParams }: Props) {
     orderBy: { createdAt: 'desc' },
   });
 
+  const currentCategory = params.category || 'all';
+
+  // Filter agents by category using AGENT_CATEGORY_MAP
+  const filteredAgents = currentCategory !== 'all'
+    ? agents.filter((a) => AGENT_CATEGORY_MAP[a.slug] === currentCategory)
+    : agents;
+
   // Build remove-filter links
   const buildHref = (removeKey: string) => {
     const sp = new URLSearchParams();
+    if (params.category && removeKey !== 'category') sp.set('category', params.category);
     if (params.role && removeKey !== 'role') sp.set('role', params.role);
     if (params.industry && removeKey !== 'industry') sp.set('industry', params.industry);
     if (params.tool && removeKey !== 'tool') sp.set('tool', params.tool);
@@ -40,7 +50,20 @@ export default async function AgentsPage({ searchParams }: Props) {
     return `/agents${qs ? `?${qs}` : ''}`;
   };
 
+  // Build category filter links preserving other active filters
+  const buildCategoryHref = (catKey: string) => {
+    const sp = new URLSearchParams();
+    if (catKey !== 'all') sp.set('category', catKey);
+    if (params.role) sp.set('role', params.role);
+    if (params.industry) sp.set('industry', params.industry);
+    if (params.tool) sp.set('tool', params.tool);
+    if (params.riskLevel) sp.set('riskLevel', params.riskLevel);
+    const qs = sp.toString();
+    return `/agents${qs ? `?${qs}` : ''}`;
+  };
+
   const activeFilters: { label: string; key: string }[] = [];
+  if (params.category) activeFilters.push({ label: params.category, key: 'category' });
   if (params.role) activeFilters.push({ label: params.role, key: 'role' });
   if (params.industry) activeFilters.push({ label: params.industry, key: 'industry' });
   if (params.tool) activeFilters.push({ label: params.tool, key: 'tool' });
@@ -51,6 +74,26 @@ export default async function AgentsPage({ searchParams }: Props) {
       <div>
         <h1 className="section-title">Agent 目录</h1>
         <p className="section-subtitle">浏览并筛选 AI 数字员工模板</p>
+      </div>
+
+      {/* Category filter pills */}
+      <div className="flex flex-wrap items-center gap-2">
+        {CATEGORIES.map((cat) => {
+          const isActive = currentCategory === cat.key;
+          return (
+            <Link
+              key={cat.key}
+              href={buildCategoryHref(cat.key)}
+              className={`px-3.5 py-1.5 rounded-full text-sm transition-colors duration-200 ${
+                isActive
+                  ? 'text-white bg-indigo-600/60 border border-indigo-500/30'
+                  : 'text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
+              }`}
+            >
+              {cat.enLabel}
+            </Link>
+          );
+        })}
       </div>
 
       {activeFilters.length > 0 && (
@@ -69,7 +112,7 @@ export default async function AgentsPage({ searchParams }: Props) {
         </div>
       )}
 
-      {agents.length === 0 ? (
+      {filteredAgents.length === 0 ? (
         <div className="card p-12 text-center">
           <p className="text-slate-300">没有找到匹配的 Agent。</p>
           {activeFilters.length > 0 && (
@@ -80,7 +123,7 @@ export default async function AgentsPage({ searchParams }: Props) {
         </div>
       ) : (
         <>
-          <p className="text-sm text-slate-300">共 {agents.length} 个 Agent</p>
+          <p className="text-sm text-slate-300">共 {filteredAgents.length} 个 Agent</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 card-stagger">
             {agents.map((agent) => {
               const isComingSoon = !agent.riskLevel.availableForMVP;
