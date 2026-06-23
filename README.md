@@ -91,6 +91,7 @@ Agent ──┬── Role (岗位: 10 种)
 
 ## 后续计划
 
+- **V0.6** — Demo Cloud Deployment Prep、真实 Agent 包、Demo 文档 ✅
 - **V0.4** — Developer Platform、Runtime API mock、AgentHR Skill、MCP Connector ✅
 - **V0.2** — 用户系统、Agent CRUD、搜索、PostgreSQL 迁移
 - **V0.3** — 评分评论、支付、API、国际化
@@ -107,6 +108,26 @@ pnpm typecheck # TypeScript only
 pnpm build     # Build only
 ```
 
+## Docker 演示
+
+```bash
+# 1. 构建 Docker 镜像
+docker build -t agenthr-demo:latest .
+
+# 2. 启动容器（使用 docker compose）
+docker compose up -d
+
+# 3. 访问 http://localhost:3100
+
+# 4. 查看日志
+docker compose logs -f
+
+# 5. 停止
+docker compose down
+```
+
+> 演示模式使用 SQLite，数据库文件通过 volume 持久化。不包含真实支付或 LLM 调用。
+
 ## 文档
 
 - [产品设计](docs/PRODUCT_DESIGN.md)
@@ -117,6 +138,7 @@ pnpm build     # Build only
 - [本地开发指南](docs/LOCAL_DEVELOPMENT.md)
 - [QA 检查清单](docs/QA_CHECKLIST.md)
 - [合规边界](docs/COMPLIANCE_BOUNDARY.md)
+- [V0.6 部署文档集](docs/DEMO_CLOUD_DEPLOYMENT_PLAN.md) — Demo 数据冻结 / 部署计划 / 安全清单 / 演示流程
 
 ## 常见问题
 

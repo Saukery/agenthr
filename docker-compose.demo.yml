@@ -1,0 +1,29 @@
+# AgentHR Demo Docker Compose — V0.6
+# For local demo only. No production services.
+
+version: "3.8"
+
+services:
+  agenthr:
+    build: .
+    container_name: agenthr-demo
+    ports:
+      - "3100:3100"
+    environment:
+      - NODE_ENV=production
+      - PORT=3100
+      - AGENTHR_ENV=demo
+      - AGENTHR_BASE_URL=http://127.0.0.1:3100
+      - DATABASE_URL=file:./dev.db
+      - RUNTIME_MODE=mock
+      - PAYMENT_MODE=mock
+      - AUTH_MODE=mock
+      - ALIPAY_MODE=sandbox
+      - STORAGE_ROOT=./storage
+    volumes:
+      - ./storage:/app/storage
+      - agenthr-demo-data:/app/prisma
+    restart: unless-stopped
+
+volumes:
+  agenthr-demo-data:

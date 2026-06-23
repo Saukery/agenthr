@@ -160,6 +160,56 @@
 - [ ] Labor Law Checker (R4): call returns 403
 - [ ] Investment Researcher (R4): call returns 403
 
+## V0.6 — Demo Cloud Deployment Prep
+
+### Docker
+- [ ] `docker build -t agenthr-demo:latest` completes without error
+- [ ] `docker compose up -d` starts container on port 3100
+- [ ] Application accessible at http://localhost:3100
+- [ ] Docker image does NOT include prisma/dev.db
+- [ ] Docker image does NOT include .env
+
+### Health / Readiness
+- [ ] `GET /api/health` returns status, uptime, version
+- [ ] Health endpoint does NOT leak secrets, paths, or credentials
+- [ ] Application responds within 5s after container start
+
+### Smoke: Cloud (Verified Locally)
+- [ ] Homepage renders with correct stats
+- [ ] Real agent packages section visible
+- [ ] Checkout flow completes (mock, no real payment)
+- [ ] Dashboard shows purchase/download history
+- [ ] Admin submissions queue renders
+- [ ] Admin payments mock panel renders
+- [ ] R3/R4 API calls return 403
+- [ ] All runtime API endpoints respond correctly
+
+### Deployment Docs
+- [ ] `docs/DEMO_DATA_FREEZE_V0_6.md` — scope, reset, storage hygiene documented
+- [ ] `docs/SQLITE_TO_POSTGRES_PLAN.md` — migration plan documented
+- [ ] `docs/DEMO_CLOUD_DEPLOYMENT_PLAN.md` — deployment steps documented
+- [ ] `docs/DEPLOYMENT_SECURITY_CHECKLIST.md` — security checklist documented
+- [ ] `docs/DEMO_WALKTHROUGH.md` — demo path documented
+
+### Security Checklist
+- [ ] .env NOT in git
+- [ ] .env.example uses placeholders only
+- [ ] No real keys, tokens, or credentials committed
+- [ ] Storage uploads NOT committed
+- [ ] No real customer PII in demo data
+- [ ] No real payment processing in demo
+- [ ] No real LLM calls in demo
+- [ ] R3/R4 blocked — calls return 403
+- [ ] Health endpoint leaks no secrets
+- [ ] Docker image excludes dev.db and .env
+- [ ] Pre-launch secret scan completed
+- [ ] Dockerfile uses non-root user consideration
+
+### Demo Walkthrough
+- [ ] Homepage → /real-agents → agent detail → checkout → dashboard → admin flow works
+- [ ] All 13 walkthrough steps produce expected results
+- [ ] Real agent package validator smoke test passes
+
 ## Build Verification
 
 - [ ] `pnpm lint` — 0 errors, 0 warnings

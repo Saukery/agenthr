@@ -21,6 +21,16 @@
 - [x] Agent detail API status badges
 - [x] Integration documentation (RUNTIME_API_V0_4.md, MCP_CONNECTOR_PLAN.md)
 
+## V0.6 — Demo Cloud Deployment Prep
+- [x] Demo data freeze (58 mock agents + 3 real agent packages)
+- [x] Real Agent Packages (Senior Code Reviewer / Contract Analyst / Marketing Strategist)
+- [x] Demo walkthrough documentation
+- [x] SQLite to Postgres migration plan
+- [x] Cloud deployment plan (not executed, planned)
+- [x] Deployment security checklist
+- [x] Docker build + compose configuration
+- [x] Deployment documentation set
+
 ## V0.2 — Basic Platform
 - [ ] 用户注册 / 登录（NextAuth.js）
 - [ ] Agent 创建和编辑（Admin）

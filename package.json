@@ -19,6 +19,7 @@
     "smoke:payment": "tsx scripts/smoke-payment-sandbox.ts",
     "smoke:upload-download": "tsx scripts/smoke-upload-download.ts",
     "smoke:real-agents": "tsx scripts/smoke-real-agent-packages.ts",
+    "smoke:cloud": "tsx scripts/smoke-cloud-readiness.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
