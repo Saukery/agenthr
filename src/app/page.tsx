@@ -42,14 +42,15 @@ export default function HomePage() {
 
           {/* Right: command center panel */}
           <div className="command-panel">
-            {/* Search bar */}
-            <div className="flex items-center gap-2 pb-4 border-b border-white/[0.06]">
+            {/* Functional search bar */}
+            <form className="flex items-center gap-2 pb-4 border-b border-white/[0.06]" action="/agents" method="GET">
               <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
-              <span className="text-sm text-slate-300">合同风险</span>
-              <span className="ml-auto text-xs text-slate-600">Enter &#x21A9;</span>
-            </div>
+              <input type="text" name="q" placeholder="搜索合同、报价、小红书..."
+                className="flex-1 bg-transparent text-sm text-white placeholder-slate-400 outline-none border-none" />
+              <button type="submit" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Enter ↵</button>
+            </form>
             {/* Result */}
             <div className="mt-4">
               <div className="text-xs text-slate-500 mb-2">推荐智能体</div>

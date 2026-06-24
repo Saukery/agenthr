@@ -227,7 +227,7 @@ export default async function AgentsPage({ searchParams }: Props) {
 
       {searchTotal === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-slate-300">{q ? '没有搜索到匹配的 Agent。' : '没有找到匹配的 Agent。'}</p>
+          <p className="text-slate-300">{q ? '暂时没有找到匹配的智能体，可以提交你的需求。' : '暂时没有找到匹配的智能体，可以提交你的需求。'}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
             {q && (
               <Link href="/agents" className="text-brand-400 hover:text-brand-300 text-sm underline">

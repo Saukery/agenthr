@@ -32,7 +32,13 @@ test('help page exists', () => exists('src/app/help/page.tsx'));
 // Search
 test('agent-search lib exists', () => exists('src/lib/agent-search.ts'));
 test('agent-search-box component exists', () => exists('src/components/agent/agent-search-box.tsx'));
+test('agent-search-box has router.push or form action', () => contains('src/components/agent/agent-search-box.tsx','router.push') || contains('src/components/agent/agent-search-box.tsx','/agents?q='));
+test('agent-search-box has encodeURIComponent', () => contains('src/components/agent/agent-search-box.tsx','encodeURIComponent'));
 test('agents page supports q search', () => contains('src/app/agents/page.tsx','searchAgents'));
+test('agents page reads q from searchParams', () => contains('src/app/agents/page.tsx','params.q') || contains('src/app/agents/page.tsx','const q'));
+test('homepage has functional search (AgentSearchBox OR form action)', () => contains('src/app/page.tsx','AgentSearchBox') || (contains('src/app/page.tsx','action="/agents"') && contains('src/app/page.tsx','name="q"')));
+test('homepage command-panel search is functional (form with action)', () => contains('src/app/page.tsx','action="/agents"') && contains('src/app/page.tsx','name="q"'));
+test('agents no-results shows correct message', () => contains('src/app/agents/page.tsx','暂时没有找到匹配的智能体'));
 
 // Constellation
 test('constellation component exists', () => exists('src/components/marketing/agent-constellation.tsx'));
