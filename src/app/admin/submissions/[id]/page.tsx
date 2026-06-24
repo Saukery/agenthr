@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { approveSubmission, rejectSubmission } from './actions';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -67,6 +68,9 @@ export default async function SubmissionDetailPage({ params }: Props) {
 
   const isBlocked =
     submission.riskLevel === 'R3' || submission.riskLevel === 'R4';
+
+  const isApproved = submission.status === 'APPROVED';
+  const isRejected = submission.status === 'REJECTED';
 
   let manifest: Record<string, unknown> = {};
   try {
@@ -159,6 +163,64 @@ export default async function SubmissionDetailPage({ params }: Props) {
           <strong>内部管理后台 — 审核操作为演示模式</strong>
         </span>
       </div>
+
+      {/* Approved Banner */}
+      {isApproved && (
+        <div className="rounded-lg border border-emerald-800/50 bg-emerald-950/30 px-4 py-4 text-sm text-emerald-300">
+          <div className="flex items-start gap-3">
+            <svg
+              className="w-5 h-5 flex-shrink-0 mt-0.5 text-emerald-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <div>
+              <strong className="text-emerald-200">已上架</strong>
+              <span className="ml-1">
+                — 可在
+              </span>
+              <Link href="/agents" className="text-emerald-300 underline hover:text-emerald-200 ml-1">
+                智能体市场
+              </Link>
+              <span>中查看</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Rejected Banner */}
+      {isRejected && (
+        <div className="rounded-lg border border-red-800/50 bg-red-950/30 px-4 py-4 text-sm text-red-300">
+          <div className="flex items-start gap-3">
+            <svg
+              className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+            <div>
+              <strong className="text-red-200">已驳回</strong>
+              {submission.reviewNotes && (
+                <p className="text-red-300/80 mt-1 text-xs">{submission.reviewNotes}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* R3/R4 Blocked Banner */}
       {isBlocked && (
@@ -371,58 +433,77 @@ export default async function SubmissionDetailPage({ params }: Props) {
         </div>
       </div>
 
-      {/* Mock Action Buttons */}
+      {/* Real Action Buttons */}
       <div className="card-outer">
         <div className="card-inner">
           <h2 className="text-sm font-semibold text-slate-200 tracking-wide mb-4">
             Actions
           </h2>
           <div className="flex flex-wrap items-center gap-3">
-            {/* Approve */}
-            <div className="group relative">
-              <button
-                disabled
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600/30 text-emerald-400 border border-emerald-600/30 px-5 py-2.5 text-sm font-medium cursor-not-allowed"
-              >
-                Approve
-              </button>
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
-                Mock — would update status to APPROVED
-              </div>
-            </div>
+            {/* Approve Form */}
+            {!isApproved && !isRejected && !isBlocked && (
+              <form action={approveSubmission}>
+                <input type="hidden" name="id" value={submission.id} />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600/30 text-emerald-400 border border-emerald-600/30 px-5 py-2.5 text-sm font-medium hover:bg-emerald-600/50 hover:text-emerald-300 transition-colors"
+                >
+                  Approve
+                </button>
+              </form>
+            )}
 
-            {/* Reject */}
-            <div className="group relative">
-              <button
-                disabled
-                className="inline-flex items-center gap-2 rounded-xl bg-red-600/30 text-red-400 border border-red-600/30 px-5 py-2.5 text-sm font-medium cursor-not-allowed"
-              >
-                Reject
-              </button>
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
-                Mock — would add rejection reason
-              </div>
-            </div>
+            {/* Reject Form */}
+            {!isApproved && !isRejected && !isBlocked && (
+              <form action={rejectSubmission}>
+                <input type="hidden" name="id" value={submission.id} />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-xl bg-red-600/30 text-red-400 border border-red-600/30 px-5 py-2.5 text-sm font-medium hover:bg-red-600/50 hover:text-red-300 transition-colors"
+                >
+                  Reject
+                </button>
+              </form>
+            )}
 
-            {/* Request Changes */}
-            <div className="group relative">
-              <button
-                disabled
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-600/30 text-amber-400 border border-amber-600/30 px-5 py-2.5 text-sm font-medium cursor-not-allowed"
-              >
-                Request Changes
-              </button>
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
-                Mock — would send back to creator
+            {/* Already decided — disabled state */}
+            {(isApproved || isRejected) && (
+              <div className="group relative">
+                <button
+                  disabled
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-600/30 text-slate-500 border border-slate-600/30 px-5 py-2.5 text-sm font-medium cursor-not-allowed"
+                >
+                  {isApproved ? '已批准 / Approved' : '已驳回 / Rejected'}
+                </button>
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                  {isApproved
+                    ? '已上架，可在智能体市场中查看'
+                    : '已驳回，操作不可逆'}
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Blocked state */}
+            {isBlocked && !isApproved && !isRejected && (
+              <div className="group relative">
+                <button
+                  disabled
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-600/30 text-slate-500 border border-slate-600/30 px-5 py-2.5 text-sm font-medium cursor-not-allowed"
+                >
+                  Blocked — R3/R4 not publishable
+                </button>
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                  R3/R4 submissions cannot be published in V0.2
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* Footer */}
       <p className="text-xs text-slate-400 text-center pt-2">
-        Admin page for local testing only &middot; Review actions are mock
+        Admin page for local testing only &middot; Review actions write to local SQLite
       </p>
     </div>
   );
