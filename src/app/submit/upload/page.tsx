@@ -1,10 +1,18 @@
 import Link from 'next/link';
 import { SAMPLE_PACKAGES } from '@/lib/submission-samples';
 import { prisma } from '@/lib/prisma';
+import { submitForReview } from './actions';
 
 export default async function UploadPage() {
   const recentUploads = await prisma.uploadedPackage.findMany({
     orderBy: { createdAt: 'desc' }, take: 10,
+  });
+
+  // Fetch recent submissions for display
+  const recentSubmissions = await prisma.agentSubmission.findMany({
+    orderBy: { createdAt: 'desc' },
+    take: 10,
+    include: { creator: true },
   });
 
   return (
@@ -43,12 +51,23 @@ export default async function UploadPage() {
                 <div className="flex items-center gap-2">
                   <span className="badge-surface">{pkg.role}</span>
                 </div>
-                <form action={`/api/v1/packages/upload`} method="POST" className="inline">
-                  <input type="hidden" name="sampleSlug" value={pkg.slug} />
-                  <button type="submit" className="btn-primary text-xs">
-                    开始模拟上传
-                  </button>
-                </form>
+                <div className="flex flex-wrap items-center gap-2">
+                  <form action={`/api/v1/packages/upload`} method="POST" className="inline">
+                    <input type="hidden" name="sampleSlug" value={pkg.slug} />
+                    <button type="submit" className="btn-primary text-xs">
+                      开始模拟上传
+                    </button>
+                  </form>
+                  <form action={submitForReview}>
+                    <input type="hidden" name="slug" value={pkg.slug} />
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600/30 text-indigo-400 border border-indigo-600/30 px-4 py-2 text-xs font-medium hover:bg-indigo-600/50 hover:text-indigo-300 transition-colors"
+                    >
+                      提交审核
+                    </button>
+                  </form>
+                </div>
               </div>
             </div>
           ))}
@@ -68,6 +87,42 @@ export default async function UploadPage() {
                   </div>
                   <span className={`badge ${u.status === 'VALIDATED' ? 'bg-emerald-950/50 text-emerald-400' : 'bg-red-950/50 text-red-400'}`}>
                     {u.status === 'VALIDATED' ? '已校验' : u.status}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {recentSubmissions.length > 0 && (
+        <div>
+          <span className="section-eyebrow">最近提交</span>
+          <div className="space-y-2 mt-4">
+            {recentSubmissions.map((s) => (
+              <div key={s.id} className="card-outer">
+                <div className="card-inner flex items-center justify-between py-3">
+                  <div>
+                    <Link
+                      href={`/admin/submissions/${s.id}`}
+                      className="text-sm text-white hover:text-brand-300 transition-colors"
+                    >
+                      {s.title}
+                    </Link>
+                    <span className="text-xs text-slate-400 ml-3">
+                      by {s.creator.name}
+                    </span>
+                  </div>
+                  <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-white/[0.06] ${
+                    s.status === 'APPROVED'
+                      ? 'bg-emerald-950/50 text-emerald-400'
+                      : s.status === 'REJECTED'
+                        ? 'bg-red-950/50 text-red-400'
+                        : s.status === 'NEEDS_REVIEW'
+                          ? 'bg-indigo-950/50 text-indigo-400'
+                          : 'bg-gray-950/50 text-gray-400'
+                  }`}>
+                    {s.status}
                   </span>
                 </div>
               </div>

@@ -40,6 +40,14 @@ const RISK_BG: Record<string, string> = {
   'R4': '#991b1b',
 };
 
+const RISK_COLORS: Record<string, string> = {
+  R0: '#22c55e',
+  R1: '#3b82f6',
+  R2: '#f59e0b',
+  R3: '#ef4444',
+  R4: '#7c3aed',
+};
+
 export default async function AgentsPage({ searchParams }: Props) {
   const params = await searchParams;
   const currentStatus = params.status || 'all';
@@ -61,6 +69,13 @@ export default async function AgentsPage({ searchParams }: Props) {
       tools: { include: { tool: true } },
     },
     orderBy: { createdAt: 'desc' },
+  });
+
+  // ── Fetch approved user submissions ──
+  const approvedSubmissions = await prisma.agentSubmission.findMany({
+    where: { status: 'APPROVED' },
+    include: { creator: true },
+    orderBy: { updatedAt: 'desc' },
   });
 
   // ── Category filter: DB agents via AGENT_CATEGORY_MAP, catalog via .category ──
@@ -94,9 +109,7 @@ export default async function AgentsPage({ searchParams }: Props) {
   const searchResults = q ? searchAgents(q) : null;
   const searchResultSlugs = searchResults ? new Set(searchResults.map((a) => a.slug)) : null;
   if (searchResultSlugs) {
-    // When q is present, narrow catalog to search results
     shownCatalog = shownCatalog.filter((a) => searchResultSlugs.has(a.slug));
-    // Also filter DB agents by name match
     const qLower = q.toLowerCase();
     shownDb = shownDb.filter((a) => a.name.toLowerCase().includes(qLower));
   }
@@ -225,7 +238,7 @@ export default async function AgentsPage({ searchParams }: Props) {
         </div>
       )}
 
-      {searchTotal === 0 ? (
+      {searchTotal === 0 && approvedSubmissions.length === 0 ? (
         <div className="card p-12 text-center">
           <p className="text-slate-300">{q ? '暂时没有找到匹配的智能体，可以提交你的需求。' : '暂时没有找到匹配的智能体，可以提交你的需求。'}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
@@ -302,7 +315,6 @@ export default async function AgentsPage({ searchParams }: Props) {
                       <span key={t} className="text-xs text-slate-500">{t}</span>
                     ))}
                   </div>
-                  {/* Score + Delivery */}
                   {(() => { const r = getAgentRating(agent.slug); return r ? (
                     <div className="flex items-center gap-3 mt-3 pt-3 border-t border-white/[0.04]">
                       <span className="text-xs text-indigo-400 font-semibold">平台评分 {r.platformScore.overall}/100</span>
@@ -334,6 +346,73 @@ export default async function AgentsPage({ searchParams }: Props) {
         </>
       )}
 
+      {/* Approved User Submissions */}
+      {approvedSubmissions.length > 0 && (
+        <section className="mt-12">
+          <div className="mb-6">
+            <span className="section-eyebrow">User-Submitted</span>
+            <h2 className="text-xl font-bold text-white tracking-[-0.02em] mt-2">
+              用户上传的 Agent
+            </h2>
+            <p className="text-sm text-slate-300 mt-1">
+              来自社区提交并通过审核的智能体，可直接在市场中查看和调用。
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {approvedSubmissions.map((sub) => {
+              let manifestTitle = sub.title;
+              try {
+                const m = JSON.parse(sub.manifestJson);
+                if (m.name) manifestTitle = m.name;
+              } catch {
+                // fallback to submission title
+              }
+
+              const riskColor = RISK_COLORS[sub.riskLevel] || '#64748b';
+
+              return (
+                <Link
+                  key={sub.id}
+                  href={`/admin/submissions/${sub.id}`}
+                  className="card-hover relative p-5 block"
+                >
+                  <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-950/50 text-emerald-300 border border-emerald-700">
+                      用户上传
+                    </span>
+                  </div>
+
+                  <h2 className="font-semibold text-white pr-20">{manifestTitle}</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    by {sub.creator.name}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    <span
+                      className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium"
+                      style={{ backgroundColor: `${riskColor}18`, color: riskColor }}
+                    >
+                      {sub.riskLevel}
+                    </span>
+                    <span className="badge-surface">
+                      已上架
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-slate-500 mt-3">
+                    上架时间: {new Date(sub.updatedAt).toLocaleDateString('zh-CN', {
+                      year: 'numeric',
+                      month: '2-digit',
+                      day: '2-digit',
+                    })}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* Agent Suites */}
       <section className="mt-16">
         <div className="mb-6">
@@ -342,7 +421,6 @@ export default async function AgentsPage({ searchParams }: Props) {
           <p className="text-sm text-slate-300 mt-1">按业务场景打包的智能体组合，协同工作效果更佳。</p>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
-          {/* Suite 1: AI 开发治理 */}
           <div className="premium-card p-5 border-l-4 track-accent-ai">
             <div className="flex items-center gap-2 mb-3">
               <svg className="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -368,7 +446,6 @@ export default async function AgentsPage({ searchParams }: Props) {
             </a>
           </div>
 
-          {/* Suite 2: 商务文档 */}
           <div className="premium-card p-5 border-l-4 track-accent-docs">
             <div className="flex items-center gap-2 mb-3">
               <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -398,7 +475,6 @@ export default async function AgentsPage({ searchParams }: Props) {
             </a>
           </div>
 
-          {/* Suite 3: 销售与内容增长 */}
           <div className="premium-card p-5 border-l-4 track-accent-sales">
             <div className="flex items-center gap-2 mb-3">
               <svg className="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
