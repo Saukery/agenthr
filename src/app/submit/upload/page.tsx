@@ -32,7 +32,17 @@ export default async function UploadPage() {
 
       <div>
         <span className="section-eyebrow">模拟上传</span>
-        <p className="text-sm text-slate-300 mb-4">选择白名单示例 Package。系统将其复制到本地存储，运行静态校验器，并记录上传。</p>
+        <p className="text-sm text-slate-300 mb-4">选择一个白名单示例 Package，点击&ldquo;提交审核&rdquo;完成上传流程。系统将运行本地静态校验器并写入提交记录。</p>
+        <div className="grid grid-cols-2 gap-3 mb-4">
+          <div className="premium-card p-3">
+            <span className="text-xs text-indigo-400 font-bold">第 1 步</span>
+            <p className="text-xs text-slate-400 mt-1">选择下方任意一个示例 Package</p>
+          </div>
+          <div className="premium-card p-3">
+            <span className="text-xs text-indigo-400 font-bold">第 2 步</span>
+            <p className="text-xs text-slate-400 mt-1">点击&ldquo;提交审核&rdquo;，成功后跳转至审核队列</p>
+          </div>
+        </div>
 
         <div className="grid gap-4 md:grid-cols-2">
           {SAMPLE_PACKAGES.map((pkg) => (
@@ -51,19 +61,16 @@ export default async function UploadPage() {
                 <div className="flex items-center gap-2">
                   <span className="badge-surface">{pkg.role}</span>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                    点击下方&ldquo;提交审核&rdquo;将运行本地静态校验器（不执行脚本、不需 API Key），校验通过后写入模拟提交记录。
-                  </p>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="pt-3 border-t border-white/[0.06] space-y-2">
+                  <p className="text-xs text-slate-400">点击下方按钮，系统将运行本地静态校验器（不执行脚本、不需 API Key），校验通过后自动写入模拟提交记录。</p>
                   <form action={submitForReview}>
                     <input type="hidden" name="slug" value={pkg.slug} />
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600/30 text-indigo-400 border border-indigo-600/30 px-4 py-2 text-xs font-medium hover:bg-indigo-600/50 hover:text-indigo-300 transition-colors"
-                    >
+                    <button type="submit" className="btn-primary text-sm w-full justify-center">
                       提交审核
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
                     </button>
                   </form>
+                  <p className="text-xs text-slate-500">提交后将跳转至成功页，可在 Admin 审核队列中查看。</p>
                 </div>
               </div>
             </div>
