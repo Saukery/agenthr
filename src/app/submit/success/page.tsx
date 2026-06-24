@@ -1,20 +1,13 @@
 import Link from 'next/link';
 
-const mockSubmission = {
-  name: '@agenthr/contract-risk-summarizer',
-  version: '0.2.1',
-  role: '合同风险',
-  industry: '法律',
-  riskLevel: 'R2',
-  submittedAt: '2026-06-24 14:30 UTC+8',
-  estimatedReview: '1-3 个工作日',
-};
+interface Props { searchParams: Promise<{ submissionId?: string }>; }
 
-export default function SubmitSuccessPage() {
+export default async function SubmitSuccessPage({ searchParams }: Props) {
+  const { submissionId } = await searchParams;
+
   return (
     <div className="max-w-2xl mx-auto space-y-8">
 
-      {/* Header */}
       <section className="reveal-section text-center">
         <div className="w-16 h-16 rounded-2xl bg-emerald-500/[0.10] border border-emerald-500/[0.14] flex items-center justify-center mx-auto mb-4">
           <svg className="w-8 h-8 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -22,67 +15,52 @@ export default function SubmitSuccessPage() {
           </svg>
         </div>
         <span className="section-eyebrow">提交成功</span>
-        <h1 className="section-title">提交成功!</h1>
+        <h1 className="section-title">提交审核成功</h1>
         <p className="section-subtitle mx-auto">
-          您的 Agent 包已成功提交，正在等待审核。
+          Agent Package 已成功提交至本地审核队列。当前为 mock 演示流程，无真实上传。
         </p>
       </section>
 
-      {/* Submission Summary */}
-      <section className="reveal-section">
-        <div className="card-outer">
-          <div className="card-inner space-y-4">
-            <h2 className="text-white font-semibold text-base">提交摘要 / Submission Summary</h2>
-            <div className="divide-y divide-white/[0.06]">
-              {Object.entries(mockSubmission).map(([key, value]) => (
-                <div key={key} className="flex items-center justify-between py-2.5 text-sm">
-                  <span className="text-slate-400 capitalize">
-                    {key.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase())}
-                  </span>
-                  <span className="text-white font-medium">{value}</span>
-                </div>
-              ))}
+      {submissionId && (
+        <section className="reveal-section">
+          <div className="card-outer">
+            <div className="card-inner space-y-3">
+              <h2 className="text-white font-semibold text-sm">提交编号</h2>
+              <code className="text-sm text-indigo-300 bg-white/[0.04] px-4 py-2 rounded block">{submissionId}</code>
+              <p className="text-xs text-slate-500">保留此编号以在审核队列中追踪提交。</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Next Steps */}
       <section className="reveal-section">
         <div className="card-outer">
           <div className="card-inner space-y-3">
-            <h2 className="text-white font-semibold text-base">后续步骤 / Next Steps</h2>
-            <ul className="space-y-2">
-              {[
-                '系统正在进行自动静态验证',
-                '验证通过后进入人工审核队列',
-                '审核结果将通过控制台通知您',
-                '批准后 Agent 将自动发布到市场',
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-slate-300">
-                  <svg className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
+            <h2 className="text-white font-semibold text-sm">后续步骤</h2>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li>1. 提交已写入本地 SQLite 数据库</li>
+              <li>2. 管理员可在审核队列中审批</li>
+              <li>3. 审批通过后 Agent 将出现在智能体市场</li>
+              <li className="text-xs text-slate-500">当前为本地 mock 审核流程，不是真实生产审核系统。</li>
             </ul>
           </div>
         </div>
       </section>
 
-      {/* Action Links */}
       <section className="reveal-section">
-        <div className="flex flex-wrap items-center gap-3 justify-center">
-          <Link href="/account" className="btn-primary">
-            查看我的上传
+        <div className="flex flex-wrap gap-3">
+          <Link href="/admin/submissions" className="btn-primary">
+            查看审核队列
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
+          </Link>
+          <Link href="/submit/upload" className="btn-ghost">
+            继续上传
           </Link>
           <Link href="/agents" className="btn-ghost">
-            浏览市场
+            查看智能体市场
           </Link>
         </div>
       </section>
-
     </div>
   );
 }

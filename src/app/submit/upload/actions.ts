@@ -47,10 +47,10 @@ export async function submitForReview(formData: FormData) {
     create: { name: 'AgentHR 演示开发者', handle: 'agenthr-demo-dev', verified: true },
   });
 
-  await prisma.agentSubmission.create({
+  const submission = await prisma.agentSubmission.create({
     data: {
       title: meta?.name || slug,
-      creatorId: creator.id, // from upsert above
+      creatorId: creator.id,
       packagePath: pkgPath,
       manifestJson: manifest,
       status,
@@ -61,4 +61,9 @@ export async function submitForReview(formData: FormData) {
 
   revalidatePath('/admin/submissions');
   revalidatePath('/agents');
+  revalidatePath('/submit/upload');
+
+  // redirect() throws internally — don't wrap in try/catch
+  const { redirect } = await import('next/navigation');
+  redirect(`/submit/success?submissionId=${submission.id}`);
 }
