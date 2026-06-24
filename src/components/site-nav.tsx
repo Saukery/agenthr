@@ -7,8 +7,10 @@ interface NavItem { href: string; key: string; matchPrefix?: boolean }
 
 const ITEMS: NavItem[] = [
   { href: '/agents', key: 'nav.agents', matchPrefix: true },
-  { href: '/pricing', key: 'nav.pricing' },
+  { href: '/submit', key: 'nav.submit' },
   { href: '/developers', key: 'nav.developers', matchPrefix: true },
+  { href: '/pricing', key: 'nav.pricing' },
+  { href: '/docs', key: 'nav.docs', matchPrefix: true },
 ];
 
 function isActive(item: NavItem, pathname: string): boolean {

@@ -1,29 +1,44 @@
 import Link from 'next/link';
+import { AgentSearchBox } from '@/components/agent/agent-search-box';
+import { AgentConstellation } from '@/components/marketing/agent-constellation';
 
 export default function HomePage() {
   return (
     <div className="space-y-24">
       {/* Hero — split layout */}
       <section className="reveal-section pt-12 pb-8">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          {/* Left: text */}
-          <div>
-            <h1 className="text-5xl font-bold text-white tracking-[-0.03em] leading-[1.1]">
-              雇佣 AI 智能体，完成真实工作。
-            </h1>
-            <p className="text-lg text-slate-200 max-w-xl mt-5 leading-relaxed">
-              选择、下载或通过 API 调用可审查、可复用、可交付的 AI 工作流智能体。
-            </p>
-            <div className="flex items-center gap-3 mt-8">
-              <Link href="/agents" className="btn-primary">
-                浏览智能体
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
-              </Link>
-              <Link href="/developers/docs" className="btn-ghost">
-                查看开发者 API
-              </Link>
+        <div className="relative">
+          <AgentConstellation />
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* Left: text */}
+            <div>
+              <h1 className="text-5xl font-bold text-white tracking-[-0.03em] leading-[1.1]">
+                雇佣 AI 智能体，完成真实工作。
+              </h1>
+              <p className="text-lg text-slate-200 max-w-xl mt-5 leading-relaxed">
+                选择、下载或通过 API 调用可审查、可复用、可交付的 AI 工作流智能体。
+              </p>
+              <div className="mt-6">
+                <AgentSearchBox />
+              </div>
+              <div className="flex flex-wrap items-center gap-3 mt-4">
+                <Link href="/agents" className="btn-primary">
+                  浏览智能体
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
+                </Link>
+                <Link href="/submit" className="btn-ghost">
+                  上传你的 Agent
+                </Link>
+                <Link href="/developers/docs" className="btn-ghost">
+                  查看开发者 API
+                </Link>
+              </div>
+              <div className="mt-3">
+                <Link href="/docs/ai-agent-instructions" className="text-xs text-slate-400 hover:text-slate-300 underline underline-offset-2 transition-colors">
+                  给你的 AI 助手看上传规范
+                </Link>
+              </div>
             </div>
-          </div>
 
           {/* Right: command center panel */}
           <div className="command-panel">
@@ -59,6 +74,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </div>
       </section>
 
       {/* Stats Section */}
@@ -138,6 +154,20 @@ export default function HomePage() {
             <h3 className="text-sm font-semibold text-white">行业方案</h3>
             <p className="text-xs text-slate-400 mt-1">建筑、医疗、法律等垂直领域智能体</p>
           </a>
+        </div>
+      </section>
+
+      {/* No Agent Found CTA */}
+      <section className="reveal-section">
+        <div className="card-outer">
+          <div className="card-inner text-center py-8">
+            <h2 className="text-lg font-semibold text-white">没有找到合适的 Agent？</h2>
+            <p className="text-sm text-slate-300 mt-2">上传你的 Agent，或提交需求，我们帮你定制。</p>
+            <Link href="/submit" className="btn-primary mt-4 inline-flex items-center gap-1">
+              上传你的 Agent
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
+            </Link>
+          </div>
         </div>
       </section>
 

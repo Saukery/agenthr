@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { CATEGORIES, AGENT_CATEGORY_MAP } from '@/lib/agent-categories';
 import { getAllCatalogAgents } from '@/lib/agent-catalog';
 import { getAgentRating } from '@/lib/agent-ratings';
+import { searchAgents } from '@/lib/agent-search';
+import { AgentSearchBox } from '@/components/agent/agent-search-box';
 
 interface Props {
   searchParams: Promise<{
@@ -12,6 +14,7 @@ interface Props {
     tool?: string;
     riskLevel?: string;
     status?: string;
+    q?: string;
   }>;
 }
 
@@ -41,6 +44,7 @@ export default async function AgentsPage({ searchParams }: Props) {
   const params = await searchParams;
   const currentStatus = params.status || 'all';
   const currentCategory = params.category || 'all';
+  const q = params.q || '';
 
   // ── Fetch DB agents with role/industry/tool/risk filters ──
   const dbAgents = await prisma.agent.findMany({
@@ -85,6 +89,18 @@ export default async function AgentsPage({ searchParams }: Props) {
   }
 
   const totalCount = shownDb.length + shownCatalog.length;
+
+  // ── Search via q param ──
+  const searchResults = q ? searchAgents(q) : null;
+  const searchResultSlugs = searchResults ? new Set(searchResults.map((a) => a.slug)) : null;
+  if (searchResultSlugs) {
+    // When q is present, narrow catalog to search results
+    shownCatalog = shownCatalog.filter((a) => searchResultSlugs.has(a.slug));
+    // Also filter DB agents by name match
+    const qLower = q.toLowerCase();
+    shownDb = shownDb.filter((a) => a.name.toLowerCase().includes(qLower));
+  }
+  const searchTotal = shownDb.length + shownCatalog.length;
 
   // ── Href builders (preserve other active params) ──
   const buildHref = (removeKey: string) => {
@@ -137,6 +153,21 @@ export default async function AgentsPage({ searchParams }: Props) {
         <h1 className="section-title">智能体市场</h1>
         <p className="section-subtitle">选择可下载、可调用、可审查的 AI 智能体</p>
       </div>
+
+      {/* Search */}
+      <div>
+        <AgentSearchBox defaultValue={q} />
+      </div>
+
+      {q && (
+        <div className="flex items-center gap-2">
+          <h2 className="text-base font-semibold text-white">搜索结果: {q}</h2>
+          <span className="text-sm text-slate-400">共 {searchTotal} 个</span>
+          <Link href="/agents" className="text-xs text-brand-400 hover:text-brand-300 underline ml-auto transition-colors">
+            清除搜索
+          </Link>
+        </div>
+      )}
 
       {/* Status filter pills */}
       <div className="flex flex-wrap items-center gap-2">
@@ -194,9 +225,19 @@ export default async function AgentsPage({ searchParams }: Props) {
         </div>
       )}
 
-      {totalCount === 0 ? (
+      {searchTotal === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-slate-300">没有找到匹配的 Agent。</p>
+          <p className="text-slate-300">{q ? '没有搜索到匹配的 Agent。' : '没有找到匹配的 Agent。'}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+            {q && (
+              <Link href="/agents" className="text-brand-400 hover:text-brand-300 text-sm underline">
+                清除搜索
+              </Link>
+            )}
+            <Link href="/submit" className="text-brand-400 hover:text-brand-300 text-sm underline">
+              未找到合适的智能体？上传你的 Agent
+            </Link>
+          </div>
           {activeFilters.length > 0 && (
             <Link href="/agents" className="text-brand-400 hover:text-brand-300 text-sm mt-2 inline-block underline">
               清除所有筛选
@@ -205,7 +246,7 @@ export default async function AgentsPage({ searchParams }: Props) {
         </div>
       ) : (
         <>
-          <p className="text-sm text-slate-300">共 {totalCount} 个 Agent</p>
+          <p className="text-sm text-slate-300">共 {searchTotal} 个 Agent</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 card-stagger">
             {/* DB agents — rendered as Demo */}
             {shownDb.map((agent) => (

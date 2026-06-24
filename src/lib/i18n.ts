@@ -78,8 +78,8 @@ const DICT: Record<Lang, Record<string, string>> = {
   },
   zh: {
     'nav.home': '首页', 'nav.demo': '演示', 'nav.realAgents': '真实Agent',
-    'nav.agents': 'Agent', 'nav.pricing': '定价', 'nav.developers': '开发者',
-    'nav.creators': '创作者', 'nav.submit': '提交', 'nav.docs': '文档',
+    'nav.agents': '智能体', 'nav.pricing': '定价', 'nav.developers': '开发者',
+    'nav.creators': '创作者', 'nav.submit': '上传Agent', 'nav.docs': '帮助文档',
     'nav.admin': '管理', 'nav.dashboard': '面板', 'nav.review': '审核',
     'lang.switch': 'English',
     'home.hero.title': '面向真实工作流的 AI 数字员工市场',

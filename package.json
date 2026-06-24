@@ -28,6 +28,7 @@
     "smoke:agent-catalog": "tsx scripts/smoke-agent-catalog.ts",
     "smoke:marketplace-ux": "tsx scripts/smoke-marketplace-ux.ts",
     "smoke:visual-design": "tsx scripts/smoke-visual-design.ts",
+    "smoke:product-completion": "tsx scripts/smoke-product-completion.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
