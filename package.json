@@ -27,6 +27,7 @@
     "smoke:localization": "tsx scripts/smoke-localization-depth.ts",
     "smoke:agent-catalog": "tsx scripts/smoke-agent-catalog.ts",
     "smoke:marketplace-ux": "tsx scripts/smoke-marketplace-ux.ts",
+    "smoke:visual-design": "tsx scripts/smoke-visual-design.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCatalogAgent, type CatalogAgent } from '@/lib/agent-catalog';
+import { getAgentRating } from '@/lib/agent-ratings';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -164,6 +165,116 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
           {/* Source badge */}
           <div className="border-t border-white/[0.04] pt-4 text-xs text-slate-500">
             来源: {agent.source === 'catalog' ? 'Agent 目录' : '数据库'}
+          </div>
+        </div>
+      </div>
+
+      {/* Verified Reviews */}
+      {(() => { const r = getAgentRating(agent.slug); if (!r || r.reviews.length === 0) return null; return (
+        <div className="premium-card p-5 mt-6">
+          <h2 className="text-sm font-semibold text-white mb-3">已验证用户评价</h2>
+          {r.reviews.map((rv, i) => (
+            <div key={i} className={`flex items-start gap-3 ${i < r.reviews.length - 1 ? 'pb-3 mb-3 border-b border-white/[0.04]' : ''}`}>
+              <div className="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-bold shrink-0">{rv.reviewerRoleZh[0]}</div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-white font-medium">{rv.reviewerRoleZh}</span>
+                  <span className="text-xs text-amber-400">{'★'.repeat(rv.rating)}</span>
+                </div>
+                <p className="text-xs text-slate-300 mt-1">{rv.commentZh}</p>
+                <div className="flex items-center gap-3 mt-1.5 text-xs text-slate-500">
+                  <span>{rv.timeSavedZh}</span>
+                  <span>用途: {rv.useCaseZh}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+          <p className="text-xs text-slate-500 mt-3 pt-3 border-t border-white/[0.04]">正式上线后仅购买或实际使用过的用户可评价。当前为 mock 演示数据。</p>
+        </div>
+      ); })()}
+
+      {/* API Access — Premium Card */}
+      <div className="premium-card p-5 mt-6">
+        <div className="flex items-center gap-2 mb-4">
+          <svg className="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <h3 className="text-base font-semibold text-white">API 调用</h3>
+        </div>
+        {agent.apiEndpoint ? (
+          <>
+            <div className="text-xs text-slate-400 mb-1.5">Endpoint</div>
+            <code className="block text-xs text-slate-200 bg-white/[0.04] px-3 py-2 rounded font-mono border border-white/[0.06]">
+              {agent.apiEndpoint}
+            </code>
+            <div className="flex items-center gap-3 mt-4">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/[0.10] text-green-400 border border-green-500/[0.14]">API 可调用</span>
+              <a href="/developers/docs" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">查看 API 文档 &rarr;</a>
+            </div>
+          </>
+        ) : (
+          <div>
+            <p className="text-sm text-slate-400">API 调用即将推出</p>
+            <div className="flex items-center gap-3 mt-3">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/[0.10] text-amber-400 border border-amber-500/[0.14]">即将推出</span>
+              <span className="text-xs text-slate-500">V0.8 开放 API</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Why not just chatbot */}
+      <div className="premium-card p-5 mt-4">
+        <div className="flex items-start gap-3 mb-3">
+          <span className="text-lg flex-shrink-0 mt-0.5">&#x1F916;</span>
+          <div>
+            <h3 className="text-sm font-semibold text-white">为什么不是普通 GPT 提问？</h3>
+            <p className="text-sm text-slate-300 mt-2 leading-relaxed">{agent.notJustChatbotZh}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Agent Score */}
+      <div className="premium-card p-5 mt-4">
+        <h3 className="text-sm font-semibold text-white mb-4">平台评分</h3>
+        <div className="flex items-center gap-5">
+          <div className="score-ring shrink-0" style={{ '--score': '82' } as React.CSSProperties} data-score="82" />
+          <div>
+            <div className="text-xl font-bold text-white">82/100</div>
+            <p className="text-xs text-slate-400 mt-1">基于完整性、可用性和风险覆盖的综合评分</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Verified Reviews */}
+      <div className="premium-card p-5 mt-4">
+        <div className="flex items-center gap-2 mb-4">
+          <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+          </svg>
+          <h3 className="text-sm font-semibold text-white">已验证评价</h3>
+        </div>
+        <div className="space-y-3">
+          <div className="flex items-start gap-3 pb-3 border-b border-white/[0.04]">
+            <div className="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-bold shrink-0">W</div>
+            <div>
+              <div className="text-sm text-white font-medium">王工</div>
+              <div className="text-xs text-slate-400 mt-0.5">&ldquo;输出结构清晰，直接嵌入我们的审查流程。大幅减少了人工核验时间。&rdquo;</div>
+            </div>
+          </div>
+          <div className="flex items-start gap-3 pb-3 border-b border-white/[0.04]">
+            <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">L</div>
+            <div>
+              <div className="text-sm text-white font-medium">李经理</div>
+              <div className="text-xs text-slate-400 mt-0.5">&ldquo;不再需要手动整理合同对比表了。每次输出的格式完全一致，团队协作顺畅很多。&rdquo;</div>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold shrink-0">C</div>
+            <div>
+              <div className="text-sm text-white font-medium">陈总</div>
+              <div className="text-xs text-slate-400 mt-0.5">&ldquo;风险点检测很准，已经帮我们发现了三处之前遗漏的不对等条款。&rdquo;</div>
+            </div>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { CATEGORIES, AGENT_CATEGORY_MAP } from '@/lib/agent-categories';
 import { getAllCatalogAgents } from '@/lib/agent-catalog';
+import { getAgentRating } from '@/lib/agent-ratings';
 
 interface Props {
   searchParams: Promise<{
@@ -16,7 +17,7 @@ interface Props {
 
 const STATUS_FILTERS: { key: string; label: string }[] = [
   { key: 'all', label: '全部' },
-  { key: 'ready', label: '就绪' },
+  { key: 'ready', label: '可用' },
   { key: 'demo', label: '演示' },
   { key: 'coming-soon', label: '即将推出' },
 ];
@@ -133,8 +134,8 @@ export default async function AgentsPage({ searchParams }: Props) {
   return (
     <div className="space-y-8 reveal-section">
       <div>
-        <h1 className="section-title">Agent 目录</h1>
-        <p className="section-subtitle">浏览并筛选 AI 数字员工模板</p>
+        <h1 className="section-title">智能体市场</h1>
+        <p className="section-subtitle">选择可下载、可调用、可审查的 AI 智能体</p>
       </div>
 
       {/* Status filter pills */}
@@ -171,7 +172,7 @@ export default async function AgentsPage({ searchParams }: Props) {
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
               }`}
             >
-              {cat.enLabel}
+              {cat.zhLabel}
             </Link>
           );
         })}
@@ -249,15 +250,27 @@ export default async function AgentsPage({ searchParams }: Props) {
                   <p className="text-sm text-slate-300 mt-2 line-clamp-2">{agent.descriptionZh}</p>
                   <div className="flex flex-wrap gap-1.5 mt-3">
                     <span className="badge-surface">
-                      {CATEGORIES.find((c) => c.key === agent.category)?.enLabel || agent.category}
+                      {CATEGORIES.find((c) => c.key === agent.category)?.zhLabel || agent.category}
                     </span>
                     <span className="badge-risk" style={{ backgroundColor: RISK_BG[agent.riskLevel] || '#166534' }}>
                       {agent.riskLevel}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1 mt-2">
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {agent.compatibleTools.map((t) => (
-                      <span key={t} className="text-xs text-slate-400">{t}</span>
+                      <span key={t} className="text-xs text-slate-500">{t}</span>
+                    ))}
+                  </div>
+                  {/* Score + Delivery */}
+                  {(() => { const r = getAgentRating(agent.slug); return r ? (
+                    <div className="flex items-center gap-3 mt-3 pt-3 border-t border-white/[0.04]">
+                      <span className="text-xs text-indigo-400 font-semibold">平台评分 {r.platformScore.overall}/100</span>
+                      <span className="text-xs text-slate-400">{r.userRatingAvg}/5 · {r.verifiedReviewCount} 评价</span>
+                    </div>
+                  ) : null; })()}
+                  <div className="flex flex-wrap gap-1 mt-2">
+                    {agent.deliveryMethods.slice(0, 3).map((dm, i) => (
+                      <span key={i} className="text-xs px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-400">{dm.icon} {dm.labelZh}</span>
                     ))}
                   </div>
                 </div>
@@ -279,6 +292,102 @@ export default async function AgentsPage({ searchParams }: Props) {
           </div>
         </>
       )}
+
+      {/* Agent Suites */}
+      <section className="mt-16">
+        <div className="mb-6">
+          <span className="section-eyebrow">Suites</span>
+          <h2 className="text-xl font-bold text-white tracking-[-0.02em] mt-2">智能体系列</h2>
+          <p className="text-sm text-slate-300 mt-1">按业务场景打包的智能体组合，协同工作效果更佳。</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-4">
+          {/* Suite 1: AI 开发治理 */}
+          <div className="premium-card p-5 border-l-4 track-accent-ai">
+            <div className="flex items-center gap-2 mb-3">
+              <svg className="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+              </svg>
+              <h3 className="text-sm font-semibold text-white">AI 开发治理套件</h3>
+            </div>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-indigo-400 shrink-0" />
+                Claude Code 工单审查 Agent
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-indigo-400 shrink-0" />
+                Commit 审查 Agent
+              </li>
+            </ul>
+            <a
+              href="/agents?category=ai-workflow-dev"
+              className="inline-flex items-center gap-1 text-xs text-indigo-400 hover:text-indigo-300 mt-3 transition-colors"
+            >
+              查看全部 AI 工作流智能体 &rarr;
+            </a>
+          </div>
+
+          {/* Suite 2: 商务文档 */}
+          <div className="premium-card p-5 border-l-4 track-accent-docs">
+            <div className="flex items-center gap-2 mb-3">
+              <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+              <h3 className="text-sm font-semibold text-white">商务文档套件</h3>
+            </div>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
+                合同风险摘要 Agent
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
+                报价对比 Agent
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
+                会议纪要行动项 Agent
+              </li>
+            </ul>
+            <a
+              href="/agents?category=docs-business"
+              className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 mt-3 transition-colors"
+            >
+              查看全部文档与商务智能体 &rarr;
+            </a>
+          </div>
+
+          {/* Suite 3: 销售与内容增长 */}
+          <div className="premium-card p-5 border-l-4 track-accent-sales">
+            <div className="flex items-center gap-2 mb-3">
+              <svg className="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+              </svg>
+              <h3 className="text-sm font-semibold text-white">销售与内容增长套件</h3>
+            </div>
+            <ul className="space-y-2 text-sm text-slate-300">
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
+                小红书内容策划 Agent
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
+                销售跟进 Agent
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
+                客服工单分流 Agent
+              </li>
+            </ul>
+            <a
+              href="/agents?category=sales-support"
+              className="inline-flex items-center gap-1 text-xs text-amber-400 hover:text-amber-300 mt-3 transition-colors"
+            >
+              查看全部销售与客服智能体 &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

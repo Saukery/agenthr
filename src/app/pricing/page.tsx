@@ -21,47 +21,47 @@ const tiers: PricingTier[] = [
   {
     name: '单个智能体包',
     priceLabel: '99 - 299 CNY',
-    priceSub: 'per agent, one-time',
-    description: 'Purchase individual AI agent packages for your team. Each package includes the agent template, manifests, and integration assets.',
+    priceSub: '单个智能体，一次性购买',
+    description: '为团队购买独立的 AI 智能体包。每个包包含智能体模板、Manifest 和集成资源。',
     features: [
-      'Single agent template',
-      'Standard manifest + plugin assets',
-      'One-time payment, no subscription',
-      'Download grant (mock)',
-      'License key (mock)',
+      '单个智能体模板',
+      '标准 Manifest + 插件资源',
+      '一次性购买，无订阅',
+      '下载授权（模拟）',
+      'License 密钥（模拟）',
     ],
-    cta: 'Browse Agents',
+    cta: '浏览智能体',
     href: '/agents',
   },
   {
     name: '行业组合包',
     priceLabel: '799 CNY',
-    priceSub: '5-10 agents per industry',
-    description: 'Bundle pricing for industry-specific agent collections. Get a curated set of agents tailored to your industry needs.',
+    priceSub: '同一行业 5-10 个智能体',
+    description: '行业特定智能体集合的组合定价。获取针对您行业需求量身定制的精选智能体组。',
     features: [
-      '5-10 agents in same industry',
-      'Industry-specific curation',
-      'Bulk discount applied',
-      'Priority mock support',
-      'Coming in V0.4',
+      '同一行业 5-10 个智能体',
+      '行业专属精选组合',
+      '批量折扣已应用',
+      '优先模拟支持',
+      'V0.4 即将推出',
     ],
-    cta: 'View Bundles',
+    cta: '查看组合包',
     href: '/industries',
     featured: true,
   },
   {
     name: '企业方案',
-    priceLabel: 'Contact Us',
-    priceSub: 'private library + custom review',
-    description: 'For organizations needing a private agent library, custom review pipelines, and dedicated onboarding.',
+    priceLabel: '联系我们',
+    priceSub: '私有仓库 + 自定义审查',
+    description: '适用于需要私有智能体库、自定义审查流程和专属上线的组织。',
     features: [
-      'Private agent library',
-      'Custom review workflows',
-      'Dedicated mock support',
-      'White-label options',
-      'SLA guarantees (mock)',
+      '私有智能体库',
+      '自定义审查工作流',
+      '专属模拟支持',
+      '白标选项',
+      'SLA 保障（模拟）',
     ],
-    cta: 'Contact Sales',
+    cta: '联系销售',
     href: '#',
   },
 ];
@@ -82,10 +82,9 @@ export default function PricingPage() {
       <section className="reveal-section">
         <div className="grid md:grid-cols-3 gap-4">
           {tiers.map((tier) => (
-            <div key={tier.name} className="card-outer card-reveal">
-              <div className="card-inner flex flex-col h-full">
+            <div key={tier.name} className="premium-card p-6 flex flex-col h-full">
                 {tier.featured && (
-                  <span className="badge-brand self-start mb-3">Most Popular</span>
+                  <span className="badge-brand self-start mb-3">最受欢迎</span>
                 )}
                 <h2 className="text-lg font-bold text-white">{tier.name}</h2>
                 <div className="mt-3">
@@ -118,7 +117,6 @@ export default function PricingPage() {
                 <span className="badge-surface self-center mt-3 text-[10px]">
                   仅演示 — 无真实支付
                 </span>
-              </div>
             </div>
           ))}
         </div>
@@ -132,7 +130,7 @@ export default function PricingPage() {
               所有价格均为模拟演示。V0.8 将接入真实支付。
               <br />
               <span className="text-slate-400 mt-1 inline-block">
-                V0.4 will integrate Alipay Sandbox for sandbox payment testing.
+                V0.4 将集成支付宝沙箱进行模拟支付测试。
               </span>
             </p>
           </div>

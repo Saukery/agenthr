@@ -110,8 +110,8 @@ export default async function DevelopersPage() {
         <h2 className="text-xl font-bold text-white mb-6 tracking-[-0.01em]">集成方式</h2>
         <div className="grid md:grid-cols-3 gap-4">
           {INTEGRATIONS.map((item) => (
-            <Link key={item.title} href={item.href} className="card-hover card-outer">
-              <div className="card-inner h-full flex flex-col">
+            <Link key={item.title} href={item.href} className="premium-card p-5 block">
+              <div className="h-full flex flex-col">
                 <div className="w-12 h-12 rounded-xl bg-indigo-500/[0.08] border border-indigo-500/[0.12] flex items-center justify-center mb-4">
                   {item.icon}
                 </div>
@@ -126,6 +126,48 @@ export default async function DevelopersPage() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* API 调用流程 */}
+      <section className="reveal-section">
+        <h2 className="text-xl font-bold text-white mb-6 tracking-[-0.01em]">API 调用流程</h2>
+        <div className="grid md:grid-cols-4 gap-3">
+          <div className="premium-card p-5 text-center">
+            <div className="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center mx-auto mb-3 text-sm font-bold">1</div>
+            <h3 className="text-sm font-semibold text-white">获取 API 密钥</h3>
+            <p className="text-xs text-slate-400 mt-1">在开发者后台创建 API 密钥</p>
+          </div>
+          <div className="flex items-center justify-center text-slate-600 hidden md:flex">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+          <div className="premium-card p-5 text-center">
+            <div className="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center mx-auto mb-3 text-sm font-bold">2</div>
+            <h3 className="text-sm font-semibold text-white">搜索智能体</h3>
+            <p className="text-xs text-slate-400 mt-1">通过 API 或市场页面查找所需 Agent</p>
+          </div>
+          <div className="flex items-center justify-center text-slate-600 hidden md:flex">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+          <div className="premium-card p-5 text-center">
+            <div className="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center mx-auto mb-3 text-sm font-bold">3</div>
+            <h3 className="text-sm font-semibold text-white">调用 API</h3>
+            <p className="text-xs text-slate-400 mt-1">发送 POST 请求，传入参数执行 Agent</p>
+          </div>
+          <div className="flex items-center justify-center text-slate-600 hidden md:flex">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+          <div className="premium-card p-5 text-center">
+            <div className="w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center mx-auto mb-3 text-sm font-bold">4</div>
+            <h3 className="text-sm font-semibold text-white">获取结果</h3>
+            <p className="text-xs text-slate-400 mt-1">获取结构化的运行结果，集成到您的工作流</p>
+          </div>
         </div>
       </section>
 
