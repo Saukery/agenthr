@@ -40,11 +40,17 @@ export async function submitForReview(formData: FormData) {
   const status = result.pass ? 'NEEDS_REVIEW' : 'DRAFT';
   const riskLevel = meta?.riskLevel || 'R1';
 
-  // For mock purposes, always create a new submission
+  // Ensure mock creator exists (foreign key constraint)
+  const creator = await prisma.creator.upsert({
+    where: { handle: 'agenthr-demo-dev' },
+    update: {},
+    create: { name: 'AgentHR 演示开发者', handle: 'agenthr-demo-dev', verified: true },
+  });
+
   await prisma.agentSubmission.create({
     data: {
       title: meta?.name || slug,
-      creatorId: 'dev_001', // mock creator — hardcoded for local demo
+      creatorId: creator.id, // from upsert above
       packagePath: pkgPath,
       manifestJson: manifest,
       status,

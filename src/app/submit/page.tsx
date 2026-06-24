@@ -64,11 +64,22 @@ export default async function SubmitPage({ searchParams }: Props) {
             <div>
               <h2 className="text-base font-semibold text-amber-300">仅本地模拟提交</h2>
               <p className="text-sm text-amber-400/80 mt-1">
-                仅限本地测试。此页面使用真实静态校验器（不执行脚本），但只允许白名单 sample packages。实际文件上传功能在 V0.3 中开放。
+                当前 V0.9 已支持本地白名单 sample package 校验、提交审核和后台 mock 审核。仍不支持真实公网上传和真实用户文件托管。点击下方&ldquo;开始本地模拟上传&rdquo;进入上传页面。
               </p>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* CTA to upload */}
+      <div className="flex flex-wrap items-center gap-3">
+        <a href="/submit/upload" className="btn-primary">
+          开始本地模拟上传
+          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
+        </a>
+        <a href="/docs/ai-agent-instructions" className="btn-ghost">
+          复制给 AI 助手的上传说明
+        </a>
       </div>
 
       {/* Submission Flow */}

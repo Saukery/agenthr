@@ -51,13 +51,10 @@ export default async function UploadPage() {
                 <div className="flex items-center gap-2">
                   <span className="badge-surface">{pkg.role}</span>
                 </div>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                    点击下方&ldquo;提交审核&rdquo;将运行本地静态校验器（不执行脚本、不需 API Key），校验通过后写入模拟提交记录。
+                  </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <form action={`/api/v1/packages/upload`} method="POST" className="inline">
-                    <input type="hidden" name="sampleSlug" value={pkg.slug} />
-                    <button type="submit" className="btn-primary text-xs">
-                      开始模拟上传
-                    </button>
-                  </form>
                   <form action={submitForReview}>
                     <input type="hidden" name="slug" value={pkg.slug} />
                     <button
