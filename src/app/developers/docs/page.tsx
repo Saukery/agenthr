@@ -8,31 +8,31 @@ export const metadata: Metadata = {
 
 const DOC_SECTIONS = [
   {
-    title: 'Authentication',
+    title: '认证',
     content: `
-      <p>All API requests require a mock API key sent via the <code>Authorization</code> header.</p>
+      <p>所有 API 请求需要在 <code>Authorization</code> 头中携带 mock API key。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">Authorization: Bearer aghr_mock_&lt;your-key&gt;</pre>
-      <p>Mock keys are available in the <a href="/developers/api-keys" class="text-indigo-400 hover:text-indigo-300 underline">API Keys</a> section. All keys return mock data in V0.4.</p>
-      <p>Requests without a valid <code>Bearer</code> token will receive a <code>401 Unauthorized</code> response.</p>
+      <p>Mock API key 可在 <a href="/developers/api-keys" class="text-indigo-400 hover:text-indigo-300 underline">API 密钥</a> 页面获取。当前所有调用均返回 mock 数据。</p>
+      <p>缺少有效 <code>Bearer</code> token 的请求将返回 <code>401 未授权</code> 响应。</p>
     `,
   },
   {
-    title: 'Search Agents',
+    title: '搜索 Agent',
     content: `
-      <p>Search for available agents. Only R0-R2 agents are callable in V0.4.</p>
+      <p>搜索可用 Agent。当前仅 R0-R2 Agent 可被调用。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">GET /api/v1/agents/search?q=data&role=data-analyst&industry=finance&page=1&limit=20</pre>
-      <h3>Query Parameters</h3>
+      <h3>查询参数</h3>
       <table>
         <thead>
-          <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+          <tr><th>参数</th><th>类型</th><th>说明</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>q</code></td><td>string</td><td>Search query (matches name, tagline, description)</td></tr>
-          <tr><td><code>role</code></td><td>string</td><td>Role slug filter</td></tr>
-          <tr><td><code>industry</code></td><td>string</td><td>Industry slug filter</td></tr>
-          <tr><td><code>riskLevel</code></td><td>string</td><td>Risk level slug filter</td></tr>
-          <tr><td><code>page</code></td><td>number</td><td>Page number (default: 1)</td></tr>
-          <tr><td><code>limit</code></td><td>number</td><td>Results per page (default: 20, max: 50)</td></tr>
+          <tr><td><code>q</code></td><td>string</td><td>搜索关键词（匹配名称、描述）</td></tr>
+          <tr><td><code>role</code></td><td>string</td><td>角色 slug 筛选</td></tr>
+          <tr><td><code>industry</code></td><td>string</td><td>行业 slug 筛选</td></tr>
+          <tr><td><code>riskLevel</code></td><td>string</td><td>风险等级 slug 筛选</td></tr>
+          <tr><td><code>page</code></td><td>number</td><td>页码（默认: 1）</td></tr>
+          <tr><td><code>limit</code></td><td>number</td><td>每页结果数（默认: 20, 最大: 50）</td></tr>
         </tbody>
       </table>
       <h3>Example Response</h3>
@@ -57,11 +57,11 @@ const DOC_SECTIONS = [
     `,
   },
   {
-    title: 'Get Agent',
+    title: '获取 Agent 详情',
     content: `
-      <p>Retrieve details for a single agent by its slug.</p>
+      <p>通过 slug 获取单个 Agent 的详细信息。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">GET /api/v1/agents/:slug</pre>
-      <p>R3/R4 agents return <code>callable: false</code> with a <code>blockedReason</code> field.</p>
+      <p>R3/R4 Agent 返回 <code>callable: false</code> 并附带 <code>blockedReason</code> 字段。</p>
       <h3>Example Response</h3>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">{
   "slug": "data-miner",
@@ -78,9 +78,9 @@ const DOC_SECTIONS = [
     `,
   },
   {
-    title: 'Call Agent',
+    title: '调用 Agent',
     content: `
-      <p>Execute a mock agent run. R3/R4 agents are blocked and return 403.</p>
+      <p>执行模拟 Agent 运行。R3/R4 Agent 已被禁用，返回 403。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">POST /api/v1/agents/:slug/runs
 Authorization: Bearer aghr_mock_xxx
 Content-Type: application/json
@@ -105,9 +105,9 @@ Content-Type: application/json
     `,
   },
   {
-    title: 'Get Run Status',
+    title: '查询运行状态',
     content: `
-      <p>Retrieve the status and result of a mock agent run.</p>
+      <p>获取模拟 Agent 运行的状态和结果。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">GET /api/v1/runs/:runId</pre>
       <h3>Example Response</h3>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">{
@@ -124,9 +124,9 @@ Content-Type: application/json
     `,
   },
   {
-    title: 'Usage & Billing',
+    title: '用量与计费',
     content: `
-      <p>Retrieve mock usage and billing information.</p>
+      <p>获取模拟用量和计费信息。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">GET /api/v1/usage
 Authorization: Bearer aghr_mock_xxx</pre>
       <h3>Example Response</h3>
@@ -144,7 +144,7 @@ Authorization: Bearer aghr_mock_xxx</pre>
   {
     title: 'TypeScript SDK',
     content: `
-      <p>Use the AgentHR SDK to integrate with the runtime programmatically.</p>
+      <p>使用 AgentHR SDK 以编程方式集成运行时。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">npm install agenthr-sdk</pre>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300">import { AgentHR } from 'agenthr-sdk';
 

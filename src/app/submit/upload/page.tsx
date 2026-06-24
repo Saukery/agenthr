@@ -10,21 +10,21 @@ export default async function UploadPage() {
   return (
     <div className="space-y-10 reveal-section">
       <div>
-        <span className="section-eyebrow">V0.5B Local Upload</span>
-        <h1 className="section-title">Upload Agent Package</h1>
-        <p className="section-subtitle">Local storage upload simulation. No cloud storage, no real user auth.</p>
+        <span className="section-eyebrow">本地上传</span>
+        <h1 className="section-title">上传 Agent Package</h1>
+        <p className="section-subtitle">本地存储上传模拟。无云存储，无真实用户认证。</p>
       </div>
 
       <div className="card-outer border-amber-700/30">
         <div className="card-inner border-l-2 border-amber-500/20">
-          <h2 className="text-base font-semibold text-amber-300">Local Storage Only</h2>
-          <p className="text-sm text-amber-400/80 mt-1">All uploads are stored locally in <code className="text-amber-300 bg-amber-950/30 px-1 rounded">storage/</code>. No cloud storage, no external network requests, no real user authentication.</p>
+          <h2 className="text-base font-semibold text-amber-300">仅本地存储</h2>
+          <p className="text-sm text-amber-400/80 mt-1">所有上传仅存储在本地 <code className="text-amber-300 bg-amber-950/30 px-1 rounded">storage/</code> 目录。无云存储、无外部网络请求、无真实用户认证。</p>
         </div>
       </div>
 
       <div>
-        <span className="section-eyebrow">Upload Simulation</span>
-        <p className="text-sm text-slate-300 mb-4">Select a whitelisted sample package. The system copies it to local storage, runs the static validator, and records the upload.</p>
+        <span className="section-eyebrow">模拟上传</span>
+        <p className="text-sm text-slate-300 mb-4">选择白名单示例 Package。系统将其复制到本地存储，运行静态校验器，并记录上传。</p>
 
         <div className="grid gap-4 md:grid-cols-2">
           {SAMPLE_PACKAGES.map((pkg) => (
@@ -34,7 +34,7 @@ export default async function UploadPage() {
                   <div>
                     <h3 className="font-semibold text-white">{pkg.name}</h3>
                     <p className="text-sm text-slate-300">{pkg.description}</p>
-                    <p className="text-xs text-slate-500 mt-1">Source: samples/agent-packages/{pkg.slug}</p>
+                    <p className="text-xs text-slate-500 mt-1">来源: samples/agent-packages/{pkg.slug}</p>
                   </div>
                   <span className="badge-risk" style={{ backgroundColor: pkg.riskLevel === 'R4' ? '#dc2626' : '#6366f1' }}>
                     {pkg.riskLevel}
@@ -46,7 +46,7 @@ export default async function UploadPage() {
                 <form action={`/api/v1/packages/upload`} method="POST" className="inline">
                   <input type="hidden" name="sampleSlug" value={pkg.slug} />
                   <button type="submit" className="btn-primary text-xs">
-                    Simulate Upload
+                    开始模拟上传
                   </button>
                 </form>
               </div>
@@ -57,7 +57,7 @@ export default async function UploadPage() {
 
       {recentUploads.length > 0 && (
         <div>
-          <span className="section-eyebrow">Recent Uploads</span>
+          <span className="section-eyebrow">最近上传</span>
           <div className="space-y-2 mt-4">
             {recentUploads.map((u) => (
               <div key={u.id} className="card-outer">
@@ -67,7 +67,7 @@ export default async function UploadPage() {
                     <span className="text-xs text-slate-400 ml-3">{u.sizeBytes} bytes</span>
                   </div>
                   <span className={`badge ${u.status === 'VALIDATED' ? 'bg-emerald-950/50 text-emerald-400' : 'bg-red-950/50 text-red-400'}`}>
-                    {u.status}
+                    {u.status === 'VALIDATED' ? '已校验' : u.status}
                   </span>
                 </div>
               </div>
@@ -76,7 +76,7 @@ export default async function UploadPage() {
         </div>
       )}
 
-      <Link href="/submit" className="inline-block text-sm text-slate-400 hover:text-slate-200">&larr; Back to Submit</Link>
+      <Link href="/submit" className="inline-block text-sm text-slate-400 hover:text-slate-200">&larr; 返回提交页</Link>
     </div>
   );
 }

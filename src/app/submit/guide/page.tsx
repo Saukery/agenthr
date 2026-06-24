@@ -3,7 +3,7 @@ import Link from 'next/link';
 const steps = [
   {
     step: '01',
-    title: 'Prepare Package',
+    title: '准备 Package',
     desc: '在本地构建您的 Agent 包。确保包含所有必需文件：agent.yaml、README.md、system_prompt.md、risk_card.md。按照 Agent Package V0.2 规范组织目录结构。',
   },
   {
@@ -51,8 +51,8 @@ export default function SubmitGuidePage() {
           &larr; 返回提交页
         </Link>
         <div>
-          <span className="section-eyebrow">V0.2 Submission</span>
-          <h1 className="section-title">上传指南 / Upload Guide</h1>
+          <span className="section-eyebrow">上传指南</span>
+          <h1 className="section-title">上传指南</h1>
           <p className="section-subtitle">
             了解如何准备、验证和发布 Agent 包到 AgentHR 市场。
           </p>

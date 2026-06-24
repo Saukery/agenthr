@@ -47,10 +47,10 @@ export default async function SubmitPage({ searchParams }: Props) {
     <div className="space-y-10 reveal-section">
       {/* Header */}
       <div>
-        <span className="section-eyebrow">V0.2 Submission</span>
-        <h1 className="section-title">Submit Agent Package</h1>
+        <span className="section-eyebrow">上传 Agent</span>
+        <h1 className="section-title">提交你的 Agent Package</h1>
         <p className="section-subtitle">
-          Local mock submission portal — runs the real static validator against whitelisted sample packages.
+          本地模拟提交入口 — 对白名单内的示例 Package 运行真实静态校验器。
         </p>
       </div>
 
@@ -62,7 +62,7 @@ export default async function SubmitPage({ searchParams }: Props) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
             </svg>
             <div>
-              <h2 className="text-base font-semibold text-amber-300">Local Mock Submission Only</h2>
+              <h2 className="text-base font-semibold text-amber-300">仅本地模拟提交</h2>
               <p className="text-sm text-amber-400/80 mt-1">
                 仅限本地测试。此页面使用真实静态校验器（不执行脚本），但只允许白名单 sample packages。实际文件上传功能在 V0.3 中开放。
               </p>
@@ -73,12 +73,12 @@ export default async function SubmitPage({ searchParams }: Props) {
 
       {/* Submission Flow */}
       <div>
-        <span className="section-eyebrow">Flow</span>
+        <span className="section-eyebrow">流程</span>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
           {[
-            { step: '1', title: 'Choose Package', desc: 'Select from the whitelisted sample packages below' },
-            { step: '2', title: 'Static Validation', desc: 'src/lib/package-validator.ts — 12 rule categories, no code execution' },
-            { step: '3', title: 'Review Result', desc: 'Pass → ready for review. Fail → fix issues and resubmit.' },
+            { step: '1', title: '选择 Package', desc: '从下方白名单示例中选择' },
+            { step: '2', title: '静态校验', desc: 'src/lib/package-validator.ts — 12 项规则，不执行任何代码' },
+            { step: '3', title: '查看结果', desc: '通过 → 可提交审核。失败 → 修复问题后重新提交。' },
           ].map((s) => (
             <div key={s.step} className="card-outer">
               <div className="card-inner flex items-start gap-4">
@@ -97,16 +97,15 @@ export default async function SubmitPage({ searchParams }: Props) {
 
       {/* DB stats */}
       <div className="glass-panel px-5 py-3 inline-flex items-center gap-2">
-        <span className="text-xs text-slate-400">Submissions in database:</span>
+        <span className="text-xs text-slate-400">数据库中的提交数：</span>
         <span className="text-sm font-semibold text-white">{totalSubmissions}</span>
       </div>
 
       {/* Sample Package Cards */}
       <div>
-        <span className="section-eyebrow">Sample Packages</span>
+        <span className="section-eyebrow">示例 Package</span>
         <p className="text-sm text-slate-300 mb-4">
-          Whitelisted sample packages. Click &ldquo;Validate&rdquo; to run the real static validator against each package.
-          Only these 4 packages are allowed — arbitrary paths are blocked.
+          白名单示例 Package。点击校验运行真实静态校验器。仅允许以下 4 个 Package，任意路径已被阻止。
         </p>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -141,7 +140,7 @@ export default async function SubmitPage({ searchParams }: Props) {
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                       </svg>
                       <p className="text-xs text-red-300 leading-relaxed">
-                        This package contains intentional validation failures (forbidden files, dangerous script patterns).
+                        此 Package 包含故意的校验失败项（禁止文件、危险脚本模式）。
                       </p>
                     </div>
                   )}
@@ -149,7 +148,7 @@ export default async function SubmitPage({ searchParams }: Props) {
                   {/* Validate button */}
                   <form method="GET">
                     <button type="submit" name="validate" value={pkg.slug} className="btn-primary">
-                      Validate
+                      开始校验
                     </button>
                   </form>
 
@@ -166,7 +165,7 @@ export default async function SubmitPage({ searchParams }: Props) {
                           )}
                         </svg>
                         <span className="text-sm font-semibold">
-                          {validationResult.pass ? 'VALIDATION PASSED' : 'VALIDATION FAILED'}
+                          {validationResult.pass ? '校验通过' : '校验失败'}
                         </span>
                         <span className="text-xs opacity-70 ml-auto">
                           {validationResult.stats.errors}E / {validationResult.stats.warnings}W / {validationResult.stats.infos}I
@@ -189,7 +188,7 @@ export default async function SubmitPage({ searchParams }: Props) {
                           ))}
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-500">No issues found.</p>
+                        <p className="text-xs text-slate-500">未发现问题。</p>
                       )}
 
                       {/* Post-validation actions */}
@@ -198,16 +197,16 @@ export default async function SubmitPage({ searchParams }: Props) {
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                           </svg>
-                          Ready for review submission (mock — no actual database write from this page)
+                          可提交审核（模拟 — 此页面不会实际写入数据库）
                         </div>
                       ) : (
                         <div className="text-xs text-red-400">
-                          Fix the issues above before resubmitting.
+                          请修复以上问题后重新提交。
                         </div>
                       )}
 
                       <a href="/submit" className="inline-block text-xs text-slate-400 hover:text-slate-200 transition-colors">
-                        &larr; Clear and try another
+                        &larr; 清除并选择其他
                       </a>
                     </div>
                   )}
@@ -220,9 +219,9 @@ export default async function SubmitPage({ searchParams }: Props) {
 
       {/* Footer */}
       <p className="text-xs text-slate-500 text-center leading-relaxed max-w-lg mx-auto">
-        Powered by <code className="text-slate-400 bg-white/[0.04] px-1 rounded">src/lib/package-validator.ts</code>.
-        Static analysis only — no code from any package is executed.
-        Whitelist enforced at <code className="text-slate-400 bg-white/[0.04] px-1 rounded">src/lib/submission-samples.ts</code>.
+        由 <code className="text-slate-400 bg-white/[0.04] px-1 rounded">src/lib/package-validator.ts</code> 驱动。
+        仅做静态分析 — 不执行任何 Package 中的代码。
+        白名单由 <code className="text-slate-400 bg-white/[0.04] px-1 rounded">src/lib/submission-samples.ts</code> 强制实施。
       </p>
     </div>
   );
