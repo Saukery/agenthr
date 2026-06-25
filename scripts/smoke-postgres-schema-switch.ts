@@ -145,14 +145,28 @@ check('schema.postgres uses env("DATABASE_URL")', () =>
 check('schema.postgres does NOT contain "file:./dev.db"', () =>
   contentNotContains('prisma/schema.postgres.prisma', 'file:./dev.db'));
 
-// ─── Check 5: main schema.prisma still has sqlite ──────────────────────────
-console.log('\nCheck 5: Main schema.prisma still has sqlite');
+// ─── Check 5: Branch-aware schema check ────────────────────────────────────
+const branch = (() => { try { return require('child_process').execSync('git branch --show-current', { encoding: 'utf-8' }).trim(); } catch { return 'main'; } })();
+const isStaging = branch === 'staging/vercel-neon-demo';
+console.log(`\nCheck 5: Schema check (${isStaging ? 'staging-postgres' : 'local-sqlite'} mode, branch: ${branch})`);
 
-check('prisma/schema.prisma still has provider = "sqlite"', () =>
-  contentContains('prisma/schema.prisma', 'provider = "sqlite"'));
-
-check('prisma/schema.prisma still uses file:./dev.db', () =>
-  contentContains('prisma/schema.prisma', 'file:./dev.db'));
+if (isStaging) {
+  check('prisma/schema.prisma is postgresql', () =>
+    contentContains('prisma/schema.prisma', 'provider = "postgresql"'));
+  check('prisma/schema.prisma uses env("DATABASE_URL")', () =>
+    contentContains('prisma/schema.prisma', 'env("DATABASE_URL")'));
+  check('prisma/schema.prisma does NOT contain file:./dev.db', () =>
+    contentNotContains('prisma/schema.prisma', 'file:./dev.db'));
+  check('prisma/schema.sqlite.backup.prisma exists', () =>
+    fileExists('prisma/schema.sqlite.backup.prisma'));
+  check('backup schema is sqlite', () =>
+    contentContains('prisma/schema.sqlite.backup.prisma', 'provider = "sqlite"'));
+} else {
+  check('prisma/schema.prisma still has provider = "sqlite"', () =>
+    contentContains('prisma/schema.prisma', 'provider = "sqlite"'));
+  check('prisma/schema.prisma still uses file:./dev.db', () =>
+    contentContains('prisma/schema.prisma', 'file:./dev.db'));
+}
 
 // ─── Check 6-9: Migration SQL file ─────────────────────────────────────────
 console.log('\nChecks 6-9: Migration SQL file');
