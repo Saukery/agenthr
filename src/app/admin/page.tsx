@@ -36,6 +36,16 @@ const SECTIONS = [
 ];
 
 export default async function AdminPage() {
+  const adminAccess = process.env.AGENTHR_DEMO_ADMIN_ENABLED === 'true' ? { role: 'ADMIN', isDemo: true } : null;
+  if (!adminAccess) {
+    return (
+      <div className="max-w-2xl mx-auto pt-20 text-center">
+        <h1 className="text-2xl font-bold text-white">Admin Protected</h1>
+        <p className="text-slate-400 mt-4">管理后台在 pre-cloud 模式下需要设置 AGENTHR_DEMO_ADMIN_ENABLED=true<br/>或使用 ADMIN 角色账号登录。</p>
+        <a href="/auth/sign-in" className="btn-primary mt-6 inline-block">Sign In</a>
+      </div>
+    );
+  }
   const [
     agentCount, realCount, submissionCount, purchaseCount, runCount,
     pendingCount, approvedCount, rejectedCount, blockedCount,
