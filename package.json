@@ -33,6 +33,7 @@
     "smoke:i18n-browser-visible": "tsx scripts/smoke-i18n-browser-visible.ts",
     "smoke:cloud-demo-readiness": "tsx scripts/smoke-cloud-demo-readiness.ts",
     "smoke:seed-demo-docs": "tsx scripts/smoke-seed-demo-docs.ts",
+    "smoke:product-completeness-audit": "tsx scripts/smoke-product-completeness-audit.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
