@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { t, type Lang } from '@/lib/i18n';
 
 interface DocCategory {
   title: string;
@@ -6,70 +8,72 @@ interface DocCategory {
   links: { label: string; href: string }[];
 }
 
-const categories: DocCategory[] = [
-  {
-    title: '入门',
-    desc: '了解 AgentHR 平台的基本概念和使用方法。',
-    links: [
-      { label: '什么是 AgentHR？', href: '/docs/what-is-agenthr' },
-      { label: '快速开始', href: '/docs/quickstart' },
-      { label: 'Agent Package 规范 V0.2', href: '/docs/package-spec' },
-      { label: '平台术语表', href: '/docs/glossary' },
-    ],
-  },
-  {
-    title: '上传 Agent',
-    desc: '学习如何准备、验证和发布您的 Agent 包。',
-    links: [
-      { label: '上传指南', href: '/submit/guide' },
-      { label: 'agent.yaml 参考', href: '/docs/agent-yaml-ref' },
-      { label: 'SKILL.md 编写规范', href: '/docs/skill-spec' },
-      { label: '风险等级说明', href: '/docs/risk-levels' },
-      { label: '审核标准', href: '/docs/review-criteria' },
-    ],
-  },
-  {
-    title: '开发者',
-    desc: 'API 集成、MCP 支持和开发工具。',
-    links: [
-      { label: 'API 概览', href: '/developers' },
-      { label: 'API 密钥管理', href: '/developers/api-keys' },
-      { label: 'MCP 集成指南', href: '/docs/mcp-integration' },
-      { label: 'CLI 工具', href: '/docs/cli-tools' },
-      { label: 'Webhook 通知', href: '/docs/webhooks' },
-    ],
-  },
-  {
-    title: '信任与安全',
-    desc: '了解 AgentHR 的安全策略和数据隐私保护。',
-    links: [
-      { label: '安全概览', href: '/docs/security-overview' },
-      { label: '数据隐私', href: '/docs/data-privacy' },
-      { label: '风险等级体系', href: '/docs/risk-level-system' },
-      { label: '报告漏洞', href: '/docs/report-vulnerability' },
-    ],
-  },
-  {
-    title: 'FAQ',
-    desc: '常见问题解答。',
-    links: [
-      { label: '查看全部 FAQ', href: '/docs/faq' },
-      { label: 'AI 助手指令', href: '/docs/ai-agent-instructions' },
-      { label: '帮助中心', href: '/help' },
-    ],
-  },
-];
-
 export default function DocsIndexPage() {
+  const lang = (cookies().get('lang')?.value as Lang) || 'zh';
+
+  const categories: DocCategory[] = [
+    {
+      title: t('docs.category.gettingStarted.title', lang),
+      desc: t('docs.category.gettingStarted.desc', lang),
+      links: [
+        { label: t('docs.link.whatIsAgentHR', lang), href: '/docs/what-is-agenthr' },
+        { label: t('docs.link.quickstart', lang), href: '/docs/quickstart' },
+        { label: t('docs.link.packageSpec', lang), href: '/docs/package-spec' },
+        { label: t('docs.link.glossary', lang), href: '/docs/glossary' },
+      ],
+    },
+    {
+      title: t('docs.category.uploadAgent.title', lang),
+      desc: t('docs.category.uploadAgent.desc', lang),
+      links: [
+        { label: t('docs.link.uploadGuide', lang), href: '/submit/guide' },
+        { label: t('docs.link.agentYamlRef', lang), href: '/docs/agent-yaml-ref' },
+        { label: t('docs.link.skillSpec', lang), href: '/docs/skill-spec' },
+        { label: t('docs.link.riskLevels', lang), href: '/docs/risk-levels' },
+        { label: t('docs.link.reviewCriteria', lang), href: '/docs/review-criteria' },
+      ],
+    },
+    {
+      title: t('docs.category.developer.title', lang),
+      desc: t('docs.category.developer.desc', lang),
+      links: [
+        { label: t('docs.link.apiOverview', lang), href: '/developers' },
+        { label: t('docs.link.apiKeyMgmt', lang), href: '/developers/api-keys' },
+        { label: t('docs.link.mcpGuide', lang), href: '/docs/mcp-integration' },
+        { label: t('docs.link.cliTools', lang), href: '/docs/cli-tools' },
+        { label: t('docs.link.webhooks', lang), href: '/docs/webhooks' },
+      ],
+    },
+    {
+      title: t('docs.category.trustSafety.title', lang),
+      desc: t('docs.category.trustSafety.desc', lang),
+      links: [
+        { label: t('docs.link.securityOverview', lang), href: '/docs/security-overview' },
+        { label: t('docs.link.dataPrivacy', lang), href: '/docs/data-privacy' },
+        { label: t('docs.link.riskLevelSystem', lang), href: '/docs/risk-level-system' },
+        { label: t('docs.link.reportVulnerability', lang), href: '/docs/report-vulnerability' },
+      ],
+    },
+    {
+      title: t('docs.category.faq.title', lang),
+      desc: t('docs.category.faq.desc', lang),
+      links: [
+        { label: t('docs.link.viewAllFaq', lang), href: '/docs/faq' },
+        { label: t('docs.link.aiAgentInstructions', lang), href: '/docs/ai-agent-instructions' },
+        { label: t('docs.link.helpCenter', lang), href: '/help' },
+      ],
+    },
+  ];
+
   return (
     <div className="max-w-5xl mx-auto space-y-8">
 
       {/* Header */}
       <section className="reveal-section">
-        <span className="section-eyebrow">Documentation</span>
-        <h1 className="section-title">文档中心</h1>
+        <span className="section-eyebrow">{t('docs.eyebrow', lang)}</span>
+        <h1 className="section-title">{t('docs.title', lang)}</h1>
         <p className="section-subtitle">
-          了解 AgentHR 平台的完整功能、规范和最佳实践。
+          {t('docs.subtitle', lang)}
         </p>
       </section>
 
@@ -103,11 +107,11 @@ export default function DocsIndexPage() {
       {/* Bottom Nav */}
       <section className="reveal-section">
         <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400">
-          <Link href="/help" className="hover:text-white transition-colors">帮助中心</Link>
+          <Link href="/help" className="hover:text-white transition-colors">{t('docs.helpCenter', lang)}</Link>
           <span className="text-white/[0.06]">/</span>
-          <Link href="/submit/guide" className="hover:text-white transition-colors">上传指南</Link>
+          <Link href="/submit/guide" className="hover:text-white transition-colors">{t('docs.uploadGuide', lang)}</Link>
           <span className="text-white/[0.06]">/</span>
-          <Link href="/docs/faq" className="hover:text-white transition-colors">FAQ</Link>
+          <Link href="/docs/faq" className="hover:text-white transition-colors">{t('docs.faqLink', lang)}</Link>
         </div>
       </section>
 

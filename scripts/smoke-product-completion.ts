@@ -38,7 +38,11 @@ test('agents page supports q search', () => contains('src/app/agents/page.tsx','
 test('agents page reads q from searchParams', () => contains('src/app/agents/page.tsx','params.q') || contains('src/app/agents/page.tsx','const q'));
 test('homepage has functional search (AgentSearchBox OR form action)', () => contains('src/app/page.tsx','AgentSearchBox') || (contains('src/app/page.tsx','action="/agents"') && contains('src/app/page.tsx','name="q"')));
 test('homepage command-panel search is functional (form with action)', () => contains('src/app/page.tsx','action="/agents"') && contains('src/app/page.tsx','name="q"'));
-test('agents no-results shows correct message', () => contains('src/app/agents/page.tsx','暂时没有找到匹配的智能体'));
+test('agents no-results message exists', () =>
+  contains('src/app/agents/page.tsx','暂时没有找到匹配的智能体') ||
+  contains('src/app/agents/page.tsx','agents.noResults') ||
+  (contains('src/lib/i18n.ts','暂时没有找到匹配的智能体') && contains('src/app/agents/page.tsx','t('))
+);
 
 // Constellation
 test('constellation component exists', () => exists('src/components/marketing/agent-constellation.tsx'));

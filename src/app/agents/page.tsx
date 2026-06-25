@@ -5,6 +5,8 @@ import { getAllCatalogAgents } from '@/lib/agent-catalog';
 import { getAgentRating } from '@/lib/agent-ratings';
 import { searchAgents } from '@/lib/agent-search';
 import { AgentSearchBox } from '@/components/agent/agent-search-box';
+import { cookies } from 'next/headers';
+import { t, type Lang } from '@/lib/i18n';
 
 interface Props {
   searchParams: Promise<{
@@ -18,11 +20,11 @@ interface Props {
   }>;
 }
 
-const STATUS_FILTERS: { key: string; label: string }[] = [
-  { key: 'all', label: '全部' },
-  { key: 'ready', label: '可用' },
-  { key: 'demo', label: '演示' },
-  { key: 'coming-soon', label: '即将推出' },
+const STATUS_FILTERS: { key: string }[] = [
+  { key: 'all' },
+  { key: 'ready' },
+  { key: 'demo' },
+  { key: 'coming-soon' },
 ];
 
 const STATUS_BADGE: Record<string, string> = {
@@ -50,6 +52,7 @@ const RISK_COLORS: Record<string, string> = {
 
 export default async function AgentsPage({ searchParams }: Props) {
   const params = await searchParams;
+  const lang = (cookies().get('lang')?.value as Lang) || 'zh';
   const currentStatus = params.status || 'all';
   const currentCategory = params.category || 'all';
   const q = params.q || '';
@@ -163,8 +166,8 @@ export default async function AgentsPage({ searchParams }: Props) {
   return (
     <div className="space-y-8 reveal-section">
       <div>
-        <h1 className="section-title">智能体市场</h1>
-        <p className="section-subtitle">选择可下载、可调用、可审查的 AI 智能体</p>
+        <h1 className="section-title">{t('agents.h1', lang)}</h1>
+        <p className="section-subtitle">{t('agents.subtitle', lang)}</p>
       </div>
 
       {/* Search */}
@@ -174,10 +177,10 @@ export default async function AgentsPage({ searchParams }: Props) {
 
       {q && (
         <div className="flex items-center gap-2">
-          <h2 className="text-base font-semibold text-white">搜索结果: {q}</h2>
-          <span className="text-sm text-slate-400">共 {searchTotal} 个</span>
+          <h2 className="text-base font-semibold text-white">{t('agents.searchResults', lang)} {q}</h2>
+          <span className="text-sm text-slate-400">{t('agents.totalCount', lang)} {searchTotal} {t('agents.count', lang)}</span>
           <Link href="/agents" className="text-xs text-brand-400 hover:text-brand-300 underline ml-auto transition-colors">
-            清除搜索
+            {t('agents.clearSearch', lang)}
           </Link>
         </div>
       )}
@@ -196,7 +199,7 @@ export default async function AgentsPage({ searchParams }: Props) {
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.06] border border-transparent'
               }`}
             >
-              {sf.label}
+              {t('agents.status.' + (sf.key === 'coming-soon' ? 'comingSoon' : sf.key), lang)}
             </Link>
           );
         })}
@@ -224,7 +227,7 @@ export default async function AgentsPage({ searchParams }: Props) {
 
       {activeFilters.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-slate-300">筛选:</span>
+          <span className="text-sm text-slate-300">{t('agents.filter', lang)}</span>
           {activeFilters.map((f) => (
             <Link
               key={f.key}
@@ -240,26 +243,26 @@ export default async function AgentsPage({ searchParams }: Props) {
 
       {searchTotal === 0 && approvedSubmissions.length === 0 ? (
         <div className="card p-12 text-center">
-          <p className="text-slate-300">{q ? '暂时没有找到匹配的智能体，可以提交你的需求。' : '暂时没有找到匹配的智能体，可以提交你的需求。'}</p>
+          <p className="text-slate-300">{t('agents.noResultsUpload', lang)}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
             {q && (
               <Link href="/agents" className="text-brand-400 hover:text-brand-300 text-sm underline">
-                清除搜索
+                {t('agents.clearSearch', lang)}
               </Link>
             )}
             <Link href="/submit" className="text-brand-400 hover:text-brand-300 text-sm underline">
-              未找到合适的智能体？上传你的 Agent
+              {t('agents.uploadPrompt', lang)}
             </Link>
           </div>
           {activeFilters.length > 0 && (
             <Link href="/agents" className="text-brand-400 hover:text-brand-300 text-sm mt-2 inline-block underline">
-              清除所有筛选
+              {t('agents.clearFilters', lang)}
             </Link>
           )}
         </div>
       ) : (
         <>
-          <p className="text-sm text-slate-300">共 {searchTotal} 个 Agent</p>
+          <p className="text-sm text-slate-300">{t('agents.totalCount', lang)} {searchTotal} {t('agents.count', lang)}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 card-stagger">
             {/* DB agents — rendered as Demo */}
             {shownDb.map((agent) => (
@@ -269,7 +272,7 @@ export default async function AgentsPage({ searchParams }: Props) {
                 className="card-hover relative p-5 block"
               >
                 <span className="absolute top-3 right-3 px-2 py-0.5 rounded text-xs font-semibold bg-slate-950/50 text-slate-300 border border-slate-700">
-                  演示
+                  {t('agents.statusLabel.demo', lang)}
                 </span>
                 <h2 className="font-semibold text-white">{agent.name}</h2>
                 <p className="text-sm text-slate-300 mt-1 line-clamp-2">{agent.tagline}</p>
@@ -297,7 +300,7 @@ export default async function AgentsPage({ searchParams }: Props) {
               const card = (
                 <div className="card-hover relative p-5 block">
                   <span className={`absolute top-3 right-3 px-2 py-0.5 rounded text-xs font-semibold ${badgeClass}`}>
-                    {agent.status === 'ready' ? '就绪' : agent.status === 'coming-soon' ? '即将推出' : agent.status === 'blocked' ? '已禁用' : ''}
+                    {agent.status === 'ready' ? t('agents.statusLabel.ready', lang) : agent.status === 'coming-soon' ? t('agents.statusLabel.comingSoon', lang) : agent.status === 'blocked' ? t('agents.statusLabel.blocked', lang) : ''}
                   </span>
                   <h2 className="font-semibold text-white">{agent.nameZh}</h2>
                   <p className="text-xs text-slate-400 mt-0.5">{agent.nameEn}</p>
@@ -317,8 +320,8 @@ export default async function AgentsPage({ searchParams }: Props) {
                   </div>
                   {(() => { const r = getAgentRating(agent.slug); return r ? (
                     <div className="flex items-center gap-3 mt-3 pt-3 border-t border-white/[0.04]">
-                      <span className="text-xs text-indigo-400 font-semibold">平台评分 {r.platformScore.overall}/100</span>
-                      <span className="text-xs text-slate-400">{r.userRatingAvg}/5 · {r.verifiedReviewCount} 评价</span>
+                      <span className="text-xs text-indigo-400 font-semibold">{t('agents.platformScore', lang)} {r.platformScore.overall}/100</span>
+                      <span className="text-xs text-slate-400">{r.userRatingAvg}/5 · {r.verifiedReviewCount} {t('agents.reviews', lang)}</span>
                     </div>
                   ) : null; })()}
                   <div className="flex flex-wrap gap-1 mt-2">
@@ -350,12 +353,12 @@ export default async function AgentsPage({ searchParams }: Props) {
       {approvedSubmissions.length > 0 && (
         <section className="mt-12">
           <div className="mb-6">
-            <span className="section-eyebrow">User-Submitted</span>
+            <span className="section-eyebrow">{t('agents.userSubmitted', lang)}</span>
             <h2 className="text-xl font-bold text-white tracking-[-0.02em] mt-2">
-              用户上传的 Agent
+              {t('agents.userSubmitted.title', lang)}
             </h2>
             <p className="text-sm text-slate-300 mt-1">
-              来自社区提交并通过审核的智能体，可直接在市场中查看和调用。
+              {t('agents.userSubmitted.desc', lang)}
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -378,7 +381,7 @@ export default async function AgentsPage({ searchParams }: Props) {
                 >
                   <div className="absolute top-3 right-3 flex items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-950/50 text-emerald-300 border border-emerald-700">
-                      用户上传
+                      {t('agents.userSubmitted.badge', lang)}
                     </span>
                   </div>
 
@@ -395,12 +398,12 @@ export default async function AgentsPage({ searchParams }: Props) {
                       {sub.riskLevel}
                     </span>
                     <span className="badge-surface">
-                      已上架
+                      {t('agents.status.listed', lang)}
                     </span>
                   </div>
 
                   <p className="text-xs text-slate-500 mt-3">
-                    上架时间: {new Date(sub.updatedAt).toLocaleDateString('zh-CN', {
+                    {t('agents.listedDate', lang)} {new Date(sub.updatedAt).toLocaleDateString('zh-CN', {
                       year: 'numeric',
                       month: '2-digit',
                       day: '2-digit',
@@ -416,9 +419,9 @@ export default async function AgentsPage({ searchParams }: Props) {
       {/* Agent Suites */}
       <section className="mt-16">
         <div className="mb-6">
-          <span className="section-eyebrow">Suites</span>
-          <h2 className="text-xl font-bold text-white tracking-[-0.02em] mt-2">智能体系列</h2>
-          <p className="text-sm text-slate-300 mt-1">按业务场景打包的智能体组合，协同工作效果更佳。</p>
+          <span className="section-eyebrow">{t('agents.suites', lang)}</span>
+          <h2 className="text-xl font-bold text-white tracking-[-0.02em] mt-2">{t('agents.suites.title', lang)}</h2>
+          <p className="text-sm text-slate-300 mt-1">{t('agents.suites.desc', lang)}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
           <div className="premium-card p-5 border-l-4 track-accent-ai">
@@ -426,23 +429,23 @@ export default async function AgentsPage({ searchParams }: Props) {
               <svg className="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
               </svg>
-              <h3 className="text-sm font-semibold text-white">AI 开发治理套件</h3>
+              <h3 className="text-sm font-semibold text-white">{t('agents.suite.aiDev', lang)}</h3>
             </div>
             <ul className="space-y-2 text-sm text-slate-300">
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-indigo-400 shrink-0" />
-                Claude Code 工单审查 Agent
+                {t('agent.name.workorder', lang)}
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-indigo-400 shrink-0" />
-                Commit 审查 Agent
+                {t('agent.name.commit', lang)}
               </li>
             </ul>
             <a
               href="/agents?category=ai-workflow-dev"
               className="inline-flex items-center gap-1 text-xs text-indigo-400 hover:text-indigo-300 mt-3 transition-colors"
             >
-              查看全部 AI 工作流智能体 &rarr;
+              {t('agents.viewAll', lang)} {t('track.aiWorkflow', lang)} &rarr;
             </a>
           </div>
 
@@ -451,27 +454,27 @@ export default async function AgentsPage({ searchParams }: Props) {
               <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
               </svg>
-              <h3 className="text-sm font-semibold text-white">商务文档套件</h3>
+              <h3 className="text-sm font-semibold text-white">{t('agents.suite.docs', lang)}</h3>
             </div>
             <ul className="space-y-2 text-sm text-slate-300">
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
-                合同风险摘要 Agent
+                {t('agent.name.contract', lang)}
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
-                报价对比 Agent
+                {t('agent.name.quote', lang)}
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-emerald-400 shrink-0" />
-                会议纪要行动项 Agent
+                {t('agent.name.meeting', lang)}
               </li>
             </ul>
             <a
               href="/agents?category=docs-business"
               className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 mt-3 transition-colors"
             >
-              查看全部文档与商务智能体 &rarr;
+              {t('agents.viewAll', lang)} {t('track.docsBusiness', lang)} &rarr;
             </a>
           </div>
 
@@ -480,27 +483,27 @@ export default async function AgentsPage({ searchParams }: Props) {
               <svg className="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
               </svg>
-              <h3 className="text-sm font-semibold text-white">销售与内容增长套件</h3>
+              <h3 className="text-sm font-semibold text-white">{t('agents.suite.sales', lang)}</h3>
             </div>
             <ul className="space-y-2 text-sm text-slate-300">
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
-                小红书内容策划 Agent
+                {t('agent.name.xiaohongshu', lang)}
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
-                销售跟进 Agent
+                {t('agent.name.sales', lang)}
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
-                客服工单分流 Agent
+                {t('agent.name.ticket', lang)}
               </li>
             </ul>
             <a
               href="/agents?category=sales-support"
               className="inline-flex items-center gap-1 text-xs text-amber-400 hover:text-amber-300 mt-3 transition-colors"
             >
-              查看全部销售与客服智能体 &rarr;
+              {t('agents.viewAll', lang)} {t('track.salesSupport', lang)} &rarr;
             </a>
           </div>
         </div>

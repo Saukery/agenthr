@@ -1,17 +1,21 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { t, type Lang } from '@/lib/i18n';
 
 export default function AccountPage() {
+  const lang = (cookies().get('lang')?.value as Lang) || 'zh';
+
   const stats = [
-    { label: '我的 Agent 数', value: '3', icon: '🤖' },
-    { label: '我的上传数', value: '5', icon: '📦' },
-    { label: '我的订单', value: '12', icon: '📋' },
-    { label: '我的下载', value: '28', icon: '⬇️' },
+    { label: t('account.stats.agents', lang), value: '3', icon: '🤖' },
+    { label: t('account.stats.uploads', lang), value: '5', icon: '📦' },
+    { label: t('account.stats.orders', lang), value: '12', icon: '📋' },
+    { label: t('account.stats.downloads', lang), value: '28', icon: '⬇️' },
   ];
 
   const quickLinks = [
-    { label: '我的评价', href: '/account/reviews', desc: '查看和管理您的评价记录' },
-    { label: '我的上传', href: '/submit', desc: '管理您上传的 Agent 包' },
-    { label: 'API Keys', href: '/developers/api-keys', desc: '管理您的 API 密钥' },
+    { label: t('account.myReviews', lang), href: '/account/reviews', desc: t('account.myReviewsDesc', lang) },
+    { label: t('account.myUploads', lang), href: '/submit', desc: t('account.myUploadsDesc', lang) },
+    { label: t('account.apiKeys', lang), href: '/developers/api-keys', desc: t('account.apiKeysDesc', lang) },
   ];
 
   return (
@@ -21,12 +25,12 @@ export default function AccountPage() {
       <section className="reveal-section">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <span className="section-eyebrow">Mock 账户</span>
-            <h1 className="section-title">我的控制台 / My Dashboard</h1>
+            <span className="section-eyebrow">{t('account.eyebrow', lang)}</span>
+            <h1 className="section-title">{t('account.title', lang)}</h1>
             <p className="section-subtitle">Demo User (demo@agenthr.dev)</p>
           </div>
           <Link href="/auth/sign-in" className="btn-ghost text-xs">
-            切换账户
+            {t('account.switchAccount', lang)}
           </Link>
         </div>
       </section>
@@ -40,7 +44,7 @@ export default function AccountPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
               <p className="text-sm text-slate-300">
-                <strong className="text-amber-300">Mock 演示账户</strong> &mdash; 当前所有数据均为模拟数据，仅供功能演示。正式上线后将连接真实数据源。
+                <strong className="text-amber-300">{t('account.mockNoticeStrong', lang)}</strong> &mdash; {t('account.mockNotice', lang)}
               </p>
             </div>
           </div>
@@ -49,7 +53,7 @@ export default function AccountPage() {
 
       {/* Stats Cards */}
       <section className="reveal-section">
-        <h2 className="text-lg font-semibold text-white mb-4">概览 / Overview</h2>
+        <h2 className="text-lg font-semibold text-white mb-4">{t('account.overview', lang)}</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 card-stagger">
           {stats.map((s) => (
             <div key={s.label} className="card-outer card-reveal">
@@ -65,7 +69,7 @@ export default function AccountPage() {
 
       {/* Quick Links */}
       <section className="reveal-section">
-        <h2 className="text-lg font-semibold text-white mb-4">快捷入口 / Quick Links</h2>
+        <h2 className="text-lg font-semibold text-white mb-4">{t('account.quickLinks', lang)}</h2>
         <div className="grid md:grid-cols-3 gap-3 card-stagger">
           {quickLinks.map((link) => (
             <Link key={link.label} href={link.href}>
@@ -73,7 +77,7 @@ export default function AccountPage() {
                 <div className="card-inner">
                   <h3 className="text-white font-medium text-sm mb-1">{link.label}</h3>
                   <p className="text-xs text-slate-400">{link.desc}</p>
-                  <div className="mt-3 text-xs text-indigo-400">&rarr; 前往</div>
+                  <div className="mt-3 text-xs text-indigo-400">&rarr; {t('account.go', lang)}</div>
                 </div>
               </div>
             </Link>
@@ -84,11 +88,11 @@ export default function AccountPage() {
       {/* Footer Nav */}
       <section className="reveal-section">
         <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400">
-          <Link href="/agents" className="hover:text-white transition-colors">浏览市场</Link>
+          <Link href="/agents" className="hover:text-white transition-colors">{t('account.browseMarket', lang)}</Link>
           <span className="text-white/[0.06]">/</span>
-          <Link href="/developers/api-keys" className="hover:text-white transition-colors">API Keys</Link>
+          <Link href="/developers/api-keys" className="hover:text-white transition-colors">{t('account.apiKeys', lang)}</Link>
           <span className="text-white/[0.06]">/</span>
-          <Link href="/auth/sign-in" className="hover:text-white transition-colors">登录</Link>
+          <Link href="/auth/sign-in" className="hover:text-white transition-colors">{t('account.signIn', lang)}</Link>
         </div>
       </section>
 

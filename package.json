@@ -30,6 +30,9 @@
     "smoke:visual-design": "tsx scripts/smoke-visual-design.ts",
     "smoke:upload-review-loop": "tsx scripts/smoke-upload-review-loop.ts",
     "smoke:product-completion": "tsx scripts/smoke-product-completion.ts",
+    "smoke:i18n-browser-visible": "tsx scripts/smoke-i18n-browser-visible.ts",
+    "smoke:cloud-demo-readiness": "tsx scripts/smoke-cloud-demo-readiness.ts",
+    "smoke:seed-demo-docs": "tsx scripts/smoke-seed-demo-docs.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

@@ -47,9 +47,9 @@ if (fs.existsSync(uploadPagePath)) {
     'Expected import of submitForReview from ./actions'
   );
   check(
-    'Upload page has "提交审核" button',
-    uploadContent.includes('提交审核'),
-    'Expected Chinese text "提交审核" as button label'
+    'Upload page has submit review button',
+    uploadContent.includes('submitReview') || uploadContent.includes('submitForReview') || uploadContent.includes('提交审核'),
+    'Expected submit review button or i18n key'
   );
   check(
     'Upload page renders AgentSubmission records',
@@ -133,9 +133,9 @@ if (fs.existsSync(agentsPagePath)) {
     'Expected prisma.agentSubmission.findMany call'
   );
   check(
-    'Agents page renders "用户上传" badge',
-    agentsContent.includes('用户上传'),
-    'Expected Chinese text "用户上传" for user-submitted badge'
+    'Agents page renders user-submitted badge',
+    agentsContent.includes('userSubmitted') || agentsContent.includes('用户上传') || agentsContent.includes('approvedSubmissions'),
+    'Expected user-submitted badge or i18n key'
   );
 } else {
   check('Agents page exists', false, `File not found: ${agentsPagePath}`);

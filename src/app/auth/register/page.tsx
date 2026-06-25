@@ -1,11 +1,21 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { t, type Lang } from '@/lib/i18n';
 
 export default function RegisterPage() {
-  const userTypes = ['个人', '公司', '开发者', '创作者'] as const;
+  const lang = (cookies().get('lang')?.value as Lang) || 'zh';
+
+  const userTypes = [
+    t('auth.userType.individual', lang),
+    t('auth.userType.company', lang),
+    t('auth.userType.developer', lang),
+    t('auth.userType.creator', lang),
+  ] as const;
+
   const purposes = [
-    { value: 'upload', label: '想上传 Agent' },
-    { value: 'purchase', label: '想购买 Agent' },
-    { value: 'api', label: '想 API 调用' },
+    { value: 'upload', label: t('auth.register.purpose.upload', lang) },
+    { value: 'purchase', label: t('auth.register.purpose.purchase', lang) },
+    { value: 'api', label: t('auth.register.purpose.api', lang) },
   ] as const;
 
   return (
@@ -13,10 +23,10 @@ export default function RegisterPage() {
 
       {/* Header */}
       <section className="reveal-section text-center">
-        <span className="section-eyebrow">Demo Account</span>
-        <h1 className="section-title">注册 / Register</h1>
+        <span className="section-eyebrow">{t('auth.register.eyebrow', lang)}</span>
+        <h1 className="section-title">{t('auth.register.title', lang)}</h1>
         <p className="section-subtitle mx-auto">
-          创建您的 AgentHR 演示账户。
+          {t('auth.register.subtitle', lang)}
         </p>
       </section>
 
@@ -26,7 +36,7 @@ export default function RegisterPage() {
           <div className="card-inner space-y-6">
             {/* User Type */}
             <fieldset>
-              <legend className="block text-sm text-slate-300 mb-3">用户类型 / User Type</legend>
+              <legend className="block text-sm text-slate-300 mb-3">{t('auth.register.userType', lang)}</legend>
               <div className="flex flex-wrap gap-2">
                 {userTypes.map((type) => (
                   <label
@@ -36,7 +46,7 @@ export default function RegisterPage() {
                     <input
                       type="radio"
                       name="userType"
-                      defaultChecked={type === '个人'}
+                      defaultChecked={type === t('auth.userType.individual', lang)}
                       className="accent-indigo-500"
                       readOnly
                     />
@@ -48,7 +58,7 @@ export default function RegisterPage() {
 
             {/* Email */}
             <div>
-              <label className="block text-sm text-slate-300 mb-1.5">邮箱 / Email</label>
+              <label className="block text-sm text-slate-300 mb-1.5">{t('auth.register.email', lang)}</label>
               <input
                 type="email"
                 placeholder="your@email.com"
@@ -59,7 +69,7 @@ export default function RegisterPage() {
 
             {/* Purpose */}
             <fieldset>
-              <legend className="block text-sm text-slate-300 mb-3">注册目的 / Purpose</legend>
+              <legend className="block text-sm text-slate-300 mb-3">{t('auth.register.purpose', lang)}</legend>
               <div className="space-y-2">
                 {purposes.map((p) => (
                   <label
@@ -83,7 +93,7 @@ export default function RegisterPage() {
               disabled
               className="btn-primary w-full justify-center opacity-50 cursor-not-allowed"
             >
-              注册 / Register
+              {t('auth.register.button', lang)}
             </button>
           </div>
         </div>
@@ -98,7 +108,7 @@ export default function RegisterPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
               <p className="text-sm text-slate-300">
-                当前为演示账户系统。不保存真实密码，不处理真实用户隐私。
+                {t('auth.register.mockNotice', lang)}
               </p>
             </div>
           </div>
@@ -108,9 +118,9 @@ export default function RegisterPage() {
       {/* Sign In Link */}
       <section className="reveal-section text-center">
         <p className="text-sm text-slate-400">
-          已有账户？
+          {t('auth.register.hasAccount', lang)}
           <Link href="/auth/sign-in" className="text-indigo-400 hover:text-indigo-300 ml-1 transition-colors">
-            登录
+            {t('auth.register.signIn', lang)}
           </Link>
         </p>
       </section>

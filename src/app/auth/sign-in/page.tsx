@@ -1,15 +1,19 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { t, type Lang } from '@/lib/i18n';
 
 export default function SignInPage() {
+  const lang = (cookies().get('lang')?.value as Lang) || 'zh';
+
   return (
     <div className="max-w-lg mx-auto space-y-8">
 
       {/* Header */}
       <section className="reveal-section text-center">
-        <span className="section-eyebrow">Demo Account</span>
-        <h1 className="section-title">登录 / Sign In</h1>
+        <span className="section-eyebrow">{t('auth.signIn.eyebrow', lang)}</span>
+        <h1 className="section-title">{t('auth.signIn.title', lang)}</h1>
         <p className="section-subtitle mx-auto">
-          使用演示账户快速体验 AgentHR 平台功能。
+          {t('auth.signIn.subtitle', lang)}
         </p>
       </section>
 
@@ -19,7 +23,7 @@ export default function SignInPage() {
           <div className="card-inner space-y-6">
             {/* Email */}
             <div>
-              <label className="block text-sm text-slate-300 mb-1.5">邮箱 / Email</label>
+              <label className="block text-sm text-slate-300 mb-1.5">{t('auth.signIn.email', lang)}</label>
               <input
                 type="email"
                 placeholder="your@email.com"
@@ -30,7 +34,7 @@ export default function SignInPage() {
 
             {/* Password */}
             <div>
-              <label className="block text-sm text-slate-300 mb-1.5">密码 / Password</label>
+              <label className="block text-sm text-slate-300 mb-1.5">{t('auth.signIn.password', lang)}</label>
               <input
                 type="password"
                 placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
@@ -44,7 +48,7 @@ export default function SignInPage() {
               disabled
               className="btn-primary w-full justify-center opacity-50 cursor-not-allowed"
             >
-              Sign In
+              {t('auth.signIn.button', lang)}
             </button>
 
             {/* Divider */}
@@ -53,7 +57,7 @@ export default function SignInPage() {
                 <div className="w-full border-t border-white/[0.06]" />
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-[#111118] px-3 text-slate-500">or</span>
+                <span className="bg-[#111118] px-3 text-slate-500">{t('auth.signIn.or', lang)}</span>
               </div>
             </div>
 
@@ -62,7 +66,7 @@ export default function SignInPage() {
               href="/account"
               className="btn-ghost w-full justify-center text-indigo-300 border-indigo-500/20 hover:border-indigo-500/40"
             >
-              继续为 Demo 用户
+              {t('auth.signIn.demoUser', lang)}
             </Link>
           </div>
         </div>
@@ -77,7 +81,7 @@ export default function SignInPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
               <p className="text-sm text-slate-300">
-                当前为演示账户系统。不保存真实密码，不处理真实用户隐私。
+                {t('auth.signIn.mockNotice', lang)}
               </p>
             </div>
           </div>
@@ -87,9 +91,9 @@ export default function SignInPage() {
       {/* Register Link */}
       <section className="reveal-section text-center">
         <p className="text-sm text-slate-400">
-          没有账户？
+          {t('auth.signIn.noAccount', lang)}
           <Link href="/auth/register" className="text-indigo-400 hover:text-indigo-300 ml-1 transition-colors">
-            注册
+            {t('auth.signIn.register', lang)}
           </Link>
         </p>
       </section>
