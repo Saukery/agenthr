@@ -115,7 +115,7 @@ export default async function SubmissionsPage({ searchParams }: Props) {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="section-title text-2xl font-bold text-white">
-            Submission Review Queue
+            审核队列 / Submission Review Queue
           </h1>
           <p className="section-subtitle text-sm text-slate-300 mt-1">
             共 <strong>{totalCount}</strong> 个提交

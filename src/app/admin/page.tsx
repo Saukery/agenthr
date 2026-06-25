@@ -36,12 +36,19 @@ const SECTIONS = [
 ];
 
 export default async function AdminPage() {
-  const [agentCount, realCount, submissionCount, purchaseCount, runCount] = await Promise.all([
+  const [
+    agentCount, realCount, submissionCount, purchaseCount, runCount,
+    pendingCount, approvedCount, rejectedCount, blockedCount,
+  ] = await Promise.all([
     prisma.agent.count(),
     prisma.agent.count({ where: { isRealPackageAvailable: true } }),
     prisma.agentSubmission.count(),
     prisma.purchase.count(),
     prisma.agentRun.count(),
+    prisma.agentSubmission.count({ where: { status: 'NEEDS_REVIEW' } }),
+    prisma.agentSubmission.count({ where: { status: 'APPROVED' } }),
+    prisma.agentSubmission.count({ where: { status: 'REJECTED' } }),
+    prisma.agentSubmission.count({ where: { riskLevel: { in: ['R3', 'R4'] } } }),
   ]);
 
   return (
@@ -76,6 +83,26 @@ export default async function AdminPage() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Submission Stats Breakdown */}
+      <div className="card-outer border-indigo-700/30">
+        <div className="card-inner">
+          <h2 className="text-sm font-semibold text-slate-200 tracking-wide mb-4">提交审核状态 / Submission Stats</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              { label: '待审核', value: pendingCount, color: 'text-indigo-300' },
+              { label: '已批准', value: approvedCount, color: 'text-emerald-300' },
+              { label: '已驳回', value: rejectedCount, color: 'text-red-300' },
+              { label: 'R3/R4 已屏蔽', value: blockedCount, color: 'text-purple-300' },
+            ].map((s) => (
+              <div key={s.label} className="bg-white/[0.04] rounded-lg border border-white/[0.06] text-center py-3">
+                <div className={`text-lg font-bold ${s.color}`}>{s.value}</div>
+                <div className="text-[13px] text-slate-400 mt-0.5">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="space-y-8">

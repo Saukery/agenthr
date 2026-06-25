@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { DEMO_API_KEYS } from '@/lib/demo-api-keys';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
@@ -7,15 +7,8 @@ export const metadata: Metadata = {
   description: 'Manage your AgentHR mock API keys.',
 };
 
-export default async function ApiKeysPage() {
-  const apiKeys = await prisma.apiKeyMock.findMany({
-    include: {
-      developer: {
-        select: { name: true, handle: true },
-      },
-    },
-    orderBy: { createdAt: 'desc' },
-  });
+export default function ApiKeysPage() {
+  const apiKeys = DEMO_API_KEYS;
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
@@ -69,6 +62,17 @@ export default async function ApiKeysPage() {
         </div>
       </section>
 
+      {/* Demo Notice */}
+      <section className="reveal-section">
+        <div className="card-outer border-indigo-500/20">
+          <div className="card-inner">
+            <p className="text-xs text-indigo-300 leading-relaxed">
+              These are demo keys. No real authentication. All calls return mock data.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Keys List */}
       <section className="reveal-section">
         {apiKeys.length === 0 ? (
@@ -92,63 +96,48 @@ export default async function ApiKeysPage() {
                     <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Scopes</th>
                     <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Status</th>
                     <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Created</th>
-                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Developer</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {apiKeys.map((key) => {
-                    let scopes: string[] = [];
-                    try {
-                      scopes = JSON.parse(key.scopesJson);
-                    } catch {
-                      scopes = [];
-                    }
-
-                    return (
-                      <tr key={key.id} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
-                        <td className="px-5 py-3.5">
-                          <span className="text-sm font-medium text-white">{key.label}</span>
-                        </td>
-                        <td className="px-5 py-3.5">
-                          <code className="text-xs font-mono bg-white/[0.05] text-slate-300 px-2 py-1 rounded">
-                            {key.keyPrefix}...{key.keyHashMock.slice(-6)}
-                          </code>
-                        </td>
-                        <td className="px-5 py-3.5">
-                          <div className="flex flex-wrap gap-1">
-                            {scopes.length > 0 ? (
-                              scopes.map((s) => (
-                                <span key={s} className="badge-surface text-[10px]">{s}</span>
-                              ))
-                            ) : (
-                              <span className="text-xs text-slate-500">none</span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-5 py-3.5">
-                          {key.status === 'ACTIVE' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-500/[0.10] text-green-300 border border-green-500/[0.14]">
-                              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                              ACTIVE
-                            </span>
+                  {apiKeys.map((key) => (
+                    <tr key={key.id} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
+                      <td className="px-5 py-3.5">
+                        <span className="text-sm font-medium text-white">{key.label}</span>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <code className="text-xs font-mono bg-white/[0.05] text-slate-300 px-2 py-1 rounded">
+                          {key.prefix}{key.hash}
+                        </code>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <div className="flex flex-wrap gap-1">
+                          {key.scopes.length > 0 ? (
+                            key.scopes.map((s) => (
+                              <span key={s} className="badge-surface text-[10px]">{s}</span>
+                            ))
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-red-500/[0.10] text-red-300 border border-red-500/[0.14]">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                              REVOKED
-                            </span>
+                            <span className="text-xs text-slate-500">none</span>
                           )}
-                        </td>
-                        <td className="px-5 py-3.5">
-                          <span className="text-sm text-slate-400">
-                            {key.createdAt.toLocaleDateString('zh-CN')}
+                        </div>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        {key.status === 'ACTIVE' ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-500/[0.10] text-green-300 border border-green-500/[0.14]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                            ACTIVE
                           </span>
-                        </td>
-                        <td className="px-5 py-3.5">
-                          <span className="text-sm text-slate-400">{key.developer.name}</span>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-red-500/[0.10] text-red-300 border border-red-500/[0.14]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                            REVOKED
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <span className="text-sm text-slate-400">{key.created}</span>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

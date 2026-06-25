@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { DEMO_USAGE } from '@/lib/demo-api-keys';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
@@ -7,20 +7,11 @@ export const metadata: Metadata = {
   description: 'View your mock usage and billing for AgentHR agent runtime.',
 };
 
-export default async function UsagePage() {
-  // Fetch first developer's balance and usage
-  const developer = await prisma.developerAccount.findFirst({
-    include: {
-      balances: true,
-      usageLogs: {
-        orderBy: { createdAt: 'desc' },
-        take: 50,
-      },
-    },
-    orderBy: { createdAt: 'asc' },
-  });
-
-  const balance = developer?.balances[0] ?? null;
+export default function UsagePage() {
+  const usage = DEMO_USAGE;
+  const successRate = usage.totalCalls > 0
+    ? ((usage.succeededCalls / usage.totalCalls) * 100).toFixed(1)
+    : '0.0';
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
@@ -37,52 +28,51 @@ export default async function UsagePage() {
         <p className="section-subtitle">监控您的 mock Agent 运行时用量。</p>
       </section>
 
-      {/* Balance Card */}
+      {/* Call Stats Cards */}
       <section className="reveal-section">
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-4 gap-4">
           <div className="card-outer">
             <div className="card-inner text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">余额</p>
-              <p className="text-3xl font-bold text-white">
-                {balance ? `¥${(balance.balanceCents / 100).toFixed(2)}` : '¥0.00'}
-              </p>
-              <p className="text-xs text-slate-500 mt-1">CNY</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">总调用次数</p>
+              <p className="text-3xl font-bold text-white">{usage.totalCalls}</p>
+              <p className="text-xs text-slate-500 mt-1">Total Calls</p>
             </div>
           </div>
           <div className="card-outer">
             <div className="card-inner text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">月调用次数</p>
-              <p className="text-3xl font-bold text-white">
-                {balance ? balance.monthlyIncludedRuns : '100'}
-              </p>
-              <p className="text-xs text-slate-500 mt-1">每月包含</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">成功</p>
+              <p className="text-3xl font-bold text-green-400">{usage.succeededCalls}</p>
+              <p className="text-xs text-slate-500 mt-1">Succeeded</p>
             </div>
           </div>
           <div className="card-outer">
             <div className="card-inner text-center">
-              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">剩余调用次数</p>
-              <p className="text-3xl font-bold text-white">
-                {balance
-                  ? Math.max(0, balance.monthlyIncludedRuns - balance.usedRunsThisMonth)
-                  : '0'}
-              </p>
-              <p className="text-xs text-slate-500 mt-1">本月剩余</p>
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">失败</p>
+              <p className="text-3xl font-bold text-red-400">{usage.failedCalls}</p>
+              <p className="text-xs text-slate-500 mt-1">Failed</p>
+            </div>
+          </div>
+          <div className="card-outer">
+            <div className="card-inner text-center">
+              <p className="text-xs text-slate-400 uppercase tracking-[0.08em] mb-1">成功率</p>
+              <p className="text-3xl font-bold text-indigo-400">{successRate}%</p>
+              <p className="text-xs text-slate-500 mt-1">Success Rate</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Usage Log Table */}
+      {/* Recent Calls Table */}
       <section className="reveal-section">
-        <h2 className="text-lg font-semibold text-white mb-4">用量日志</h2>
-        {!developer || developer.usageLogs.length === 0 ? (
+        <h2 className="text-lg font-semibold text-white mb-4">最近调用</h2>
+        {usage.recentCalls.length === 0 ? (
           <div className="card-outer">
             <div className="card-inner py-12 text-center">
               <svg className="w-10 h-10 text-slate-500 mx-auto mb-3" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
               </svg>
-              <p className="text-sm text-slate-400">暂无用量日志。</p>
-              <p className="text-xs text-slate-500 mt-1">通过 API 调用 Agent 后，用量日志将显示在此处。</p>
+              <p className="text-sm text-slate-400">暂无调用记录。</p>
+              <p className="text-xs text-slate-500 mt-1">通过 API 调用 Agent 后，调用记录将显示在此处。</p>
             </div>
           </div>
         ) : (
@@ -91,40 +81,44 @@ export default async function UsagePage() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-white/[0.06]">
-                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Event</th>
-                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Amount</th>
-                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Date</th>
+                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Timestamp</th>
+                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Agent</th>
+                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Status</th>
+                    <th className="text-left text-xs font-medium text-slate-400 uppercase tracking-[0.05em] px-5 py-3">Cost (cents)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {developer.usageLogs.map((log) => (
-                    <tr key={log.id} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
+                  {usage.recentCalls.map((call, i) => (
+                    <tr key={i} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
+                      <td className="px-5 py-3.5">
+                        <span className="text-sm text-slate-400 font-mono text-xs">{call.timestamp}</span>
+                      </td>
                       <td className="px-5 py-3.5">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-500/[0.10] text-indigo-300 border border-indigo-500/[0.14]">
-                          {log.eventType}
+                          {call.agent}
                         </span>
                       </td>
                       <td className="px-5 py-3.5">
-                        <span className="text-sm text-slate-300 font-mono">
-                          {log.amountCents >= 0 ? '+' : ''}
-                          {log.amountCents} credits
-                        </span>
+                        {call.status === 'succeeded' ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-500/[0.10] text-green-300 border border-green-500/[0.14]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                            succeeded
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-red-500/[0.10] text-red-300 border border-red-500/[0.14]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                            failed
+                          </span>
+                        )}
                       </td>
                       <td className="px-5 py-3.5">
-                        <span className="text-sm text-slate-400">
-                          {log.createdAt.toLocaleString('zh-CN')}
-                        </span>
+                        <span className="text-sm text-slate-300 font-mono">{call.costCents}</span>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            {developer.usageLogs.length === 50 && (
-              <div className="px-5 py-3 border-t border-white/[0.04]">
-                <p className="text-xs text-slate-500">显示最近 50 条记录</p>
-              </div>
-            )}
           </div>
         )}
       </section>
@@ -138,7 +132,7 @@ export default async function UsagePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
               <p className="text-sm text-slate-300">
-                <strong className="text-amber-300">Mock 账单</strong> &mdash; 无真实费用。此处显示的所有余额和用量数据均为 mock/模拟，用于集成测试。不涉及真实支付或账单。
+                <strong className="text-amber-300">Mock 用量</strong> &mdash; 无真实费用。此处显示的所有用量数据均为 mock/模拟，用于集成测试。不涉及真实支付或账单。
               </p>
             </div>
           </div>

@@ -39,6 +39,10 @@
     "seed:neon-demo": "tsx scripts/seed-neon-demo.ts",
     "smoke:postgres-schema-switch": "tsx scripts/smoke-postgres-schema-switch.ts",
     "smoke:staging-deploy-runbook": "tsx scripts/smoke-staging-deploy-runbook.ts",
+    "smoke:account-product-shell": "tsx scripts/smoke-account-product-shell.ts",
+    "smoke:developer-api-key-usage": "tsx scripts/smoke-developer-api-key-usage.ts",
+    "smoke:runtime-runs-loop": "tsx scripts/smoke-runtime-runs-loop.ts",
+    "smoke:admin-review-console": "tsx scripts/smoke-admin-review-console.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

@@ -1,15 +1,24 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { t, type Lang } from '@/lib/i18n';
+import { DEMO_USER } from '@/lib/demo-user';
 
 export default function AccountPage() {
   const lang = (cookies().get('lang')?.value as Lang) || 'zh';
+  const isZh = lang === 'zh';
+
+  const userTypeLabels: { key: string; zh: string; en: string }[] = [
+    { key: 'buyer', zh: '购买者', en: 'Buyer' },
+    { key: 'developer', zh: '开发者', en: 'Developer' },
+  ];
 
   const stats = [
-    { label: t('account.stats.agents', lang), value: '3', icon: '🤖' },
-    { label: t('account.stats.uploads', lang), value: '5', icon: '📦' },
-    { label: t('account.stats.orders', lang), value: '12', icon: '📋' },
-    { label: t('account.stats.downloads', lang), value: '28', icon: '⬇️' },
+    { label: t('account.stats.agents', lang), value: '3', icon: '🤖', href: '/agents' },
+    { label: t('account.stats.uploads', lang), value: '5', icon: '📦', href: '/submit/upload' },
+    { label: t('account.stats.orders', lang), value: '12', icon: '📋', href: '/dashboard/purchases' },
+    { label: t('account.stats.downloads', lang), value: '28', icon: '⬇️', href: '/dashboard/downloads' },
+    { label: 'API Keys', value: '2', icon: '🔑', href: '/developers/api-keys' },
+    { label: isZh ? '待审核' : 'My Reviews', value: '4', icon: '📝', href: '/account/reviews' },
   ];
 
   const quickLinks = [
@@ -21,13 +30,24 @@ export default function AccountPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-8">
 
-      {/* Header */}
+      {/* Header / User Profile */}
       <section className="reveal-section">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <span className="section-eyebrow">{t('account.eyebrow', lang)}</span>
-            <h1 className="section-title">{t('account.title', lang)}</h1>
-            <p className="section-subtitle">Demo User (demo@agenthr.dev)</p>
+            <h1 className="section-title">{DEMO_USER.nameZh} / {DEMO_USER.nameEn}</h1>
+            <p className="section-subtitle">{DEMO_USER.email}</p>
+            {/* User type badges */}
+            <div className="flex flex-wrap gap-2 mt-3">
+              {userTypeLabels.map((ut) => (
+                <span
+                  key={ut.key}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-500/[0.12] text-indigo-300 border border-indigo-500/[0.18]"
+                >
+                  {isZh ? ut.zh : ut.en}
+                </span>
+              ))}
+            </div>
           </div>
           <Link href="/auth/sign-in" className="btn-ghost text-xs">
             {t('account.switchAccount', lang)}
@@ -51,18 +71,20 @@ export default function AccountPage() {
         </div>
       </section>
 
-      {/* Stats Cards */}
+      {/* Stats Cards with Links */}
       <section className="reveal-section">
         <h2 className="text-lg font-semibold text-white mb-4">{t('account.overview', lang)}</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 card-stagger">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 card-stagger">
           {stats.map((s) => (
-            <div key={s.label} className="card-outer card-reveal">
-              <div className="card-inner text-center py-6">
-                <div className="text-3xl mb-2">{s.icon}</div>
-                <div className="text-2xl font-bold text-white tracking-[-0.02em]">{s.value}</div>
-                <div className="text-[13px] text-slate-400 mt-1">{s.label}</div>
+            <Link key={s.label} href={s.href}>
+              <div className="card-outer card-reveal card-hover">
+                <div className="card-inner text-center py-6">
+                  <div className="text-3xl mb-2">{s.icon}</div>
+                  <div className="text-2xl font-bold text-white tracking-[-0.02em]">{s.value}</div>
+                  <div className="text-[13px] text-slate-400 mt-1">{s.label}</div>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
