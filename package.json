@@ -35,6 +35,7 @@
     "smoke:seed-demo-docs": "tsx scripts/smoke-seed-demo-docs.ts",
     "smoke:product-completeness-audit": "tsx scripts/smoke-product-completeness-audit.ts",
     "smoke:vercel-neon-demo-preflight": "tsx scripts/smoke-vercel-neon-demo-preflight.ts",
+    "smoke:neon-postgres-migration-prep": "tsx scripts/smoke-neon-postgres-migration-prep.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
