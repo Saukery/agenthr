@@ -156,3 +156,49 @@ This document is a **plan only**. No seed script is created or modified.
 The existing `prisma/seed.ts` will be used for Neon seeding when migration is executed. If a dedicated demo seed script is needed later, create `scripts/seed-neon-demo.ts` following Option B, with safety checks as described above.
 
 To avoid risk to the local `prisma/dev.db`, no script changes are made in this task.
+
+## 8. Implemented: scripts/seed-neon-demo.ts
+
+A dedicated dry-run demo seed script has been created at `scripts/seed-neon-demo.ts`.
+
+### Behavior
+
+| Mode | Trigger | Action |
+|------|---------|--------|
+| **Dry-run (default)** | `pnpm seed:neon-demo` | Prints what would be created; no database writes |
+| **Write** | `AGENTHR_SEED_WRITE=1 pnpm seed:neon-demo` | Writes to database at DATABASE_URL |
+
+### Safety Guards
+
+- Default mode is dry-run only — no database interaction
+- Requires `DATABASE_URL` to be set AND start with `postgres://` or `postgresql://` for write mode
+- Requires `AGENTHR_SEED_WRITE=1` environment variable for write mode
+- The script NEVER prints or logs the value of `DATABASE_URL`
+- Clean exit codes: 0 = success (dry-run or write), non-zero = error
+
+### Seed Data
+
+- 1 demo creator: "AgentHR Demo Developer" (handle: `agenthr-demo-dev`)
+- 3 demo submissions with varying statuses:
+  - `APPROVED` — "Customer Support Agent v2" (with ReviewDecision)
+  - `NEEDS_REVIEW` — "Code Review Assistant" (with ValidationIssues)
+  - `REJECTED` — "System Command Executor" (with Blocker issues, ReviewDecision)
+- No real user data, no secrets, no credentials
+
+### Usage
+
+```bash
+# Dry run (default, safe)
+pnpm seed:neon-demo
+
+# Write to Neon (requires proper setup)
+AGENTHR_SEED_WRITE=1 pnpm seed:neon-demo
+```
+
+### Prerequisite for Write Mode
+
+The Prisma client must be generated from the Postgres schema before writing:
+
+```bash
+prisma generate --schema=prisma/schema.postgres.prisma
+```

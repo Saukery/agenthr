@@ -179,3 +179,80 @@ git status   # confirm no .env, no dev.db staged
 - `prisma/dev.db` must **NEVER** be committed
 - `DATABASE_URL` must **NEVER** be committed in `.env`
 - Neon connection strings should only exist in Vercel environment variables or a local `.env` that is gitignored
+
+## 9. Draft Schema: prisma/schema.postgres.prisma
+
+A Postgres-compatible schema draft has been created as a separate file to preserve local SQLite development:
+
+```
+prisma/
+  schema.prisma             # SQLite — local development (unchanged)
+  schema.postgres.prisma    # Postgres — Neon demo draft
+  postgres-migrations/
+    000_init_postgres.sql   # Initial migration SQL (generated from schema.postgres.prisma)
+```
+
+### Purpose
+
+- `schema.postgres.prisma` mirrors the main schema with `provider = "postgresql"` and `env("DATABASE_URL")`
+- Includes `directUrl = env("DIRECT_URL")` for Prisma Migrate compatibility with Neon's PgBouncer
+- Never used for local development — local SQLite workflow is unchanged
+- Serves as the reference schema for Neon deployment
+
+### Migration SQL Draft
+
+- Path: `prisma/postgres-migrations/000_init_postgres.sql`
+- Contains all `CREATE TABLE`, `CREATE INDEX`, `ALTER TABLE ... ADD FOREIGN KEY` statements
+- Generated from `schema.postgres.prisma` using Prisma's `migrate diff` or manual translation
+- Stored alongside the Postgres schema draft for review before deployment
+
+### Key Differences from SQLite Schema
+
+| Aspect | SQLite (schema.prisma) | Postgres (schema.postgres.prisma) |
+|--------|----------------------|-----------------------------------|
+| `provider` | `sqlite` | `postgresql` |
+| `url` | `"file:./dev.db"` | `env("DATABASE_URL")` |
+| `directUrl` | Not used | `env("DIRECT_URL")` |
+| Migration path | `prisma/migrations/` (auto-generated) | `prisma/postgres-migrations/` (draft) |
+
+## 10. Safe Deployment Order
+
+When deploying to Neon, execute steps in this order:
+
+1. **Create Neon project** — via Neon Console (free tier, 0.5 GB)
+2. **Set DATABASE_URL** — as Vercel environment variable (never committed)
+3. **Review migration SQL** — inspect `prisma/postgres-migrations/000_init_postgres.sql` for correctness
+4. **Generate Prisma client** — `prisma generate --schema=prisma/schema.postgres.prisma`
+5. **Migrate deploy** — `prisma migrate deploy` against Neon (via directUrl)
+6. **Seed demo data** — `AGENTHR_SEED_WRITE=1 pnpm seed:neon-demo` (dry-run first)
+7. **Deploy to Vercel** — with DATABASE_URL and DIRECT_URL env vars set
+8. **Update DNS** — point domain to Vercel deployment
+
+### Pre-Deployment Checklist
+
+- [ ] Neon project created and accessible
+- [ ] DATABASE_URL set in Vercel (not committed)
+- [ ] DIRECT_URL set in Vercel (not committed)
+- [ ] Migration SQL reviewed
+- [ ] Dry-run seed executed (no errors)
+- [ ] Admin endpoints protected or disabled
+
+## 11. Task Scope Notes
+
+This document and associated files were prepared with the following constraints:
+
+- **No connection to real Neon** — no Neon project was created, no connection string was generated
+- **No DNS modification** — no domain records were changed
+- **No secrets committed** — no .env files, connection strings, API keys, or tokens were committed
+- **No schema swap** — main `prisma/schema.prisma` remains SQLite; local demo is unaffected
+- **No production deployment** — this is a reference document and draft only
+- **No real user data** — all seed data is demo-only
+
+### Admin Protection Requirement
+
+Before Neon go-live, the following admin protections must be implemented:
+
+- Review and gate admin endpoints (`/admin/*`) — add authentication or IP whitelist
+- Disable admin write operations if the demo is publicly accessible
+- Consider adding a read-only mode for the demo deployment
+- Ensure no real admin credentials are exposed through the demo
