@@ -1,12 +1,19 @@
 import Link from 'next/link';
-import { SAMPLE_PACKAGES } from '@/lib/submission-samples';
+import { SAMPLE_PACKAGES, resolveSamplePath } from '@/lib/submission-samples';
 import { prisma } from '@/lib/prisma';
 import { submitForReview } from './actions';
+import { validateAgentPackage } from '@/lib/package-validator';
+import type { AgentPackageValidationResult } from '@/lib/package-schema';
 import { cookies } from 'next/headers';
 import { t, type Lang } from '@/lib/i18n';
 
-export default async function UploadPage() {
+interface Props { searchParams: Promise<{ validate?: string }>; }
+
+export default async function UploadPage({ searchParams }: Props) {
   const lang = (cookies().get('lang')?.value as Lang) || 'zh';
+  const params = await searchParams;
+  const validatedSlug = params.validate || null;
+
   const recentUploads = await prisma.uploadedPackage.findMany({
     orderBy: { createdAt: 'desc' }, take: 10,
   });
@@ -48,8 +55,13 @@ export default async function UploadPage() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {SAMPLE_PACKAGES.map((pkg) => (
-            <div key={pkg.slug} className="card-outer">
+          {SAMPLE_PACKAGES.map((pkg) => {
+            const isSelected = validatedSlug === pkg.slug;
+            const pkgPath = isSelected ? resolveSamplePath(pkg.slug) : null;
+            const result: AgentPackageValidationResult | null = pkgPath ? validateAgentPackage(pkgPath) : null;
+
+            return (
+            <div key={pkg.slug} className={`card-outer ${isSelected ? 'border-indigo-500/30' : ''}`}>
               <div className="card-inner space-y-3">
                 <div className="flex items-start justify-between">
                   <div>
@@ -64,20 +76,49 @@ export default async function UploadPage() {
                 <div className="flex items-center gap-2">
                   <span className="badge-surface">{pkg.role}</span>
                 </div>
+
+                {/* Step 1: Validate */}
                 <div className="pt-3 border-t border-white/[0.06] space-y-2">
-                  <p className="text-xs text-slate-400">{t('upload.submitDesc', lang)}</p>
-                  <form action={submitForReview}>
-                    <input type="hidden" name="slug" value={pkg.slug} />
+                  <form method="GET">
+                    <input type="hidden" name="validate" value={pkg.slug} />
                     <button type="submit" className="btn-primary text-sm w-full justify-center">
-                      {t('upload.submitReview', lang)}
+                      {t('upload.startValidation', lang)}
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
                     </button>
                   </form>
-                  <p className="text-xs text-slate-500">{t('upload.afterSubmit', lang)}</p>
                 </div>
+
+                {/* Step 2: Show result + submit if passed */}
+                {isSelected && result && (
+                  <div className="space-y-2 pt-3 border-t border-white/[0.06]">
+                    {result.pass ? (
+                      <>
+                        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-950/50 border border-emerald-700/40 text-xs text-emerald-300">
+                          ✅ {t('upload.validationPassed', lang)} — {result.stats.errors}E / {result.stats.warnings}W / {result.stats.infos}I
+                        </div>
+                        <form action={submitForReview}>
+                          <input type="hidden" name="slug" value={pkg.slug} />
+                          <button type="submit" className="btn-primary text-sm w-full justify-center bg-emerald-600 hover:bg-emerald-500">
+                            {t('upload.submitReview', lang)}
+                            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
+                          </button>
+                        </form>
+                        <p className="text-xs text-slate-500">{t('upload.afterSubmit', lang)}</p>
+                      </>
+                    ) : (
+                      <div className="space-y-1.5">
+                        <div className="px-3 py-2 rounded-lg bg-red-950/50 border border-red-700/40 text-xs text-red-300">
+                          ❌ {t('upload.validationFailed', lang)} — {result.stats.errors}E / {result.stats.warnings}W
+                        </div>
+                        <p className="text-xs text-slate-500">{t('upload.fixAndRetry', lang)}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

@@ -246,16 +246,7 @@ export default function HomePage() {
               <span className="text-xs font-semibold text-rose-400 uppercase tracking-wider">{t('home.preview.before', lang)}</span>
             </div>
             <div className="text-xs text-slate-400 leading-relaxed font-mono whitespace-pre-wrap">
-{`合同编号：HT2024-0891
-甲方：北京创新科技有限公司
-乙方：上海数据服务有限公司
-项目：企业级数据中台建设
-金额：人民币贰佰捌拾万元整
-付款：合同签订后预付30%
-      验收后支付70%
-交付：合同签订后90个工作日内
-违约金：每逾期一日，按合同总价的
-        0.1%支付`}
+{t('home.preview.beforeContentFull', lang)}
             </div>
           </div>
           {/* After: structured output */}
@@ -265,32 +256,24 @@ export default function HomePage() {
               <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">{t('home.preview.after', lang)}</span>
             </div>
             <div className="text-xs leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-slate-500 w-16">合同编号</span>
-                <span className="text-white">HT2024-0891</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-slate-500 w-16">签约方</span>
-                <span className="text-white">北京创新科技 vs 上海数据服务</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-slate-500 w-16">金额</span>
-                <span className="text-white">&#165;2,800,000.00</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-slate-500 w-16">付款</span>
-                <span className="text-white">30% 预付 / 70% 验收后付</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-slate-500 w-16">交付</span>
-                <span className="text-white">90 个工作日</span>
-              </div>
+              {[
+                { label: t('home.preview.field1Label', lang), value: t('home.preview.field1Value', lang) },
+                { label: t('home.preview.field2Label', lang), value: t('home.preview.field2Value', lang) },
+                { label: t('home.preview.field3Label', lang), value: t('home.preview.field3Value', lang) },
+                { label: t('home.preview.field4Label', lang), value: t('home.preview.field4Value', lang) },
+                { label: t('home.preview.field5Label', lang), value: t('home.preview.field5Value', lang) },
+              ].map(f => (
+                <div key={f.label} className="flex items-center gap-2">
+                  <span className="text-slate-500 w-16">{f.label}</span>
+                  <span className="text-white">{f.value}</span>
+                </div>
+              ))}
               <div className="pt-2 mt-2 border-t border-amber-500/20">
-                <div className="text-amber-400 font-semibold mb-1">&#9888;&#65039; 风险点</div>
+                <div className="text-amber-400 font-semibold mb-1">&#9888;&#65039; {t('home.preview.riskFlags', lang)}</div>
                 <ul className="space-y-1 text-amber-300/80">
-                  <li>&#9656; 付款节点仅 2 个，验收标准未明确</li>
-                  <li>&#9656; 违约金 0.1%/日，低于行业惯例 0.3%–0.5%</li>
-                  <li>&#9656; 无知识产权归属条款</li>
+                  <li>&#9656; {t('home.preview.risk1', lang)}</li>
+                  <li>&#9656; {t('home.preview.risk2', lang)}</li>
+                  <li>&#9656; {t('home.preview.risk3', lang)}</li>
                 </ul>
               </div>
             </div>
