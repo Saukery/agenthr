@@ -36,6 +36,7 @@
     "smoke:product-completeness-audit": "tsx scripts/smoke-product-completeness-audit.ts",
     "smoke:vercel-neon-demo-preflight": "tsx scripts/smoke-vercel-neon-demo-preflight.ts",
     "smoke:neon-postgres-migration-prep": "tsx scripts/smoke-neon-postgres-migration-prep.ts",
+    "smoke:staging-postgres-schema": "tsx scripts/smoke-staging-postgres-schema.ts",
     "seed:neon-demo": "tsx scripts/seed-neon-demo.ts",
     "smoke:postgres-schema-switch": "tsx scripts/smoke-postgres-schema-switch.ts",
     "smoke:staging-deploy-runbook": "tsx scripts/smoke-staging-deploy-runbook.ts",

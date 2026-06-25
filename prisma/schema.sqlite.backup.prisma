@@ -1,0 +1,440 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// ─── Agent: 核心实体 ───────────────────────────────────────────
+model Agent {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String
+  description String
+  avatarUrl   String?
+  price       String   @default("Free")
+  status      String   @default("active") // active | coming_soon | disabled
+
+  // 分类关联
+  roleId      String
+  industryId  String
+  riskLevelId String
+
+  role        Role      @relation(fields: [roleId], references: [id])
+  industry    Industry  @relation(fields: [industryId], references: [id])
+  riskLevel   RiskLevel @relation(fields: [riskLevelId], references: [id])
+
+  // 多对多：工具
+  tools AgentTool[]
+
+  // Real package metadata
+  sourceType           String   @default("MOCK") // MOCK|REAL_PACKAGE
+  packagePath          String?
+  isRealPackageAvailable Boolean @default(false)
+
+  // 购买
+  purchases Purchase[]
+
+  // 下载授权
+  downloadGrants DownloadGrant[]
+
+  // 元数据
+  highlights String         // 亮点列表 (JSON string)
+  useCases   String         // 适用场景 (markdown)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}
+
+// ─── Role: 通用岗位 ────────────────────────────────────────────
+model Role {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  nameZh      String
+  description String
+  icon        String?
+  agents      Agent[]
+}
+
+// ─── Industry: 行业 ─────────────────────────────────────────────
+model Industry {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  name           String
+  nameZh         String
+  description    String
+  icon           String?
+  complianceNote String? // 合规提示（金融/医疗/法律行业必须填写）
+  agents         Agent[]
+}
+
+// ─── Tool: 工具/平台 ────────────────────────────────────────────
+model Tool {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  nameZh      String
+  description String
+  icon        String?
+  agents      AgentTool[]
+}
+
+// ─── AgentTool: Agent-工具 多对多 ────────────────────────────────
+model AgentTool {
+  id      String @id @default(cuid())
+  agentId String
+  toolId  String
+  agent   Agent  @relation(fields: [agentId], references: [id])
+  tool    Tool   @relation(fields: [toolId], references: [id])
+
+  @@unique([agentId, toolId])
+}
+
+// ─── RiskLevel: 风险等级 ─────────────────────────────────────────
+model RiskLevel {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  code           String  @unique // R0, R1, R2, R3, R4
+  name           String
+  nameZh         String
+  description    String
+  color          String  // hex color for badge
+  availableForMVP Boolean @default(true) // R3/R4 = false
+  agents         Agent[]
+}
+
+// ─── Creator: 创作者 ────────────────────────────────────────────
+model Creator {
+  id        String   @id @default(cuid())
+  name      String
+  handle    String   @unique
+  bio       String?
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  submissions AgentSubmission[]
+}
+
+// ─── AgentSubmission: 提交审核 ───────────────────────────────────
+model AgentSubmission {
+  id                String   @id @default(cuid())
+  title             String
+  creatorId         String
+  packagePath       String
+  manifestJson      String   // JSON string of agent.yaml contents
+  status            String   @default("DRAFT") // DRAFT|VALIDATING|NEEDS_REVIEW|APPROVED|REJECTED|NEEDS_CHANGES
+  riskLevel         String   // R0-R4
+  validationSummaryJson String? // JSON summary of validation result
+  reviewNotes       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  creator     Creator            @relation(fields: [creatorId], references: [id])
+  issues      ValidationIssue[]
+  versions    AgentPackageVersion[]
+  decisions   ReviewDecision[]
+}
+
+// ─── AgentPackageVersion: 包版本 ────────────────────────────────
+model AgentPackageVersion {
+  id               String   @id @default(cuid())
+  submissionId     String
+  version          String
+  manifestJson     String
+  packagePath      String
+  checksum         String?
+  validationStatus String   @default("PENDING") // PENDING|PASSED|FAILED
+  createdAt        DateTime @default(now())
+
+  submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
+
+// ─── ValidationIssue: 校验问题 ──────────────────────────────────
+model ValidationIssue {
+  id           String   @id @default(cuid())
+  submissionId String
+  severity     String   // INFO|WARNING|ERROR|BLOCKER
+  code         String   // e.g. "MISSING_REQUIRED_FIELD"
+  message      String
+  filePath     String?
+  createdAt    DateTime @default(now())
+
+  submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
+
+// ─── MockUser: 模拟用户 ───────────────────────────────────────
+model MockUser {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  purchases Purchase[]
+  grants   DownloadGrant[]
+}
+
+// ─── Purchase: 购买订单 ────────────────────────────────────────
+model Purchase {
+  id                    String    @id @default(cuid())
+  userId                String
+  agentId               String
+  agentPackageVersionId String?
+  orderNo               String    @unique
+  amountCny             Float
+  currency              String    @default("CNY")
+  status                String    @default("PENDING")
+  paymentProvider       String?
+  paymentMode           String    @default("mock")
+  createdAt             DateTime  @default(now())
+  paidAt                DateTime?
+  updatedAt             DateTime  @updatedAt
+  user     MockUser         @relation(fields: [userId], references: [id])
+  agent    Agent            @relation(fields: [agentId], references: [id])
+  grant    DownloadGrant?
+  licenses LicenseKey[]
+}
+
+// ─── DownloadGrant: 下载授权 ───────────────────────────────────
+model DownloadGrant {
+  id          String    @id @default(cuid())
+  purchaseId  String    @unique
+  userId      String
+  agentId     String
+  packagePath String
+  status      String    @default("ACTIVE")
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  purchase Purchase @relation(fields: [purchaseId], references: [id])
+  user     MockUser @relation(fields: [userId], references: [id])
+  agent    Agent    @relation(fields: [agentId], references: [id])
+}
+
+// ─── LicenseKey: 授权密钥 ─────────────────────────────────────
+model LicenseKey {
+  id         String   @id @default(cuid())
+  purchaseId String
+  key        String   @unique
+  status     String   @default("ACTIVE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  purchase Purchase @relation(fields: [purchaseId], references: [id])
+}
+
+// ─── PaymentIntentMock: Mock 支付意图 ──────────────────────────
+model PaymentIntentMock {
+  id        String   @id @default(cuid())
+  orderNo   String   @unique
+  userId    String
+  agentId   String
+  amountCny Float
+  status    String   @default("CREATED")
+  provider  String   @default("mock")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── DeveloperAccount: 开发者账户 ─────────────────────────────
+model DeveloperAccount {
+  id        String   @id @default(cuid())
+  name      String
+  handle    String   @unique
+  email     String
+  company   String?
+  status    String   @default("ACTIVE")  // ACTIVE|SUSPENDED|PENDING
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  apiKeys   ApiKeyMock[]
+  balances  CreditBalance[]
+  runs      AgentRun[]
+  usageLogs UsageLog[]
+}
+
+// ─── ApiKeyMock: Mock API 密钥 ────────────────────────────────
+model ApiKeyMock {
+  id          String    @id @default(cuid())
+  developerId String
+  keyPrefix   String    // "aghr_mock_"
+  keyHashMock String
+  label       String
+  status      String    @default("ACTIVE")  // ACTIVE|REVOKED
+  scopesJson  String    // JSON array of scopes
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+  developer   DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── CreditBalance: 信用余额 ──────────────────────────────────
+model CreditBalance {
+  id                 String   @id @default(cuid())
+  developerId        String
+  balanceCents       Int      @default(0)
+  currency           String   @default("CNY")
+  monthlyIncludedRuns Int     @default(100)
+  usedRunsThisMonth  Int      @default(0)
+  updatedAt          DateTime @updatedAt
+  developer          DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── AgentRun: Agent 执行记录 ─────────────────────────────────
+model AgentRun {
+  id            String    @id @default(cuid())
+  developerId   String
+  agentId       String
+  apiKeyId      String?
+  runId         String    @unique
+  status        String    @default("QUEUED")  // QUEUED|RUNNING|SUCCEEDED|FAILED|BLOCKED
+  inputSummary  String?
+  outputPreview String?
+  riskLevel     String
+  costCents     Int       @default(0)
+  latencyMs     Int       @default(0)
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+  developer     DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── UsageLog: 使用日志 ───────────────────────────────────────
+model UsageLog {
+  id          String   @id @default(cuid())
+  developerId String
+  agentRunId  String?
+  eventType   String   // "agent_call"|"agent_search"|"run_created"|"billing"
+  amountCents Int      @default(0)
+  metadataJson String?
+  createdAt   DateTime @default(now())
+  developer   DeveloperAccount @relation(fields: [developerId], references: [id])
+}
+
+// ─── UploadedPackage: 上传包 ─────────────────────────────────
+model UploadedPackage {
+  id                   String    @id @default(cuid())
+  submissionId         String?
+  originalFilename     String
+  storedFilename       String
+  storagePath          String
+  extractedPath        String?
+  checksum             String
+  sizeBytes            Int
+  status               String    @default("UPLOADED")
+  validationResultJson String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  artifacts            PackageArtifact[]
+}
+
+// ─── DownloadEvent: 下载事件 ─────────────────────────────────
+model DownloadEvent {
+  id              String   @id @default(cuid())
+  downloadGrantId String?
+  purchaseId      String?
+  userId          String?
+  agentId         String?
+  packagePath     String
+  status          String   @default("PREVIEWED")
+  ipAddressMock   String?
+  userAgentMock   String?
+  createdAt       DateTime @default(now())
+}
+
+// ─── PackageArtifact: 包产物 ─────────────────────────────────
+model PackageArtifact {
+  id                  String   @id @default(cuid())
+  agentPackageVersionId String?
+  uploadedPackageId   String?
+  artifactType        String
+  filename            String
+  storagePath         String
+  checksum            String
+  sizeBytes           Int
+  createdAt           DateTime @default(now())
+  uploadedPackage     UploadedPackage? @relation(fields: [uploadedPackageId], references: [id])
+}
+
+// ─── PaymentProviderConfigMock ──────────────────────────────
+model PaymentProviderConfigMock {
+  id              String   @id @default(cuid())
+  provider        String   // MOCK|ALIPAY_SANDBOX|WECHAT_PAY_FUTURE|BALANCE_FUTURE
+  mode            String   @default("sandbox")
+  appIdMock       String?
+  gatewayUrlMock  String?
+  returnUrlMock   String?
+  notifyUrlMock   String?
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ─── PaymentTransaction ─────────────────────────────────────
+model PaymentTransaction {
+  id                 String    @id @default(cuid())
+  purchaseId         String?
+  paymentIntentId    String?
+  orderNo            String
+  provider           String
+  mode               String    @default("sandbox")
+  tradeNoMock        String?
+  amountCny          Float
+  currency           String    @default("CNY")
+  status             String    @default("CREATED")
+  requestPayloadJson  String?
+  responsePayloadJson String?
+  createdAt          DateTime  @default(now())
+  paidAt             DateTime?
+  updatedAt          DateTime  @updatedAt
+  events             PaymentEvent[]
+}
+
+// ─── PaymentEvent ───────────────────────────────────────────
+model PaymentEvent {
+  id                    String   @id @default(cuid())
+  transactionId         String?
+  orderNo               String
+  provider              String
+  eventType             String   // RETURN|NOTIFY|MANUAL_SYNC|REFUND_NOTIFY
+  eventPayloadJson      String?
+  signatureVerifiedMock Boolean  @default(false)
+  status                String   @default("RECEIVED") // RECEIVED|VERIFIED|REJECTED|PROCESSED
+  createdAt             DateTime @default(now())
+  transaction           PaymentTransaction? @relation(fields: [transactionId], references: [id])
+}
+
+// ─── PaymentRefundMock ──────────────────────────────────────
+model PaymentRefundMock {
+  id            String   @id @default(cuid())
+  transactionId String
+  orderNo       String
+  amountCny     Float
+  reason        String?
+  status        String   @default("CREATED") // CREATED|PROCESSED|FAILED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ─── RuntimePlan: 运行时套餐 ──────────────────────────────────
+model RuntimePlan {
+  id          String   @id @default(cuid())
+  name        String
+  priceCents  Int
+  monthlyRuns Int
+  overageCents Int
+  featuresJson String  // JSON array
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── ReviewDecision: 审核决定 ───────────────────────────────────
+model ReviewDecision {
+  id           String   @id @default(cuid())
+  submissionId String
+  reviewerName String
+  decision     String   // APPROVE|REJECT|NEEDS_CHANGES
+  notes        String?
+  createdAt    DateTime @default(now())
+
+  submission AgentSubmission @relation(fields: [submissionId], references: [id])
+}
