@@ -1,11 +1,27 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { prisma } from '@/lib/prisma';
 import { t, type Lang } from '@/lib/i18n';
 import { DEMO_USER } from '@/lib/demo-user';
 
-export default function AccountPage() {
+export default async function AccountPage() {
   const lang = (cookies().get('lang')?.value as Lang) || 'zh';
   const isZh = lang === 'zh';
+
+  // Query real counts from DB (using same mockUser pattern as dashboard pages)
+  const user = await prisma.mockUser.findFirst({
+    orderBy: { createdAt: 'asc' },
+  });
+
+  let purchaseCount = 0;
+  let downloadCount = 0;
+  let uploadCount = 0;
+
+  if (user) {
+    purchaseCount = await prisma.purchase.count({ where: { userId: user.id } });
+    downloadCount = await prisma.downloadGrant.count({ where: { userId: user.id } });
+    uploadCount = await prisma.uploadedPackage.count();
+  }
 
   const userTypeLabels: { key: string; zh: string; en: string }[] = [
     { key: 'buyer', zh: '购买者', en: 'Buyer' },
@@ -13,10 +29,10 @@ export default function AccountPage() {
   ];
 
   const stats = [
-    { label: t('account.stats.agents', lang), value: '3', icon: '🤖', href: '/agents' },
-    { label: t('account.stats.uploads', lang), value: '5', icon: '📦', href: '/submit/upload' },
-    { label: t('account.stats.orders', lang), value: '12', icon: '📋', href: '/dashboard/purchases' },
-    { label: t('account.stats.downloads', lang), value: '28', icon: '⬇️', href: '/dashboard/downloads' },
+    { label: t('account.stats.agents', lang), value: '58', icon: '🤖', href: '/agents' },
+    { label: t('account.stats.uploads', lang), value: `${uploadCount}`, icon: '📦', href: '/submit/upload' },
+    { label: t('account.stats.orders', lang), value: `${purchaseCount}`, icon: '📋', href: '/dashboard/purchases' },
+    { label: t('account.stats.downloads', lang), value: `${downloadCount}`, icon: '⬇️', href: '/dashboard/downloads' },
     { label: 'API Keys', value: '2', icon: '🔑', href: '/developers/api-keys' },
     { label: isZh ? '待审核' : 'My Reviews', value: '4', icon: '📝', href: '/account/reviews' },
   ];

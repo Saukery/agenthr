@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 
 interface Props {
   params: Promise<{ agent: string }>;
+  searchParams: Promise<{ orderNo?: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -13,19 +14,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     where: { slug },
     select: { name: true },
   });
-  if (!agent) return { title: 'Payment Success — AgentHR' };
+  if (!agent) return { title: 'Purchase Success — AgentHR' };
   return {
-    title: `Payment Success — ${agent.name} — AgentHR`,
+    title: `Purchase Success — ${agent.name} — AgentHR`,
   };
 }
 
-function generateMockOrderNo(): string {
-  const seq = String(Math.floor(Math.random() * 9999)).padStart(4, '0');
-  return `ORD-2026-${seq}`;
-}
-
-export default async function CheckoutSuccessPage({ params }: Props) {
+export default async function CheckoutSuccessPage({ params, searchParams }: Props) {
   const { agent: slug } = await params;
+  const { orderNo } = await searchParams;
+
   const agent = await prisma.agent.findUnique({
     where: { slug },
     select: { id: true, name: true, price: true, slug: true },
@@ -33,8 +31,19 @@ export default async function CheckoutSuccessPage({ params }: Props) {
 
   if (!agent) notFound();
 
-  const mockOrderNo = generateMockOrderNo();
-  const mockAmount = agent.price;
+  // Try to find the Purchase record from DB
+  const purchase = orderNo
+    ? await prisma.purchase.findUnique({
+        where: { orderNo },
+        include: { grant: true, licenses: true },
+      })
+    : null;
+
+  const displayOrderNo = purchase?.orderNo || orderNo || 'N/A';
+  const displayAmount = purchase
+    ? `${purchase.amountCny.toFixed(2)} ${purchase.currency}`
+    : agent.price;
+  const hasActiveGrant = purchase?.grant?.status === 'ACTIVE';
 
   return (
     <div className="max-w-xl mx-auto reveal-section">
@@ -49,17 +58,19 @@ export default async function CheckoutSuccessPage({ params }: Props) {
           </div>
 
           <h1 className="text-2xl font-bold text-white tracking-[-0.02em]">
-            Payment Successful
+            权益获取成功 / Purchase Successful
           </h1>
           <p className="text-slate-300 mt-2">
-            Your mock purchase of <strong className="text-white">{agent.name}</strong> has been processed.
+            <strong className="text-white">{agent.name}</strong> 已获得下载权益
+            <br />
+            <span className="text-sm">You have obtained download entitlement for {agent.name}.</span>
           </p>
 
           {/* Order Details */}
           <div className="mt-8 glass-panel p-5 text-left space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Order No.</span>
-              <span className="text-white font-mono">{mockOrderNo}</span>
+              <span className="text-white font-mono">{displayOrderNo}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Agent</span>
@@ -67,33 +78,43 @@ export default async function CheckoutSuccessPage({ params }: Props) {
             </div>
             <div className="flex items-center justify-between text-sm">
               <span className="text-slate-400">Amount</span>
-              <span className="text-white font-medium">{mockAmount}</span>
+              <span className="text-white font-medium">{displayAmount}</span>
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="text-slate-400">Status</span>
-              <span className="badge-brand text-[10px]">PAID (Mock)</span>
+              <span className="text-slate-400">下载权益 / Download Entitlement</span>
+              <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                hasActiveGrant
+                  ? 'bg-emerald-500/[0.10] text-emerald-300 border border-emerald-500/[0.14]'
+                  : 'bg-amber-500/[0.10] text-amber-300 border border-amber-500/[0.14]'
+              }`}>
+                {hasActiveGrant ? 'Active' : 'Pending'}
+              </span>
             </div>
           </div>
 
           {/* Action Links */}
           <div className="mt-8 flex items-center justify-center gap-3">
-            <Link href="/dashboard/purchases" className="btn-primary">
-              View Purchases
+            <Link href={`/orders/${displayOrderNo}`} className="btn-primary">
+              查看订单 / View Order
             </Link>
             <Link href="/dashboard/downloads" className="btn-ghost">
-              Downloads
+              我的下载 / My Downloads
+            </Link>
+            <Link href="/dashboard/purchases" className="btn-ghost">
+              我的订单 / My Purchases
             </Link>
           </div>
 
           {/* Mock Notice */}
           <div className="mt-6">
             <span className="badge-surface text-[10px]">
-              Mock Payment Success &mdash; No real transaction occurred
+              Mock Purchase &mdash; 当前为本地模拟支付，所有订单仅本地有效
             </span>
           </div>
           <p className="text-[11px] text-slate-400 mt-3">
-            This is a simulated payment flow. No real money has been charged.<br />
-            V0.4 will integrate Alipay Sandbox for sandbox payment testing.
+            This is a simulated purchase flow. No real money has been charged.
+            <br />
+            All order data is stored locally in SQLite.
           </p>
         </div>
       </div>

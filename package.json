@@ -42,7 +42,10 @@
     "smoke:account-product-shell": "tsx scripts/smoke-account-product-shell.ts",
     "smoke:developer-api-key-usage": "tsx scripts/smoke-developer-api-key-usage.ts",
     "smoke:runtime-runs-loop": "tsx scripts/smoke-runtime-runs-loop.ts",
+    "smoke:precloud-product-freeze": "tsx scripts/smoke-precloud-product-freeze.ts",
     "smoke:admin-review-console": "tsx scripts/smoke-admin-review-console.ts",
+    "smoke:purchase-entitlement-download": "tsx scripts/smoke-purchase-entitlement-download.ts",
+    "smoke:local-upload-storage": "tsx scripts/smoke-local-upload-storage.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

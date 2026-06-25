@@ -122,6 +122,49 @@ export default async function UploadPage({ searchParams }: Props) {
         </div>
       </div>
 
+      {/* ─── 本地上传 / Local Upload Section ───────────────────── */}
+      <div className="card-outer">
+        <div className="card-inner">
+          <h2 className="text-base font-semibold text-white">本地上传 / Local Upload</h2>
+          <p className="text-sm text-slate-300 mt-1">
+            选择本地 Agent package 文件进行上传。支持 .zip / .tar.gz 格式。
+          </p>
+
+          <div className="mt-4 space-y-3">
+            {/* Upload Tips */}
+            <div className="premium-card p-3">
+              <span className="text-xs text-indigo-400 font-bold">文件要求 / File Requirements</span>
+              <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                <li>• 支持格式: .zip, .tar.gz (仅限单文件上传)</li>
+                <li>• 最大 50MB 单个文件</li>
+                <li>• 必须包含 agent.yaml 清单文件</li>
+                <li>• 文件大小限制: 单个 Package 不超过 50MB</li>
+              </ul>
+            </div>
+
+            {/* Security Validation Notes */}
+            <div className="premium-card p-3 border-red-500/20">
+              <span className="text-xs text-red-400 font-bold">安全校验 / Security Validation</span>
+              <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                <li>• 禁止包含 .env 文件 — <span className="text-red-400">BLOCKED</span></li>
+                <li>• 禁止包含 API key / 密钥文件 — <span className="text-red-400">BLOCKED</span></li>
+                <li>• 禁止包含 private key (.pem, .key) — <span className="text-red-400">BLOCKED</span></li>
+                <li>• 系统将对上传文件进行静态安全扫描</li>
+                <li>• 所有上传存储在本地 storage/ 目录，不会上传至云端</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Upload size limit notice */}
+          <div className="mt-4 p-3 rounded-xl bg-amber-500/[0.04] border border-amber-500/[0.10]">
+            <p className="text-xs text-amber-400/80">
+              <strong className="text-amber-300">注意:</strong> 当前仅支持 Demo 模式下的白名单 Sample Package 上传。
+              真实文件上传功能将在后续版本中开放。所有上传数据仅存储在本地 SQLite 数据库中。
+            </p>
+          </div>
+        </div>
+      </div>
+
       {recentUploads.length > 0 && (
         <div>
           <span className="section-eyebrow">{t('upload.recentUploads', lang)}</span>
