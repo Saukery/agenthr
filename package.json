@@ -38,6 +38,7 @@
     "smoke:neon-postgres-migration-prep": "tsx scripts/smoke-neon-postgres-migration-prep.ts",
     "seed:neon-demo": "tsx scripts/seed-neon-demo.ts",
     "smoke:postgres-schema-switch": "tsx scripts/smoke-postgres-schema-switch.ts",
+    "smoke:staging-deploy-runbook": "tsx scripts/smoke-staging-deploy-runbook.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
