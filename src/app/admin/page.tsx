@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import { AdminDemoWarning } from '@/components/admin-demo-warning';
 
 const SECTIONS = [
   {
@@ -57,6 +58,8 @@ export default async function AdminPage() {
           <p className="text-sm text-amber-400/80 mt-1">此管理后台仅使用 mock 数据。无真实用户认证、无真实支付处理、无真实管理操作。所有数据为种子数据，仅供演示。</p>
         </div>
       </div>
+
+      <AdminDemoWarning />
 
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[

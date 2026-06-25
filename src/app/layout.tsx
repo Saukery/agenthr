@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { SiteNav } from '@/components/site-nav';
+import { DemoOnlyBanner } from '@/components/demo-only-banner';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={lang} className="bg-[#09090d]">
       <body className="min-h-screen flex flex-col">
+        <DemoOnlyBanner />
         <SiteNav lang={lang} />
         <main className="flex-1 max-w-7xl mx-auto px-6 pt-24 pb-20 w-full">{children}</main>
         <footer className="border-t border-white/[0.05]">
