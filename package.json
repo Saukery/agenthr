@@ -42,6 +42,8 @@
     "smoke:local-auth-admin-guard": "tsx scripts/smoke-local-auth-admin-guard.ts",
     "smoke:api-key-run-persistence": "tsx scripts/smoke-api-key-run-persistence.ts",
     "smoke:reviews-trust-layer": "tsx scripts/smoke-reviews-trust-layer.ts",
+    "smoke:english-browser-visible": "tsx scripts/smoke-english-browser-visible.ts",
+    "smoke:upload-browser-flow": "tsx scripts/smoke-upload-browser-flow.ts",
     "smoke:precloud-product-acceptance": "tsx scripts/smoke-precloud-product-acceptance.ts",
     "smoke:account-product-shell": "tsx scripts/smoke-account-product-shell.ts",
     "smoke:developer-api-key-usage": "tsx scripts/smoke-developer-api-key-usage.ts",

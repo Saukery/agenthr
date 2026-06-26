@@ -1,6 +1,8 @@
 import { DEMO_API_KEYS } from '@/lib/demo-api-keys';
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
+import { t, type Lang } from '@/lib/i18n';
 
 export const metadata: Metadata = {
   title: 'API 密钥 — AgentHR 开发者平台',
@@ -8,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ApiKeysPage() {
+  const lang = (cookies().get('lang')?.value as Lang) || 'zh';
   const apiKeys = DEMO_API_KEYS;
 
   return (
@@ -18,13 +21,13 @@ export default function ApiKeysPage() {
           href="/developers"
           className="text-sm text-slate-400 hover:text-white mb-4 inline-block transition-colors"
         >
-          &larr; 返回开发者平台
+          &larr; {t('dev.back', lang)}
         </Link>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <span className="section-eyebrow">开发者平台</span>
-            <h1 className="section-title">API 密钥</h1>
-            <p className="section-subtitle">管理您的 mock API 密钥，用于 Agent 运行时访问。</p>
+            <span className="section-eyebrow">{t('dev.title', lang)}</span>
+            <h1 className="section-title">{t('dev.apiKeys', lang)}</h1>
+            <p className="section-subtitle">{t('dev.subtitle', lang)}</p>
           </div>
           <div className="relative group">
             <button
@@ -35,7 +38,7 @@ export default function ApiKeysPage() {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
-              创建 API 密钥
+              {t('dev.createKey', lang)}
             </button>
             <div className="absolute opacity-0 group-hover:opacity-100 transition-opacity bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none">
               <div className="bg-slate-800 text-xs text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap border border-white/[0.08] shadow-lg">

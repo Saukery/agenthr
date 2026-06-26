@@ -75,14 +75,19 @@ export default async function SubmitPage({ searchParams }: Props) {
       </div>
 
       {/* CTA to upload */}
-      <div className="flex flex-wrap items-center gap-3">
-        <a href="/submit/upload" className="btn-primary">
-          {t('submit.startUpload', lang)}
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
-        </a>
-        <a href="/docs/ai-agent-instructions" className="btn-ghost">
-          {t('submit.aiInstructions', lang)}
-        </a>
+      <div className="card-outer mt-4">
+        <div className="card-inner space-y-3">
+          <p className="text-sm text-slate-300">{t('submit.uploadCtaDesc', lang)}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="/submit/upload" className="btn-primary">
+              {t('submit.startUpload', lang)}
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-black/10 text-xs">&rarr;</span>
+            </a>
+            <a href="/docs/ai-agent-instructions" className="btn-ghost">
+              {t('submit.aiInstructions', lang)}
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* Submission Flow */}
