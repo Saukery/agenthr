@@ -99,6 +99,37 @@ export default function RegisterPage() {
         </div>
       </section>
 
+      {/* Registration Success / Link to Account */}
+      <section className="reveal-section">
+        <div className="card-outer border-emerald-500/20">
+          <div className="card-inner">
+            <div className="flex items-start gap-3">
+              <svg className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <p className="text-sm text-slate-300">
+                  <strong className="text-emerald-300">
+                    {lang === 'zh' ? '演示账户注册成功' : 'Demo Account Registered'}
+                  </strong>
+                </p>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                  {lang === 'zh'
+                    ? '注册成功后，您可以直接前往个人中心查看和管理您的账户。'
+                    : 'After successful registration, go to your account page to manage your profile.'}
+                </p>
+                <Link
+                  href="/account"
+                  className="inline-block mt-3 text-xs text-indigo-400 hover:text-indigo-300 transition-colors"
+                >
+                  {lang === 'zh' ? '前往个人中心 →' : 'Go to Account →'}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Mock Notice */}
       <section className="reveal-section">
         <div className="card-outer border-amber-700/20">

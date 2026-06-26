@@ -428,6 +428,54 @@ model RuntimePlan {
   updatedAt   DateTime @updatedAt
 }
 
+// ─── User: 本地用户 ─────────────────────────────────────────
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String?
+  role         String    @default("BUYER")
+  userType     String    @default("BUYER")
+  passwordHash String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+}
+
+// ─── Session: 登录会话 ───────────────────────────────────────
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+// ─── Review: 用户评价 ───────────────────────────────────────
+model Review {
+  id         String   @id @default(cuid())
+  userId     String?
+  agentSlug  String
+  rating     Int
+  title      String?
+  body       String?
+  status     String   @default("PUBLISHED")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// ─── TrustMetric: 信任评分 ───────────────────────────────────
+model TrustMetric {
+  id                String   @id @default(cuid())
+  agentSlug         String   @unique
+  platformScore     Int      @default(0)
+  verifiedRuns      Int      @default(0)
+  verifiedPurchases Int      @default(0)
+  reviewCount       Int      @default(0)
+  avgRating         Float    @default(0)
+  updatedAt         DateTime @updatedAt
+}
+
 // ─── ReviewDecision: 审核决定 ───────────────────────────────────
 model ReviewDecision {
   id           String   @id @default(cuid())

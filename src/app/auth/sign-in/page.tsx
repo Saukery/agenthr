@@ -19,6 +19,14 @@ export default function SignInPage() {
 
       {/* Sign In Form */}
       <section className="reveal-section">
+        {/* Demo notice above form */}
+        <div className="mb-4 p-3 rounded-xl bg-indigo-500/[0.06] border border-indigo-500/[0.12]">
+          <p className="text-xs text-indigo-300 leading-relaxed text-center">
+            {lang === 'zh'
+              ? '当前为演示账户系统，不保存真实密码。点击下方继续使用演示账户。'
+              : 'Demo account system. No real passwords are stored. Continue as Demo User below.'}
+          </p>
+        </div>
         <div className="card-outer">
           <div className="card-inner space-y-6">
             {/* Email */}

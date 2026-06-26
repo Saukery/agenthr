@@ -344,7 +344,7 @@ export default async function SubmissionDetailPage({ params }: Props) {
       <div className="card-outer">
         <div className="card-inner space-y-3">
           <h2 className="text-sm font-semibold text-slate-200 tracking-wide">
-            Validation Results
+            验证结果 / Validation Results
             {submission.issues.length > 0 && (
               <span className="text-slate-400 font-normal ml-1">
                 ({submission.issues.length} issues)
@@ -389,7 +389,7 @@ export default async function SubmissionDetailPage({ params }: Props) {
       <div className="card-outer">
         <div className="card-inner space-y-3">
           <h2 className="text-sm font-semibold text-slate-200 tracking-wide">
-            Review History
+            审核日志 / Audit Log
             {submission.decisions.length > 0 && (
               <span className="text-slate-400 font-normal ml-1">
                 ({submission.decisions.length} decisions)

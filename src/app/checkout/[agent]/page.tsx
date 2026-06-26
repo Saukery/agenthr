@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { checkoutAction } from './actions';
 
 interface Props {
   params: Promise<{ agent: string }>;
@@ -146,20 +147,24 @@ export default async function CheckoutPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Pay Now Button + Mock Notice */}
+          {/* Purchase Section */}
           <div className="card-outer mt-4">
-            <div className="card-inner space-y-4">
-              <Link
-                href={`/checkout/${slug}/success`}
-                className="btn-primary w-full justify-center text-base"
-              >
-                Pay Now &mdash; {agent.price}
-              </Link>
-              <p className="text-[11px] text-slate-400 text-center">
-                Mock &mdash; No Real Payment. Clicking &quot;Pay Now&quot; simulates a successful transaction.
+            <div className="card-inner">
+              <h3 className="text-sm font-semibold text-slate-200 mb-2">确认获取权益 / Confirm Purchase</h3>
+              <p className="text-xs text-slate-400 mb-4">
+                当前为本地模拟支付，所有订单仅本地有效。
                 <br />
-                No real money will be charged. V0.4 will integrate Alipay Sandbox.
+                This is a local mock payment simulation. All orders are locally scoped.
               </p>
+              <form action={checkoutAction}>
+                <input type="hidden" name="slug" value={slug} />
+                <button
+                  type="submit"
+                  className="btn-primary w-full justify-center text-base"
+                >
+                  确认获取权益 / Confirm Purchase &mdash; {agent.price}
+                </button>
+              </form>
             </div>
           </div>
         </>

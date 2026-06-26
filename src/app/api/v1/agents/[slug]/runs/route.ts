@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { ok, err, validateMockAuth } from '@/lib/runtime-api';
+import { ok, err } from '@/lib/runtime-api';
+import { validateApiKey } from '@/lib/api-key-auth';
 
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
-  if (!validateMockAuth(request)) {
+  const apiKey = await validateApiKey(request.headers.get('Authorization'));
+  if (!apiKey) {
     return NextResponse.json(err('UNAUTHORIZED', 'Missing or invalid Authorization header. Use: Bearer aghr_mock_xxx'), { status: 401 });
   }
 
@@ -27,6 +29,28 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
   const runId = `run_mock_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const costCents = 15 + Math.floor(Math.random() * 30);
   const latencyMs = 800 + Math.floor(Math.random() * 2500);
+  const outputPreview = `Mock output for "${input.substring(0, 60)}..." — V0.4.1 mock runtime. No real LLM called.`;
+
+  // Persist AgentRun + UsageLog
+  try {
+    const now = new Date();
+    await prisma.agentRun.create({
+      data: {
+        runId, status: 'SUCCEEDED', agentId: agent.id, developerId: 'dev_001',
+        riskLevel: agent.riskLevel.code, costCents, latencyMs,
+        inputSummary: input.substring(0, 100),
+        outputPreview,
+        createdAt: now, completedAt: now,
+      },
+    });
+    await prisma.usageLog.create({
+      data: {
+        developerId: 'dev_001', agentRunId: runId,
+        eventType: 'agent_call', amountCents: costCents, createdAt: now,
+      },
+    });
+    await prisma.apiKeyMock.update({ where: { id: apiKey.id }, data: { lastUsedAt: now } });
+  } catch { /* non-critical: run/usage persistence */ }
 
   return NextResponse.json(ok({
     runId, status: 'SUCCEEDED',
