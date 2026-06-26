@@ -44,6 +44,8 @@
     "smoke:reviews-trust-layer": "tsx scripts/smoke-reviews-trust-layer.ts",
     "smoke:english-browser-visible": "tsx scripts/smoke-english-browser-visible.ts",
     "smoke:upload-browser-flow": "tsx scripts/smoke-upload-browser-flow.ts",
+    "smoke:browser-acceptance-critical": "tsx scripts/smoke-browser-acceptance-critical.ts",
+    "smoke:precloud-ux-hardening": "tsx scripts/smoke-precloud-ux-hardening.ts",
     "smoke:precloud-product-acceptance": "tsx scripts/smoke-precloud-product-acceptance.ts",
     "smoke:account-product-shell": "tsx scripts/smoke-account-product-shell.ts",
     "smoke:developer-api-key-usage": "tsx scripts/smoke-developer-api-key-usage.ts",
