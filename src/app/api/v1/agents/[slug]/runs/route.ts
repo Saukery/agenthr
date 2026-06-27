@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { ok, err } from '@/lib/runtime-api';
-import { validateApiKey } from '@/lib/api-key-auth';
+import { validateApiKey, DEMO_RUNTIME_KEY } from '@/lib/api-key-auth';
 
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const apiKey = await validateApiKey(request.headers.get('Authorization'));
@@ -32,6 +32,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
   const outputPreview = `Mock output for "${input.substring(0, 60)}..." — V0.4.1 mock runtime. No real LLM called.`;
 
   // Persist AgentRun + UsageLog
+  const isDemoRuntimeKey = request.headers.get('Authorization')?.slice(7).trim() === DEMO_RUNTIME_KEY;
   try {
     const now = new Date();
     await prisma.agentRun.create({
@@ -49,7 +50,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
         eventType: 'agent_call', amountCents: costCents, createdAt: now,
       },
     });
-    await prisma.apiKeyMock.update({ where: { id: apiKey.id }, data: { lastUsedAt: now } });
+    // Skip lastUsedAt update for demo runtime key (no DB record)
+    if (!isDemoRuntimeKey) {
+      await prisma.apiKeyMock.update({ where: { id: apiKey.id }, data: { lastUsedAt: now } });
+    }
   } catch { /* non-critical: run/usage persistence */ }
 
   return NextResponse.json(ok({
