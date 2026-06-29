@@ -12,6 +12,8 @@ const DOC_SECTIONS = [
     content: `
       <p>所有 API 请求需要在 <code>Authorization</code> 头中携带 mock API key。</p>
       <pre class="bg-white/[0.04] border border-white/[0.08] rounded-lg p-4 overflow-x-auto text-sm font-mono text-slate-300 mb-4">Authorization: Bearer aghr_mock_&lt;your-key&gt;</pre>
+      <p>Demo runtime key（无需 seed，始终可用）：</p>
+      <pre class="bg-white/[0.04] border border-green-500/10 rounded-lg p-4 overflow-x-auto text-sm font-mono text-green-300 mb-4">Authorization: Bearer aghr_mock_demo_key</pre>
       <p>Mock API key 可在 <a href="/developers/api-keys" class="text-indigo-400 hover:text-indigo-300 underline">API 密钥</a> 页面获取。当前所有调用均返回 mock 数据。</p>
       <p>缺少有效 <code>Bearer</code> token 的请求将返回 <code>401 未授权</code> 响应。</p>
     `,

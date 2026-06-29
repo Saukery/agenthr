@@ -1,4 +1,5 @@
 import { DEMO_API_KEYS } from '@/lib/demo-api-keys';
+import { DEMO_RUNTIME_KEY } from '@/lib/api-key-auth';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
@@ -11,7 +12,18 @@ export const metadata: Metadata = {
 
 export default function ApiKeysPage() {
   const lang = (cookies().get('lang')?.value as Lang) || 'zh';
-  const apiKeys = DEMO_API_KEYS;
+  const apiKeys = [
+    {
+      id: 'demo_runtime_key_001',
+      prefix: 'aghr_mock_',
+      hash: 'demo_key',
+      label: '🔑 Demo Runtime Key',
+      status: 'ACTIVE' as const,
+      scopes: ['read:agents', 'write:runs', 'read:usage'],
+      created: '2026-01-01',
+    },
+    ...DEMO_API_KEYS,
+  ];
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
@@ -72,6 +84,30 @@ export default function ApiKeysPage() {
             <p className="text-xs text-indigo-300 leading-relaxed">
               These are demo keys. No real authentication. All calls return mock data.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Demo Runtime Key Callout */}
+      <section className="reveal-section">
+        <div className="card-outer border-green-500/20">
+          <div className="card-inner">
+            <div className="flex items-start gap-3 mb-3">
+              <svg className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <div>
+                <h3 className="text-sm font-semibold text-green-300">Demo Runtime Key — 始终可用</h3>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                  无需数据库 seed 即可使用。在 <code>Authorization</code> 头中传入以下内容：
+                </p>
+              </div>
+            </div>
+            <div className="bg-black/40 border border-green-500/10 rounded-lg p-3">
+              <code className="text-sm font-mono text-green-300 break-all select-all">
+                Authorization: Bearer {DEMO_RUNTIME_KEY}
+              </code>
+            </div>
           </div>
         </div>
       </section>

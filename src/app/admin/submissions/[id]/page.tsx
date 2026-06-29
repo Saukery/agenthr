@@ -79,6 +79,15 @@ export default async function SubmissionDetailPage({ params }: Props) {
     // ignore parse errors
   }
 
+  // Parse validation summary for copy consistency with list page
+  let validationPassed: boolean | null = null;
+  try {
+    const vs = JSON.parse(submission.validationSummaryJson || '{}');
+    validationPassed = vs.passed === true;
+  } catch {
+    // ignore parse errors
+  }
+
   const renderStatusBadge = (s: string) => {
     const style = STATUS_STYLES[s] || STATUS_STYLES.DRAFT;
     return (
@@ -376,6 +385,19 @@ export default async function SubmissionDetailPage({ params }: Props) {
                   </div>
                 </div>
               ))}
+            </div>
+          ) : validationPassed === true ? (
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium bg-emerald-950/50 text-emerald-400 ring-1 ring-inset ring-white/[0.06]">PASS</span>
+              <p className="text-sm text-slate-400">Clean — No validation issues found</p>
+            </div>
+          ) : validationPassed === false ? (
+            <div className="flex items-start gap-2">
+              <span className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium bg-red-950/50 text-red-400 ring-1 ring-inset ring-white/[0.06] shrink-0 mt-0.5">FAIL</span>
+              <p className="text-sm text-slate-400">
+                No issue details available / 暂无详细问题
+                <span className="block text-xs text-slate-500 mt-0.5">Validation failed but no per-issue records were stored. Check the validation pipeline logs.</span>
+              </p>
             </div>
           ) : (
             <p className="text-sm text-slate-400">

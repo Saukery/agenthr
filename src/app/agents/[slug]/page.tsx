@@ -241,15 +241,15 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
               defaultValue="Review service agreement for ABC Corp..."
             />
           </div>
-          <button
-            type="button"
+          <a
+            href="/developers/docs"
             className="inline-flex items-center gap-2 rounded-xl bg-amber-600/30 text-amber-400 border border-amber-600/30 px-5 py-2.5 text-sm font-medium hover:bg-amber-600/50 hover:text-amber-300 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
             </svg>
-            Create Mock Run
-          </button>
+            试运行 / Try Mock Run
+          </a>
           <div className="text-xs text-slate-400 mt-3 p-3 rounded bg-white/[0.03] border border-white/[0.06]">
             <span className="text-emerald-400 font-medium">Mock Result</span>
             <p className="text-slate-300 mt-1">Risk: HIGH. 3 asymmetric clauses found in sections 4.2, 7.1, and 12.3.</p>
@@ -262,6 +262,44 @@ function CatalogDetail({ agent }: { agent: CatalogAgent }) {
           <p className="text-xs text-slate-500 mt-2">当前为 Mock Runtime，不调用真实 LLM。</p>
         </div>
       </div>
+
+      {/* Checkout CTA */}
+      {agent.status === 'ready' ? (
+        <Link
+          href={`/checkout/${agent.slug}`}
+          className="premium-card p-5 mt-4 block group hover:border-indigo-500/30 transition-colors"
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                获取此 Agent / Get This Agent
+              </h3>
+              <p className="text-xs text-slate-400 mt-1">
+                购买或获取此 Agent 包的访问权限 / Purchase or get access to this agent package
+              </p>
+            </div>
+            <svg className="w-5 h-5 text-slate-500 group-hover:text-indigo-400 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </Link>
+      ) : (
+        <div className="premium-card p-5 mt-4 opacity-60 cursor-not-allowed">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-400">
+                暂不可购买 / Not Available for Purchase
+              </h3>
+              <p className="text-xs text-slate-500 mt-1">
+                {agent.status === 'coming-soon' ? '此 Agent 即将推出，暂未开放购买' : '此 Agent 当前不可购买'} / This agent is not currently available for purchase
+              </p>
+            </div>
+            <svg className="w-5 h-5 text-slate-600 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+            </svg>
+          </div>
+        </div>
+      )}
 
       {/* Why not just chatbot */}
       <div className="premium-card p-5 mt-4">
@@ -493,6 +531,96 @@ export default async function AgentDetailPage({ params }: Props) {
                   <span className="text-sm text-slate-400">V0.4 不可调用</span>
                 </div>
               )}
+            </div>
+
+            {/* CTAs — Checkout, Mock Run, Reviews */}
+            <div className="border-t border-white/[0.04] pt-6 space-y-4">
+              {/* 1. Checkout CTA */}
+              {riskCode === 'R0' || riskCode === 'R1' || riskCode === 'R2' ? (
+                <Link
+                  href={`/checkout/${slug}`}
+                  className="premium-card p-4 block group hover:border-indigo-500/30 transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                        获取此 Agent / Get This Agent
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-1">
+                        购买或获取此 Agent 包的访问权限 / Purchase or get access to this agent package
+                      </p>
+                    </div>
+                    <svg className="w-5 h-5 text-slate-500 group-hover:text-indigo-400 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </div>
+                </Link>
+              ) : (
+                <div className="premium-card p-4 block opacity-60 cursor-not-allowed">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-sm font-semibold text-slate-400">
+                        暂不可购买 / Not Available for Purchase
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1">
+                        R3/R4 风险等级 Agent 在 pre-cloud 阶段暂不开放购买 / R3/R4 agents are not available for purchase in the pre-cloud phase
+                      </p>
+                    </div>
+                    <svg className="w-5 h-5 text-slate-600 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                    </svg>
+                  </div>
+                </div>
+              )}
+
+              {/* 2. Mock Run CTA */}
+              <Link
+                href="/developers/docs"
+                className="premium-card p-4 block group hover:border-amber-500/30 transition-colors"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 className="text-sm font-semibold text-white group-hover:text-amber-300 transition-colors">
+                      试运行 / Try Mock Run
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      使用模拟数据测试此 Agent。不执行真实 LLM / Test with mock data. No real LLM execution
+                    </p>
+                  </div>
+                  <svg className="w-5 h-5 text-slate-500 group-hover:text-amber-400 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                  </svg>
+                </div>
+                <div className="text-xs text-slate-400 p-3 rounded bg-white/[0.03] border border-white/[0.06]">
+                  <span className="text-emerald-400 font-medium">Mock Result</span>
+                  <p className="text-slate-300 mt-1">Output preview based on input &quot;{slug.replace(/-/g, ' ')}&quot;... — this is a mock runtime response.</p>
+                  <div className="flex items-center gap-4 mt-2 text-slate-500">
+                    <span>Cost: 15 credits</span>
+                    <span>Latency: ~1.2s</span>
+                  </div>
+                </div>
+                <p className="text-xs text-amber-400/70 mt-2">Mock Runtime — 不调用真实 LLM，所有结果为模拟数据 / No real LLM is called. All results are simulated.</p>
+              </Link>
+
+              {/* 3. Reviews & Trust CTA */}
+              <Link
+                href="/account/reviews"
+                className="premium-card p-4 block group hover:border-emerald-500/30 transition-colors"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                      评价与信任 / Reviews & Trust
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      查看已部署用户的真实评价和信任评分 / See verified reviews and trust ratings from deployed users
+                    </p>
+                  </div>
+                  <svg className="w-5 h-5 text-slate-500 group-hover:text-emerald-400 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                  </svg>
+                </div>
+              </Link>
             </div>
 
             <div className="border-t border-white/[0.04] pt-4 grid grid-cols-2 gap-4 text-sm">

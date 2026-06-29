@@ -8,6 +8,257 @@ interface Doc {
 }
 
 const DOCS: Record<string, Doc> = {
+  'what-is-agenthr': {
+    title: '什么是 AgentHR',
+    lastUpdated: '2026-06-27',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p><strong>AgentHR</strong> 是一个 AI 数字员工人才库（AI Agent Directory & Marketplace），让企业和开发者可以浏览、搜索、评估和集成 AI Agent 模板。</p>
+        <p>它不是传统的 SaaS 工具，而是一个<strong> AI Agent 目录平台</strong>——你可以在这里找到适合你业务场景的 AI Agent，了解其能力边界、风险等级，并通过标准化 API 进行调用。</p>
+      </section>
+
+      <section>
+        <h2>核心理念</h2>
+        <ul>
+          <li><strong>标准化封装</strong> — 每个 Agent 遵循统一的 <a href="/docs/package-spec">Agent Package 规范</a>，确保可校验、可复现、可组合</li>
+          <li><strong>风险分级</strong> — 五级 <a href="/docs/risk-levels">风险等级体系</a>（R0-R4），让你清楚知道每个 Agent 的权限边界</li>
+          <li><strong>只读优先</strong> — 默认最小权限原则，高风险操作需要显式授权</li>
+          <li><strong>开放生态</strong> — 任何人都可以按规范提交 Agent 包，通过审核后上架目录</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Pre-Cloud 边界说明</h2>
+        <p>当前系统处于 <strong>pre-cloud 阶段</strong>（V0.4.1），以下为明确的能力边界：</p>
+        <div class="card-outer border-amber-500/20" style="padding:1rem;margin:1rem 0;">
+          <h3 style="color:#fbbf24;margin-bottom:0.5rem;">⚠️ 当前版本不提供</h3>
+          <ul>
+            <li><strong>真实支付</strong> — 所有 checkout 和支付流程均为 mock 模拟，不接入支付宝/微信支付等真实支付渠道</li>
+            <li><strong>真实 LLM 调用</strong> — Agent run 端点返回 mock 数据，不执行真实 LLM 推理</li>
+            <li><strong>真实邮件/消息发送</strong> — 不发送任何真实通知、邮件或飞书消息</li>
+            <li><strong>API Key 托管</strong> — 不存储或管理任何第三方服务 API 密钥</li>
+            <li><strong>生产数据库</strong> — 使用本地 SQLite 数据库，数据为 mock 种子数据</li>
+            <li><strong>真实 Agent 执行环境</strong> — 不提供沙箱或容器化的 Agent 运行时</li>
+          </ul>
+        </div>
+        <p>以上功能将在正式 cloud 版本中逐步引入。当前版本适用于技术评估、集成测试和原型验证。</p>
+      </section>
+
+      <section>
+        <h2>技术架构概览</h2>
+        <ul>
+          <li><strong>前端</strong> — Next.js 14 App Router + React 18 + TailwindCSS</li>
+          <li><strong>数据库</strong> — SQLite（本地）/ PostgreSQL（生产），通过 Prisma ORM 管理</li>
+          <li><strong>API</strong> — RESTful API v1，Bearer token 认证，标准 JSON envelope 格式</li>
+          <li><strong>部署</strong> — Vercel（推荐），支持 Neon PostgreSQL</li>
+        </ul>
+        <p>完整的技术细节见 <a href="/docs/mvp-boundary">MVP 边界说明</a>。</p>
+      </section>
+    `,
+  },
+  'quickstart': {
+    title: '快速开始',
+    lastUpdated: '2026-06-27',
+    content: `
+      <section>
+        <h2>5 分钟上手指南</h2>
+        <p>本指南将带你快速了解 AgentHR 的核心功能和使用流程。</p>
+      </section>
+
+      <section>
+        <h2>1. 浏览 Agent 目录</h2>
+        <p>访问 <a href="/agents">Agent 目录</a>，你可以通过以下维度筛选 Agent：</p>
+        <ul>
+          <li><strong>角色</strong> — 按岗位分类（如 Coding、Research & Analysis、Documentation 等）</li>
+          <li><strong>行业</strong> — 按行业分类（如 Finance、Healthcare、Manufacturing 等）</li>
+          <li><strong>工具</strong> — 按使用的工具平台（如 Cursor、Coze、MCP 等）</li>
+          <li><strong>风险等级</strong> — 按 R0-R4 风险等级筛选</li>
+        </ul>
+        <p>点击任意 Agent 卡片进入详情页，查看其完整能力描述、风险等级和工具链。</p>
+      </section>
+
+      <section>
+        <h2>2. 搜索 Agent</h2>
+        <p>在目录页面使用搜索框输入关键词，支持按名称、描述和标签进行模糊搜索。</p>
+        <p>你也可以直接调用搜索 API：</p>
+        <pre style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:1rem;overflow-x:auto;font-size:0.875rem;font-family:monospace;color:#cbd5e1;">GET /api/v1/agents/search?q=data&role=data-analyst&page=1&limit=20</pre>
+        <p>详见 <a href="/developers/docs">API 文档</a>。</p>
+      </section>
+
+      <section>
+        <h2>3. 上传 Agent 包</h2>
+        <p>准备好你的 Agent 包后，访问 <a href="/submit/upload">提交页面</a> 上传：</p>
+        <ol>
+          <li>按照 <a href="/docs/package-spec">Agent Package 规范</a> 准备包文件</li>
+          <li>确保包含必填文件：<code>agent.yaml</code>、<code>README.md</code>、<code>system_prompt.md</code>、<code>risk_card.md</code></li>
+          <li>上传 zip 包（最大 5 MB）</li>
+          <li>系统自动校验包结构和元数据</li>
+        </ol>
+        <p>详细的提交指南见 <a href="/submit/guide">上传指南</a>。</p>
+      </section>
+
+      <section>
+        <h2>4. 审核流程</h2>
+        <p>Agent 提交后进入审核流程：</p>
+        <ol>
+          <li><strong>自动校验</strong> — 系统检查包结构、必填字段、风险等级标注</li>
+          <li><strong>人工审核</strong> — 审核员检查内容质量、安全性和合规性</li>
+          <li><strong>上架/驳回</strong> — 通过后上架目录，驳回时附带修改建议</li>
+        </ol>
+        <p>审核标准见 <a href="/docs/risk-levels">风险等级体系</a> 中的审核要求。</p>
+      </section>
+
+      <section>
+        <h2>5. Mock Checkout</h2>
+        <p>在 pre-cloud 阶段，checkout 流程为模拟演示：</p>
+        <ol>
+          <li>在 Agent 详情页点击"获取 Agent"或"购买"按钮</li>
+          <li>进入 mock checkout 页面，确认订单信息</li>
+          <li>选择支付方式（mock 支付宝沙箱）</li>
+          <li>完成模拟支付，获得下载授权</li>
+        </ol>
+        <p><strong>注意：</strong>当前版本不涉及真实资金交易。所有支付为 mock 模拟。</p>
+      </section>
+
+      <section>
+        <h2>6. 获取 API Key</h2>
+        <p>调用 AgentHR API 需要 API Key：</p>
+        <ol>
+          <li>访问 <a href="/developers/api-keys">API 密钥页面</a></li>
+          <li>复制 Demo Runtime Key：<code style="background:rgba(34,197,94,0.1);color:#4ade80;padding:2px 6px;border-radius:4px;">aghr_mock_demo_key</code></li>
+          <li>在请求头中携带：<code>Authorization: Bearer aghr_mock_demo_key</code></li>
+        </ol>
+        <p>Demo key 始终可用，无需数据库 seed。完整 API 文档见 <a href="/developers/docs">开发者文档</a>。</p>
+      </section>
+
+      <section>
+        <h2>7. 查看用量</h2>
+        <p>访问 <a href="/developers/usage">用量页面</a> 查看 API 调用统计：</p>
+        <ul>
+          <li>总调用次数、成功/失败次数</li>
+          <li>最近调用记录（时间、Agent、状态、费用）</li>
+          <li>余额和月度配额</li>
+        </ul>
+        <p>用量数据在 pre-cloud 阶段为 mock 演示数据。</p>
+      </section>
+
+      <section>
+        <h2>下一步</h2>
+        <ul>
+          <li>阅读 <a href="/docs/what-is-agenthr">什么是 AgentHR</a> 了解完整的产品定位</li>
+          <li>查看 <a href="/docs/risk-levels">风险等级体系</a> 了解 Agent 安全分级</li>
+          <li>参考 <a href="/docs/package-spec">Agent Package 规范</a> 准备你自己的 Agent</li>
+        </ul>
+      </section>
+    `,
+  },
+  'risk-level-system': {
+    title: '风险等级体系 — 审核与阻断',
+    lastUpdated: '2026-06-27',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>AgentHR 采用五级风险等级体系（R0-R4）对所有 AI Agent 进行权限分级和行为约束。本页面重点说明<strong>审核阻断机制</strong>和<strong>包校验安全策略</strong>。</p>
+        <p>风险等级的完整定义和对照表见 <a href="/docs/risk-levels">风险等级体系（详情）</a>。</p>
+      </section>
+
+      <section>
+        <h2>R1-R4 快速参考</h2>
+        <table>
+          <thead>
+            <tr><th>等级</th><th>名称</th><th>权限边界</th><th>典型场景</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>R0</strong></td><td>Prompt Only</td><td>纯文本对话，无工具调用</td><td>文案助手、翻译助手</td></tr>
+            <tr><td><strong>R1</strong></td><td>Read-only</td><td>只读文件/API/数据库，无写操作</td><td>文档摘要、数据查询</td></tr>
+            <tr><td><strong>R2</strong></td><td>Workspace Write</td><td>隔离工作区内读写和执行代码</td><td>代码生成、报告自动化</td></tr>
+            <tr><td><strong>R3</strong></td><td>External Action</td><td>调用外部 API、发送消息，需显式授权</td><td>消息推送、工单处理</td></tr>
+            <tr><td><strong>R4</strong></td><td>Regulated</td><td>金融/医疗/法律等受监管领域</td><td>自动交易、辅助诊断</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>R3/R4 审核阻断</h2>
+        <p>在 pre-cloud 阶段（V0.4.1），<strong>R3 和 R4 风险等级的 Agent 不可被调用</strong>。这是有意设计的阻断策略，确保在缺乏完整沙箱环境、审计追踪和合规审查的情况下，高风险操作不会被执行。</p>
+
+        <h3>阻断范围</h3>
+        <ul>
+          <li><strong>Agent Run API</strong> — POST /api/v1/agents/:slug/runs 对 R3/R4 Agent 返回 <code>403 AGENT_BLOCKED</code></li>
+          <li><strong>Agent 详情页</strong> — R3/R4 Agent 显示 <code>callable: false</code> 和阻断原因</li>
+          <li><strong>下载授权</strong> — R3/R4 Agent 不可下载</li>
+          <li><strong>支付流程</strong> — R3/R4 Agent 不可进入 checkout</li>
+        </ul>
+
+        <h3>阻断原因</h3>
+        <div class="card-outer border-red-500/20" style="padding:1rem;margin:1rem 0;">
+          <ul>
+            <li>缺乏完整的<strong>沙箱执行环境</strong>（容器隔离、网络策略、资源限制）</li>
+            <li>缺乏<strong>实时审计追踪</strong>（操作日志、变更记录、回滚能力）</li>
+            <li>缺乏<strong>合规审查流程</strong>（人工审核、专业监督、责任归属）</li>
+            <li>缺乏<strong>用户显式授权机制</strong>（逐次确认、操作预览、撤销能力）</li>
+          </ul>
+        </div>
+        <p>R3/R4 Agent 仍可在目录中浏览和参考，但在上述阻断解除前不可实际调用。</p>
+      </section>
+
+      <section>
+        <h2>Package Validation — 不执行脚本</h2>
+        <p>Agent 包上传后的校验流程严格遵循以下安全策略：</p>
+
+        <h3>✅ 校验内容（静态分析）</h3>
+        <ul>
+          <li><strong>结构校验</strong> — 检查必填文件是否存在（agent.yaml、README.md、system_prompt.md、risk_card.md）</li>
+          <li><strong>元数据校验</strong> — 验证 agent.yaml 中的必填字段、类型和格式</li>
+          <li><strong>风险等级校验</strong> — 确认 riskLevel 值在 R0-R4 范围内</li>
+          <li><strong>文件大小校验</strong> — 包总大小不超过 5 MB</li>
+          <li><strong>文件类型校验</strong> — 仅允许白名单中的文件类型</li>
+        </ul>
+
+        <h3>❌ 不执行的操作（安全红线）</h3>
+        <div class="card-outer border-red-500/20" style="padding:1rem;margin:1rem 0;">
+          <ul>
+            <li><strong>不执行包内任何脚本</strong> — 不运行 shell 脚本、Python 脚本、Node.js 脚本或其他可执行代码</li>
+            <li><strong>不加载动态库</strong> — 不加载 .so、.dylib、.dll 等动态链接库</li>
+            <li><strong>不执行 system_prompt.md 中的指令</strong> — 仅作为文本内容存储和展示</li>
+            <li><strong>不解析非标准文件格式</strong> — 仅解析 agent.yaml (YAML)、README.md (Markdown) 等明确声明的格式</li>
+            <li><strong>不进行网络请求</strong> — 校验过程不发起任何外部 HTTP/网络调用</li>
+          </ul>
+        </div>
+        <p>这些限制确保 Agent 包上传<strong>不会引入远程代码执行（RCE）风险</strong>。package validation 是纯粹的静态元数据分析，不涉及任何代码执行。</p>
+      </section>
+
+      <section>
+        <h2>风险等级与 API 行为</h2>
+        <table>
+          <thead>
+            <tr><th>风险等级</th><th>可被搜索</th><th>详情可见</th><th>可被调用</th><th>可下载</th><th>可支付</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>R0</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+            <tr><td>R1</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+            <tr><td>R2</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+            <tr><td>R3</td><td>✅</td><td>✅</td><td>⛔ 403</td><td>⛔</td><td>⛔</td></tr>
+            <tr><td>R4</td><td>✅</td><td>✅</td><td>⛔ 403</td><td>⛔</td><td>⛔</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>未来路线</h2>
+        <p>当以下基础设施就绪后，R3/R4 Agent 的调用能力将逐步开放：</p>
+        <ol>
+          <li>容器化沙箱环境（Docker/gVisor 隔离）</li>
+          <li>操作级审计日志系统</li>
+          <li>用户逐次授权 UI 组件</li>
+          <li>合规审查工作流</li>
+          <li>实时监控和异常告警</li>
+        </ol>
+        <p>请关注 <a href="/docs/mvp-boundary">MVP 边界说明</a> 了解版本演进计划。</p>
+      </section>
+    `,
+  },
   'package-spec': {
     title: 'Agent Package 规范 V0.2',
     lastUpdated: '2026-06-22',
