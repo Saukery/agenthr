@@ -52,6 +52,7 @@
     "smoke:runtime-runs-loop": "tsx scripts/smoke-runtime-runs-loop.ts",
     "smoke:runtime-curl-contract": "tsx scripts/smoke-runtime-curl-contract.ts",
     "smoke:docs-link-integrity": "tsx scripts/smoke-docs-link-integrity.ts",
+    "smoke:agent-detail-ctas": "tsx scripts/smoke-agent-detail-ctas.ts",
     "smoke:precloud-product-freeze": "tsx scripts/smoke-precloud-product-freeze.ts",
     "smoke:admin-review-console": "tsx scripts/smoke-admin-review-console.ts",
     "smoke:purchase-entitlement-download": "tsx scripts/smoke-purchase-entitlement-download.ts",
