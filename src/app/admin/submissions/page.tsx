@@ -79,8 +79,11 @@ export default async function SubmissionsPage({ searchParams }: Props) {
           {warnings > 0 && (
             <span className="text-amber-400">{warnings} warn</span>
           )}
-          {errors === 0 && warnings === 0 && (
+          {errors === 0 && warnings === 0 && passed && (
             <span className="text-slate-400">clean</span>
+          )}
+          {errors === 0 && warnings === 0 && !passed && (
+            <span className="text-slate-400">no details</span>
           )}
         </div>
       );
