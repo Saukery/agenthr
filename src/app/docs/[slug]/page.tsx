@@ -525,6 +525,526 @@ const DOCS: Record<string, Doc> = {
       </section>
     `,
   },
+  'glossary': {
+    title: '术语表 / Glossary',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>核心术语 / Core Terms</h2>
+        <p>本术语表定义 AgentHR 平台中的关键概念，帮助开发者、审核员和用户统一理解。</p>
+      </section>
+      <section>
+        <h2>Agent</h2>
+        <p><strong>AI Agent / 智能体</strong> — 遵循标准化封装规范的 AI 数字员工模板。每个 Agent 包含系统提示词、工作流定义、风险卡和兼容工具声明。</p>
+      </section>
+      <section>
+        <h2>Agent Package</h2>
+        <p><strong>Agent 包</strong> — Agent 的标准化分发格式。包含 agent.yaml、README.md、system_prompt.md、risk_card.md 等文件。详见 <a href="/docs/package-spec">Agent Package 规范</a>。</p>
+      </section>
+      <section>
+        <h2>Runtime Run</h2>
+        <p><strong>运行时调用</strong> — 通过 API 调用 Agent 并获取结果的操作。在 pre-cloud 阶段为 mock 模拟，不执行真实 LLM。每次调用生成一个 runId 并记录用量。</p>
+      </section>
+      <section>
+        <h2>Entitlement / 授权</h2>
+        <p><strong>下载授权</strong> — 用户购买 Agent 后获得的下载凭证。包含 grantId、过期时间和下载次数限制。用于控制 Agent 包的分发。</p>
+      </section>
+      <section>
+        <h2>Review / 评价</h2>
+        <p><strong>用户评价</strong> — 购买或使用 Agent 后提交的评分和评论。评分维度包括准确性、可用性、文档质量和安全性。所有评价需平台验证后展示。</p>
+      </section>
+      <section>
+        <h2>Risk Level / 风险等级</h2>
+        <p><strong>风险等级</strong> — Agent 的权限分级体系（R0-R4）。从纯提示词（R0）到受监管高风险（R4）。详见 <a href="/docs/risk-levels">风险等级体系</a>。</p>
+      </section>
+      <section>
+        <h2>Pre-Cloud Demo</h2>
+        <p><strong>Pre-Cloud 演示阶段</strong> — 当前系统的运行阶段。所有支付为 mock、API 调用为 mock、不连接真实外部服务。适用于技术评估和集成测试。</p>
+      </section>
+      <section>
+        <h2>API Key</h2>
+        <p><strong>API 密钥</strong> — 用于认证 API 请求的 Bearer token。当前 demo 阶段使用固定 demo key：<code>aghr_mock_demo_key</code>。</p>
+      </section>
+      <section>
+        <h2>Submission / 提交</h2>
+        <p><strong>Agent 提交</strong> — 开发者向 AgentHR 提交 Agent 包进行审核的过程。包含自动校验（结构、元数据）和人工审核两个阶段。</p>
+      </section>
+    `,
+  },
+  'agent-yaml-ref': {
+    title: 'agent.yaml 参考 / agent.yaml Reference',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p><code>agent.yaml</code> 是 Agent 包的核心清单文件，使用 YAML 格式声明 Agent 的元数据、权限边界和交付信息。所有字段均为机器可读，用于自动校验和目录展示。</p>
+      </section>
+      <section>
+        <h2>必填字段</h2>
+        <table>
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>name</code></td><td>string</td><td>Agent 唯一标识，格式 <code>@agenthr/agent-name</code></td></tr>
+            <tr><td><code>version</code></td><td>string</td><td>语义化版本号（semver）</td></tr>
+            <tr><td><code>description</code></td><td>string</td><td>简短功能描述，不超过 200 字</td></tr>
+            <tr><td><code>riskLevel</code></td><td>string</td><td>风险等级 R0-R4</td></tr>
+            <tr><td><code>permissions</code></td><td>string[]</td><td>所需权限列表，如 <code>["read:files", "write:workspace"]</code></td></tr>
+            <tr><td><code>entrypoint</code></td><td>string</td><td>入口文件路径，如 <code>system_prompt.md</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>可选字段</h2>
+        <table>
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>tools</code></td><td>string[]</td><td>兼容工具列表</td></tr>
+            <tr><td><code>deliveryMethods</code></td><td>string[]</td><td>交付方式</td></tr>
+            <tr><td><code>complianceNotes</code></td><td>string</td><td>合规备注</td></tr>
+            <tr><td><code>tags</code></td><td>string[]</td><td>标签</td></tr>
+            <tr><td><code>language</code></td><td>string</td><td>主要语言</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>安全红线 / Security Redlines</h2>
+        <div class="card-outer border-red-500/20" style="padding:1rem;margin:1rem 0;">
+          <ul>
+            <li><strong>禁止嵌入 secrets</strong> — agent.yaml 中不得包含 API key、密码、token 或任何凭证</li>
+            <li><strong>禁止声明自动执行</strong> — permissions 不得包含 <code>execute:auto</code> 或类似绕过审核的权限</li>
+            <li><strong>禁止动态脚本路径</strong> — entrypoint 必须指向包内明确存在的静态文件</li>
+            <li><strong>禁止网络回调</strong> — permissions 不得包含 <code>network:callback</code> 等可能用于数据外传的权限</li>
+          </ul>
+        </div>
+        <p>违反以上红线的 agent.yaml 将被自动校验拒绝，不进入人工审核流程。</p>
+      </section>
+      <section>
+        <h2>示例 / Example</h2>
+        <pre style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:1rem;overflow-x:auto;font-size:0.875rem;font-family:monospace;color:#cbd5e1;">name: "@agenthr/contract-reviewer"
+version: "1.0.0"
+description: "Review legal contracts and flag asymmetric clauses"
+riskLevel: "R1"
+permissions:
+  - "read:files"
+entrypoint: "system_prompt.md"
+tools:
+  - "claude-code"
+deliveryMethods:
+  - "api"
+  - "package"</pre>
+      </section>
+    `,
+  },
+  'skill-spec': {
+    title: 'Skill 规范 / Skill Specification',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>Skill 是 Agent 的能力单元，定义 Agent 可以执行的具体任务、触发条件和输出格式。每个 Agent 包可包含一个或多个 Skill 定义。</p>
+      </section>
+      <section>
+        <h2>Skill 包结构 / Package Structure</h2>
+        <ul>
+          <li><strong>system_prompt.md</strong> — 核心行为定义，描述 Agent 的角色、能力和约束</li>
+          <li><strong>workflow.md</strong> — 标准工作流，定义多步骤任务的执行顺序</li>
+          <li><strong>examples/</strong> — 输入/输出示例，帮助理解 Agent 的行为模式</li>
+          <li><strong>evals/</strong> — 评估用例，用于验证 Agent 的输出质量</li>
+          <li><strong>knowledge/</strong> — 领域知识文件，Agent 可引用的参考资料</li>
+        </ul>
+      </section>
+      <section>
+        <h2>元数据 / Metadata</h2>
+        <p>Skill 元数据在 agent.yaml 中声明，包括：</p>
+        <ul>
+          <li><strong>能力边界</strong> — 哪些任务在范围内、哪些明确排除</li>
+          <li><strong>触发条件</strong> — 用户输入中触发此 Skill 的关键词或模式</li>
+          <li><strong>输出格式</strong> — 期望的输出结构（JSON、Markdown、纯文本等）</li>
+          <li><strong>依赖工具</strong> — 执行此 Skill 需要的外部工具或平台</li>
+        </ul>
+      </section>
+      <section>
+        <h2>校验规则 / Validation Rules</h2>
+        <ul>
+          <li>system_prompt.md 必须存在且非空</li>
+          <li>system_prompt.md 不得包含可执行脚本或系统命令</li>
+          <li>workflow.md 如存在，步骤必须用序号或复选框标注</li>
+          <li>examples/ 中的文件必须是纯文本或 Markdown 格式</li>
+          <li>knowledge/ 不得包含二进制文件或可执行文件</li>
+        </ul>
+      </section>
+      <section>
+        <h2>接收/拒绝标准 / Accepted vs Rejected</h2>
+        <table>
+          <thead><tr><th>标准</th><th>Accepted</th><th>Rejected</th></tr></thead>
+          <tbody>
+            <tr><td>system_prompt.md</td><td>清晰、完整、无歧义</td><td>为空、含恶意指令、含系统命令</td></tr>
+            <tr><td>workflow.md</td><td>步骤可验证、有明确输出</td><td>步骤循环引用、无终止条件</td></tr>
+            <tr><td>examples/</td><td>格式正确、输入输出对应</td><td>示例与实际能力不符</td></tr>
+            <tr><td>knowledge/</td><td>格式合规、内容不敏感</td><td>含个人隐私数据或商业机密</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Mock 边界 / Mock Boundary</h2>
+        <p>在 pre-cloud 阶段，Skill 的校验为<strong>纯静态分析</strong>：</p>
+        <ul>
+          <li>不执行 system_prompt.md 中的任何指令</li>
+          <li>不运行 examples/ 中的示例代码</li>
+          <li>不加载 knowledge/ 中的知识文件到 LLM 上下文</li>
+          <li>不调用任何外部 API 验证 Skill 声明</li>
+        </ul>
+        <p>所有 Skill 校验仅检查文件结构、格式合规性和基础安全规则。</p>
+      </section>
+    `,
+  },
+  'review-criteria': {
+    title: '审核标准 / Review Criteria',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>AgentHR 的人工审核流程确保每个上架 Agent 符合质量、安全和合规标准。审核员根据风险等级和内容类型应用不同的审核标准。</p>
+      </section>
+      <section>
+        <h2>按风险等级的审核标准</h2>
+        <table>
+          <thead><tr><th>等级</th><th>审核深度</th><th>审核重点</th><th>预计时间</th></tr></thead>
+          <tbody>
+            <tr><td><strong>R0</strong></td><td>基础</td><td>内容合规、无恶意提示词</td><td>0.5-1 工作日</td></tr>
+            <tr><td><strong>R1</strong></td><td>标准</td><td>+ 文件读取权限合理性</td><td>1-2 工作日</td></tr>
+            <tr><td><strong>R2</strong></td><td>增强</td><td>+ 工作区写入安全性、代码执行边界</td><td>2-3 工作日</td></tr>
+            <tr><td><strong>R3</strong></td><td>严格</td><td>+ 外部 API 调用必要性、审计日志</td><td>暂不开放</td></tr>
+            <tr><td><strong>R4</strong></td><td>合规</td><td>+ 专业领域合规、法律责任</td><td>暂不开放</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>审核维度</h2>
+        <ul>
+          <li><strong>内容质量</strong> — 描述准确、提示词清晰、工作流可理解</li>
+          <li><strong>安全性</strong> — 无恶意指令、无数据外传风险、权限声明合理</li>
+          <li><strong>合规性</strong> — 不涉及禁止领域、不包含敏感内容</li>
+          <li><strong>完整性</strong> — 必填文件齐全、元数据字段完整</li>
+          <li><strong>可复现性</strong> — 示例输入输出匹配、工作流步骤可验证</li>
+        </ul>
+      </section>
+      <section>
+        <h2>审核结论</h2>
+        <table>
+          <thead><tr><th>结论</th><th>含义</th><th>后续</th></tr></thead>
+          <tbody>
+            <tr><td><strong>APPROVE</strong></td><td>通过审核</td><td>Agent 上架目录，可供浏览和调用</td></tr>
+            <tr><td><strong>REJECT</strong></td><td>驳回</td><td>附驳回原因，开发者可修改后重新提交</td></tr>
+            <tr><td><strong>NEEDS_CHANGES</strong></td><td>需要修改</td><td>附具体修改建议，修改后进入复审</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>上架标准 / Marketplace Listing Criteria</h2>
+        <ul>
+          <li>审核状态为 APPROVED</li>
+          <li>风险等级为 R0-R2（R3/R4 暂不上架）</li>
+          <li>所有必填字段完整且合规</li>
+          <li>至少包含一个有效示例</li>
+          <li>不包含任何安全红线内容</li>
+        </ul>
+        <p>上架后 Agent 将出现在目录搜索结果中，并可通过 API 调用。</p>
+      </section>
+    `,
+  },
+  'mcp-integration': {
+    title: 'MCP 集成 / MCP Integration',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>MCP（Model Context Protocol）是一种开放协议，允许 AI 应用通过标准化接口访问外部工具和数据源。AgentHR 计划在正式版中支持 MCP 集成，让 Agent 能通过 MCP 协议与外部系统交互。</p>
+      </section>
+      <section>
+        <h2>当前状态 / Current Status</h2>
+        <div class="card-outer border-amber-500/20" style="padding:1rem;margin:1rem 0;">
+          <h3 style="color:#fbbf24;">⚠ Pre-Cloud — 不接真实 MCP</h3>
+          <ul>
+            <li>当前版本<strong>未接入真实 MCP 服务器</strong></li>
+            <li>所有 MCP 相关功能为文档规划和接口预留</li>
+            <li>Agent 包中的 tools 字段仅用于目录展示</li>
+            <li>不执行任何 MCP 工具调用或数据传输</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>规划方案 / Planned Approach</h2>
+        <ul>
+          <li><strong>MCP Server 发现</strong> — Agent 声明其支持的 MCP tools，平台提供发现和匹配</li>
+          <li><strong>权限管理</strong> — MCP 工具调用需经用户显式授权，R3/R4 需额外审核</li>
+          <li><strong>沙箱执行</strong> — MCP 调用在隔离环境中执行，限制网络和文件系统访问</li>
+          <li><strong>审计日志</strong> — 所有 MCP 调用记录完整审计追踪</li>
+        </ul>
+      </section>
+      <section>
+        <h2>安全要求 / Safety Requirements</h2>
+        <p>在启用 MCP 集成前必须完成：</p>
+        <ol>
+          <li>完整的沙箱执行环境（容器隔离）</li>
+          <li>操作级审计日志系统</li>
+          <li>用户逐次授权 UI 组件</li>
+          <li>MCP 工具白名单和限流机制</li>
+          <li>第三方工具安全审查流程</li>
+        </ol>
+      </section>
+    `,
+  },
+  'cli-tools': {
+    title: 'CLI 工具 / CLI Tools',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>AgentHR 计划提供 CLI 工具链，帮助开发者在本地环境中创建、校验和发布 Agent 包。CLI 工具将简化 Agent 开发流程，提供与平台一致的结构检查和格式校验。</p>
+      </section>
+      <section>
+        <h2>当前状态 / Current Status</h2>
+        <div class="card-outer border-amber-500/20" style="padding:1rem;margin:1rem 0;">
+          <h3 style="color:#fbbf24;">⚠ Pre-Cloud — 不执行未知脚本</h3>
+          <ul>
+            <li>当前版本<strong>不提供 CLI 工具</strong></li>
+            <li>不执行 Agent 包中的任何脚本（shell、Python、Node.js 等）</li>
+            <li>Agent 包校验为纯静态分析</li>
+            <li>install.md 中的安装命令仅供参考，平台不执行</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>安全边界 / Safety Boundaries</h2>
+        <ul>
+          <li><strong>仅静态校验</strong> — 平台只检查文件存在性、格式合规性和元数据完整性</li>
+          <li><strong>不执行包内代码</strong> — 不运行任何 install 脚本、setup 命令或构建步骤</li>
+          <li><strong>不加载动态库</strong> — 不加载 .so、.dylib、.dll 等文件</li>
+          <li><strong>不进行网络请求</strong> — 校验过程全程离线</li>
+        </ul>
+      </section>
+      <section>
+        <h2>规划功能 / Planned Features</h2>
+        <ul>
+          <li><code>agenthr init</code> — 初始化 Agent 包模板</li>
+          <li><code>agenthr validate</code> — 本地校验包结构（与平台规则一致）</li>
+          <li><code>agenthr package</code> — 打包为可上传的 zip 文件</li>
+          <li><code>agenthr publish</code> — 提交至 AgentHR 审核队列</li>
+        </ul>
+        <p>CLI 工具链将在正式版中发布。当前阶段开发者可手动按规范准备包文件，通过 Web 界面上传。</p>
+      </section>
+    `,
+  },
+  'webhooks': {
+    title: 'Webhooks / 事件通知',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>Webhooks 允许 AgentHR 在特定事件发生时向外部系统推送通知。常见事件包括 Agent 审核完成、支付状态变更和运行结果就绪。</p>
+      </section>
+      <section>
+        <h2>当前状态 / Current Status</h2>
+        <div class="card-outer border-amber-500/20" style="padding:1rem;margin:1rem 0;">
+          <h3 style="color:#fbbf24;">⚠ Pre-Cloud — 不发送真实 Webhook</h3>
+          <ul>
+            <li>当前版本<strong>不发送任何真实 Webhook 请求</strong></li>
+            <li>所有事件为本地 mock 模拟</li>
+            <li>不向外部 URL 发起 HTTP 回调</li>
+            <li>Webhook 配置界面为规划预留</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>计划事件 / Planned Events</h2>
+        <table>
+          <thead><tr><th>事件</th><th>触发时机</th><th>Payload</th></tr></thead>
+          <tbody>
+            <tr><td><code>submission.reviewed</code></td><td>Agent 审核完成</td><td>submissionId, status, reviewNotes</td></tr>
+            <tr><td><code>payment.completed</code></td><td>支付成功</td><td>orderNo, agentSlug, amount</td></tr>
+            <tr><td><code>run.completed</code></td><td>Agent 运行完成</td><td>runId, status, outputPreview</td></tr>
+            <tr><td><code>download.expired</code></td><td>下载授权过期</td><td>grantId, agentSlug</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>安全要求 / Security Requirements</h2>
+        <ul>
+          <li>Webhook URL 必须为 HTTPS</li>
+          <li>HMAC-SHA256 签名验证</li>
+          <li>IP 白名单限制</li>
+          <li>重试策略（最多 3 次，指数退避）</li>
+          <li>用户可随时禁用或更换 Webhook URL</li>
+        </ul>
+      </section>
+    `,
+  },
+  'security-overview': {
+    title: '安全概览 / Security Overview',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>AgentHR 将安全作为平台的核心设计原则。本页面概述当前阶段的安全策略、数据保护措施和开发者的安全责任。</p>
+      </section>
+      <section>
+        <h2>Secrets 处理 / Secrets Handling</h2>
+        <ul>
+          <li><strong>禁止嵌入 secrets</strong> — agent.yaml、system_prompt.md 或任何包文件中不得包含 API key、密码、token</li>
+          <li><strong>不上传 .env</strong> — Agent 包中不得包含 .env、.secrets 或 credentials 文件</li>
+          <li><strong>自动检测</strong> — 包上传校验会自动扫描常见 secret 格式并拒绝</li>
+          <li><strong>API Key 管理</strong> — 用户的 API Key 经过 SHA-256 哈希后存储，不可逆</li>
+        </ul>
+      </section>
+      <section>
+        <h2>数据存储 / Data Storage</h2>
+        <ul>
+          <li><strong>本地 demo</strong> — pre-cloud 阶段使用本地 SQLite 数据库，数据不上传云端</li>
+          <li><strong>storage/ 隔离</strong> — 上传的包文件存储在本地 storage/ 目录，gitignored</li>
+          <li><strong>dev.db gitignored</strong> — 开发数据库文件不纳入版本控制</li>
+          <li><strong>无真实用户数据</strong> — mock 种子数据，不包含真实个人信息</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Admin Guard / 管理保护</h2>
+        <ul>
+          <li>管理后台需要 <code>AGENTHR_DEMO_ADMIN_ENABLED=true</code></li>
+          <li>审核操作写入本地数据库，不可逆</li>
+          <li>管理后台页面标注"内部管理后台 — 仅演示"</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Package Validation Boundary / 包校验边界</h2>
+        <ul>
+          <li>仅静态分析 — 不执行任何代码</li>
+          <li>仅检查文件结构、格式和元数据</li>
+          <li>不进行网络请求</li>
+          <li>不加载动态库或二进制文件</li>
+        </ul>
+      </section>
+      <section>
+        <h2>开发者的安全责任 / Developer Responsibilities</h2>
+        <ul>
+          <li>不提交真实凭证到 Agent 包</li>
+          <li>确保 system_prompt.md 不包含恶意指令</li>
+          <li>明确声明 Agent 的权限和风险等级</li>
+          <li>及时更新依赖和安全补丁</li>
+        </ul>
+      </section>
+    `,
+  },
+  'data-privacy': {
+    title: '数据隐私 / Data Privacy',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>概述</h2>
+        <p>AgentHR 在设计上遵循数据最小化原则。pre-cloud 阶段不收集、不处理、不传输真实用户数据。本页面说明当前和未来的数据隐私策略。</p>
+      </section>
+      <section>
+        <h2>当前阶段 / Current Status</h2>
+        <div class="card-outer border-amber-500/20" style="padding:1rem;margin:1rem 0;">
+          <h3 style="color:#fbbf24;">⚠ Pre-Cloud — 无真实数据处理</h3>
+          <ul>
+            <li><strong>不上传真实敏感资料</strong> — Agent 包中的示例数据应为 mock 数据</li>
+            <li><strong>本地 demo 存储</strong> — 所有数据存储在本地 SQLite 数据库中</li>
+            <li><strong>无第三方处理</strong> — 不向任何第三方服务传输数据</li>
+            <li><strong>无用户追踪</strong> — 不使用分析、跟踪或广告 SDK</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>数据分类 / Data Classification</h2>
+        <table>
+          <thead><tr><th>数据类型</th><th>存储位置</th><th>保留期限</th></tr></thead>
+          <tbody>
+            <tr><td>Agent 包文件</td><td>本地 storage/</td><td>手动删除</td></tr>
+            <tr><td>审核记录</td><td>本地 SQLite</td><td>永久保留</td></tr>
+            <tr><td>API 调用记录</td><td>本地 SQLite</td><td>手动清理</td></tr>
+            <tr><td>用户会话</td><td>本地 SQLite</td><td>7 天过期</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>数据删除与审查 / Deletion & Review</h2>
+        <ul>
+          <li>开发者可联系平台管理员申请数据删除</li>
+          <li>Agent 包下架后，包文件保留 30 天供审查</li>
+          <li>审核日志和 API 调用记录保留用于合规审计</li>
+        </ul>
+      </section>
+      <section>
+        <h2>未来计划 / Future Plans</h2>
+        <p>正式版将引入：</p>
+        <ul>
+          <li>数据加密存储（at-rest + in-transit）</li>
+          <li>用户数据导出和删除自助服务</li>
+          <li>数据处理协议（DPA）</li>
+          <li>GDPR/CCPA 合规框架</li>
+        </ul>
+      </section>
+    `,
+  },
+  'report-vulnerability': {
+    title: '漏洞报告 / Report Vulnerability',
+    lastUpdated: '2026-06-29',
+    content: `
+      <section>
+        <h2>责任披露 / Responsible Disclosure</h2>
+        <p>如果你在 AgentHR 平台中发现了安全漏洞，请通过以下方式私下报告。我们承诺在确认后 48 小时内回复，并努力在 30 天内修复经验证的漏洞。</p>
+      </section>
+      <section>
+        <h2>报告前须知 / Before Reporting</h2>
+        <div class="card-outer border-amber-500/20" style="padding:1rem;margin:1rem 0;">
+          <h3 style="color:#fbbf24;">⚠ 重要提醒</h3>
+          <ul>
+            <li><strong>不要提交 secrets</strong> — 报告中不要包含 API key、密码或凭证</li>
+            <li><strong>不要公开披露</strong> — 在修复完成前不要公开漏洞细节</li>
+            <li><strong>不要利用漏洞</strong> — 不要越权访问、修改或删除数据</li>
+            <li><strong>不要发起 DoS 攻击</strong> — 不要进行可能影响服务可用性的测试</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>严重程度 / Severity Categories</h2>
+        <table>
+          <thead><tr><th>严重程度</th><th>定义</th><th>示例</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Critical</strong></td><td>可导致未授权数据访问或远程代码执行</td><td>SQL 注入、RCE、认证绕过</td></tr>
+            <tr><td><strong>High</strong></td><td>可导致敏感信息泄露或权限提升</td><td>越权访问、session 劫持</td></tr>
+            <tr><td><strong>Medium</strong></td><td>可影响特定功能的安全性或数据完整性</td><td>CSRF、不安全配置</td></tr>
+            <tr><td><strong>Low</strong></td><td>信息泄露或安全最佳实践偏离</td><td>版本信息泄露、缺少安全头</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>联系方式 / Contact</h2>
+        <p>当前阶段为 pre-cloud demo。如发现安全漏洞，请通过以下方式联系：</p>
+        <ul>
+          <li>通过 GitHub Issues（私有报告）提交</li>
+          <li>或联系开发团队的安全联络人</li>
+        </ul>
+        <p>正式版将提供专用的安全报告渠道和安全漏洞奖励计划（Bug Bounty）。</p>
+      </section>
+      <section>
+        <h2>范围 / Scope</h2>
+        <p>以下属于漏洞报告范围：</p>
+        <ul>
+          <li>AgentHR Web 应用安全漏洞</li>
+          <li>API 认证和授权漏洞</li>
+          <li>Agent 包校验绕过漏洞</li>
+          <li>数据泄露风险</li>
+        </ul>
+        <p>以下暂不在范围内：</p>
+        <ul>
+          <li>第三方依赖的已知漏洞（已公开 CVE）</li>
+          <li>社会工程攻击</li>
+          <li>物理安全</li>
+        </ul>
+      </section>
+    `,
+  },
 };
 
 export function generateStaticParams() {
