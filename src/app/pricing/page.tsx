@@ -61,8 +61,8 @@ const tiers: PricingTier[] = [
       '白标选项',
       'SLA 保障（演示）',
     ],
-    cta: '联系销售',
-    href: '#',
+    cta: '联系我们',
+    href: '/contact',
   },
 ];
 
@@ -119,6 +119,21 @@ export default function PricingPage() {
                 </span>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Trial CTA */}
+      <section className="reveal-section text-center">
+        <div className="card-outer">
+          <div className="card-inner p-6 space-y-3">
+            <h2 className="text-lg font-semibold text-white">申请试用</h2>
+            <p className="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+              当前为演示定价方案。如需试用或商务合作，请联系我们。真实支付将在后续版本中接入。
+            </p>
+            <Link href="/contact" className="btn-primary inline-flex">
+              申请试用 / 联系我们 →
+            </Link>
+          </div>
         </div>
       </section>
 

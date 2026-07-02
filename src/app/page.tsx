@@ -36,6 +36,9 @@ export default function HomePage() {
                 <Link href="/developers/docs" className="btn-ghost">
                   {t('home.hero.viewDevApi', lang)}
                 </Link>
+                <Link href="/contact" className="btn-ghost text-indigo-400">
+                  {t('home.cta.trial', lang)} →
+                </Link>
               </div>
               <div className="mt-3">
                 <Link href="/docs/ai-agent-instructions" className="text-xs text-slate-400 hover:text-slate-300 underline underline-offset-2 transition-colors">
