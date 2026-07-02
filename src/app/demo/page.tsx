@@ -19,9 +19,9 @@ export default async function DemoPage() {
   return (
     <div className="space-y-10 reveal-section">
       <div>
-        <span className="section-eyebrow">V0.7 Demo</span>
+        <span className="section-eyebrow">Commercial Demo v0.1</span>
         <h1 className="section-title">Demo Walkthrough / 演示导览</h1>
-        <p className="section-subtitle">Suggested demo route for seed user trials and stakeholder presentations.</p>
+        <p className="section-subtitle">Guided demo route for presentations and stakeholder reviews.</p>
       </div>
 
       {/* Internal tool banner */}
@@ -34,8 +34,8 @@ export default async function DemoPage() {
                 Internal Demo Tool — Not a Product Feature
               </p>
               <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                This is a guided walkthrough for internal demos, Boss review, and seed user presentations.
-                It is not a product feature. All payments, runtime, and downloads are mock/demo mode.
+                This is a guided walkthrough for internal demos, Boss review, and stakeholder presentations.
+                It is not a product feature. All payments, runtime, and downloads are in demo mode.
               </p>
             </div>
           </div>

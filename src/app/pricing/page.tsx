@@ -27,8 +27,8 @@ const tiers: PricingTier[] = [
       '单个智能体模板',
       '标准 Manifest + 插件资源',
       '一次性购买，无订阅',
-      '下载授权（模拟）',
-      'License 密钥（模拟）',
+      '下载授权（演示）',
+      'License 密钥（演示）',
     ],
     cta: '浏览智能体',
     href: '/agents',
@@ -42,8 +42,8 @@ const tiers: PricingTier[] = [
       '同一行业 5-10 个智能体',
       '行业专属精选组合',
       '批量折扣已应用',
-      '优先模拟支持',
-      'V0.4 即将推出',
+      '优先演示支持',
+      '即将推出',
     ],
     cta: '查看组合包',
     href: '/industries',
@@ -57,9 +57,9 @@ const tiers: PricingTier[] = [
     features: [
       '私有智能体库',
       '自定义审查工作流',
-      '专属模拟支持',
+      '专属演示支持',
       '白标选项',
-      'SLA 保障（模拟）',
+      'SLA 保障（演示）',
     ],
     cta: '联系销售',
     href: '#',
@@ -71,10 +71,10 @@ export default function PricingPage() {
     <div className="max-w-5xl mx-auto space-y-12">
       {/* Header */}
       <section className="reveal-section text-center">
-        <span className="section-eyebrow">演示定价</span>
+        <span className="section-eyebrow">Demo Pricing</span>
         <h1 className="section-title">定价</h1>
         <p className="section-subtitle mx-auto">
-          所有价格均为模拟演示。V0.8 将接入真实支付。
+          当前为演示定价方案。真实支付将在后续版本中接入。
         </p>
       </section>
 
@@ -127,10 +127,10 @@ export default function PricingPage() {
         <div className="card-outer">
           <div className="card-inner border-l-2 border-amber-500/20">
             <p className="text-sm text-slate-300 leading-relaxed">
-              所有价格均为模拟演示。V0.8 将接入真实支付。
+              当前为演示定价方案。真实支付将在后续版本中接入。
               <br />
               <span className="text-slate-400 mt-1 inline-block">
-                V0.4 将集成支付宝沙箱进行模拟支付测试。
+                后续版本将集成支付宝沙箱进行支付测试。
               </span>
             </p>
           </div>

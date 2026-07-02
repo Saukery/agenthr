@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1 max-w-7xl mx-auto px-6 pt-24 pb-20 w-full">{children}</main>
         <footer className="border-t border-white/[0.05]">
           <div className="max-w-7xl mx-auto px-6 py-8 text-center text-xs text-slate-500">
-            AgentHR V0.1 &middot; AI 数字员工人才库 &middot; 仅供技术评估参考
+            AgentHR Commercial Demo v0.1 &middot; AI 数字员工人才库 &middot; 公开演示版
           </div>
         </footer>
       </body>

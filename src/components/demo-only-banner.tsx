@@ -6,8 +6,8 @@ const STORAGE_KEY = 'agenthr_demo_banner_dismissed';
 
 const BANNER_TEXT: Record<string, { en: string; zh: string }> = {
   demo: {
-    en: 'AgentHR Demo Environment — No real payment, no real LLM, no real password storage. Do not upload real customer data.',
-    zh: 'AgentHR 演示环境 — 不接真实支付、不接真实 LLM、不保存真实密码，请勿上传真实客户资料。',
+    en: 'AgentHR Commercial Demo — No real payment, no real LLM, no real password storage. Do not upload real customer data.',
+    zh: 'AgentHR 公开演示版 — 不接真实支付、不接真实 LLM、不保存真实密码，请勿上传真实客户资料。',
   },
 };
 
