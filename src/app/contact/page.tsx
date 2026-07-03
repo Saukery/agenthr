@@ -95,13 +95,41 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="card-outer border-slate-700/30">
-              <div className="card-inner p-4 text-center">
-                <p className="text-sm text-slate-300">
-                  {t('contact.channelPlaceholder', lang)}
+            {/* Contact Email */}
+            <div className="card-outer">
+              <div className="card-inner p-5 text-center space-y-3">
+                <div>
+                  <p className="text-sm text-slate-200 font-medium">
+                    {lang === 'zh' ? '商务咨询 / 试用申请' : 'Business Inquiries / Trial Request'}
+                  </p>
+                  <a
+                    href="mailto:saukery@gmail.com?subject=AgentHR%20%E8%AF%95%E7%94%A8%E7%94%B3%E8%AF%B7"
+                    className="text-lg font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+                  >
+                    saukery@gmail.com
+                  </a>
+                </div>
+                <a
+                  href="mailto:saukery@gmail.com?subject=AgentHR%20%E8%AF%95%E7%94%A8%E7%94%B3%E8%AF%B7"
+                  className="btn-primary inline-flex"
+                >
+                  {lang === 'zh' ? '发送试用申请邮件 →' : 'Send Trial Request Email →'}
+                </a>
+                <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+                  {lang === 'zh'
+                    ? '建议在邮件中说明：公司/团队名称、想评估的 Agent 类型、使用场景、预计试用人数。'
+                    : 'Suggested email content: company/team name, Agent types to evaluate, use case, estimated trial users.'}
                 </p>
-                <p className="text-xs text-amber-400/80 mt-1.5">
-                  ⚠️ CONTACT_CHANNEL_REQUIRED
+              </div>
+            </div>
+
+            {/* Security Notice */}
+            <div className="card-outer border-red-700/20">
+              <div className="card-inner border-l-2 border-red-500/20 p-4">
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  {lang === 'zh'
+                    ? '⚠️ 安全提示：请勿通过邮件发送真实客户数据、密钥、合同原件、身份证件、财务凭证或其他敏感信息。当前为 AgentHR Commercial Demo v0.1，试用开通采用人工确认。'
+                    : '⚠️ Security: Do not send real customer data, keys, original contracts, ID documents, financial records, or other sensitive information via email. This is AgentHR Commercial Demo v0.1. Trial access is provisioned manually.'}
                 </p>
               </div>
             </div>
